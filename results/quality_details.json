@@ -1,0 +1,352 @@
+[
+  {
+    "format": "F16",
+    "test": "json_object",
+    "passed": false,
+    "elapsed_s": 20.4,
+    "output": "```json\n{\n  \"name\": \"Marco\",\n  \"age\": 22,\n  \"city\": \"Marco is 22 years old and lives in Tokyo.\"\n}\n```"
+  },
+  {
+    "format": "F16",
+    "test": "json_array",
+    "passed": false,
+    "elapsed_s": 6.11,
+    "output": "[\"C\", \"Python\", \"Rust\"]"
+  },
+  {
+    "format": "F16",
+    "test": "c_pointer_bug",
+    "passed": true,
+    "elapsed_s": 14.54,
+    "output": "The expression `*p = 5;` dereferences the uninitialized pointer `p`, leading to undefined behavior and a potential crash or bug."
+  },
+  {
+    "format": "F16",
+    "test": "c_null_terminator",
+    "passed": false,
+    "elapsed_s": 2.34,
+    "output": "5"
+  },
+  {
+    "format": "F16",
+    "test": "python_off_by_one",
+    "passed": false,
+    "elapsed_s": 35.42,
+    "output": "The error is that `range(len(nums) + 1)` is incorrect because `range` expects an integer, but `len(nums)` returns a list. The corrected `range` call should be `range(len(nums))`."
+  },
+  {
+    "format": "F16",
+    "test": "order_of_ops",
+    "passed": false,
+    "elapsed_s": 2.39,
+    "output": "10"
+  },
+  {
+    "format": "F16",
+    "test": "logic_compliance",
+    "passed": true,
+    "elapsed_s": 2.21,
+    "output": "NO"
+  },
+  {
+    "format": "F16",
+    "test": "constrained_sentence",
+    "passed": false,
+    "elapsed_s": 12.61,
+    "output": "Model quantization is the process of reducing the number of bits used to represent model weights, significantly lowering model size and improving inference speed."
+  },
+  {
+    "format": "F16",
+    "test": "http_created",
+    "passed": true,
+    "elapsed_s": 2.21,
+    "output": "201"
+  },
+  {
+    "format": "F16",
+    "test": "log_extraction",
+    "passed": false,
+    "elapsed_s": 17.68,
+    "output": "2026-12-21T03:14:09Z [ERROR] code=E_TIMEOUT user=dev01 ms=450"
+  },
+  {
+    "format": "Q8_0",
+    "test": "json_object",
+    "passed": false,
+    "elapsed_s": 14.5,
+    "output": "```json\n{\n  \"name\": \"Marco\",\n  \"age\": 22,\n  \"city\": \"Marco is 22 years old and lives in Tokyo.\"\n}\n```"
+  },
+  {
+    "format": "Q8_0",
+    "test": "json_array",
+    "passed": false,
+    "elapsed_s": 5.46,
+    "output": "```json\n[\"Python\", \"C\", \"Rust\"]\n```"
+  },
+  {
+    "format": "Q8_0",
+    "test": "c_pointer_bug",
+    "passed": true,
+    "elapsed_s": 9.25,
+    "output": "The expression `*p = 5;` dereferences the uninitialized pointer `p`, leading to undefined behavior and a potential crash or bug."
+  },
+  {
+    "format": "Q8_0",
+    "test": "c_null_terminator",
+    "passed": false,
+    "elapsed_s": 1.34,
+    "output": "5"
+  },
+  {
+    "format": "Q8_0",
+    "test": "python_off_by_one",
+    "passed": false,
+    "elapsed_s": 11.93,
+    "output": "The error is that `range(len(nums) + 1)` is incorrect because `range` expects an integer, but `len(nums)` returns a list. The corrected `range` call should be `range(len(nums))`."
+  },
+  {
+    "format": "Q8_0",
+    "test": "order_of_ops",
+    "passed": false,
+    "elapsed_s": 1.68,
+    "output": "13"
+  },
+  {
+    "format": "Q8_0",
+    "test": "logic_compliance",
+    "passed": true,
+    "elapsed_s": 1.56,
+    "output": "NO"
+  },
+  {
+    "format": "Q8_0",
+    "test": "constrained_sentence",
+    "passed": false,
+    "elapsed_s": 7.32,
+    "output": "Model quantization is the process of reducing the number of bits used to represent model weights, optimizing model size and inference speed."
+  },
+  {
+    "format": "Q8_0",
+    "test": "http_created",
+    "passed": true,
+    "elapsed_s": 1.74,
+    "output": "201"
+  },
+  {
+    "format": "Q8_0",
+    "test": "log_extraction",
+    "passed": false,
+    "elapsed_s": 8.96,
+    "output": "2026-12-21T03:14:09Z [ERROR] code=E_TIMEOUT user=dev01 ms=450"
+  },
+  {
+    "format": "Q5_K_M",
+    "test": "json_object",
+    "passed": false,
+    "elapsed_s": 7.44,
+    "output": "```json\n{\n  \"name\": \"Marco\",\n  \"age\": 22,\n  \"city\": \"Marco is 22 years old and lives in Tokyo.\"\n}\n```"
+  },
+  {
+    "format": "Q5_K_M",
+    "test": "json_array",
+    "passed": false,
+    "elapsed_s": 2.4,
+    "output": "[\"C\", \"Python\", \"Rust\"]"
+  },
+  {
+    "format": "Q5_K_M",
+    "test": "c_pointer_bug",
+    "passed": true,
+    "elapsed_s": 9.67,
+    "output": "The line `int *p; *p = 5;` declares a pointer `p` to an integer, but then immediately assigns the value 5 to the pointer itself, which is not allowed in C and leads to undefined behavior, potentially causing a crash or bug."
+  },
+  {
+    "format": "Q5_K_M",
+    "test": "c_null_terminator",
+    "passed": true,
+    "elapsed_s": 0.69,
+    "output": "6"
+  },
+  {
+    "format": "Q5_K_M",
+    "test": "python_off_by_one",
+    "passed": false,
+    "elapsed_s": 5.92,
+    "output": "The error is that `range(len(nums) + 1)` is incorrect because `range` expects an integer, not a list. The corrected call is `range(len(nums))`."
+  },
+  {
+    "format": "Q5_K_M",
+    "test": "order_of_ops",
+    "passed": false,
+    "elapsed_s": 0.81,
+    "output": "10"
+  },
+  {
+    "format": "Q5_K_M",
+    "test": "logic_compliance",
+    "passed": true,
+    "elapsed_s": 0.78,
+    "output": "NO"
+  },
+  {
+    "format": "Q5_K_M",
+    "test": "constrained_sentence",
+    "passed": false,
+    "elapsed_s": 4.19,
+    "output": "Model quantization is the process of reducing the number of bits and weights in a model to save memory and improve inference speed."
+  },
+  {
+    "format": "Q5_K_M",
+    "test": "http_created",
+    "passed": true,
+    "elapsed_s": 1.12,
+    "output": "201"
+  },
+  {
+    "format": "Q5_K_M",
+    "test": "log_extraction",
+    "passed": false,
+    "elapsed_s": 6.73,
+    "output": "2026-12-21T03:14:09Z [ERROR] code=E_TIMEOUT user=dev01 ms=450"
+  },
+  {
+    "format": "Q4_K_M",
+    "test": "json_object",
+    "passed": false,
+    "elapsed_s": 7.09,
+    "output": "```json\n{\n  \"name\": \"Marco\",\n  \"age\": 22,\n  \"city\": \"Marco is 22 years old and lives in Tokyo.\"\n}\n```"
+  },
+  {
+    "format": "Q4_K_M",
+    "test": "json_array",
+    "passed": false,
+    "elapsed_s": 1.9,
+    "output": "[\"C\", \"Python\", \"Rust\"]"
+  },
+  {
+    "format": "Q4_K_M",
+    "test": "c_pointer_bug",
+    "passed": true,
+    "elapsed_s": 8.36,
+    "output": "The line `int *p;` declares a pointer `p` to an integer, but `*p = 5;` attempts to dereference the pointer to assign a value to an integer, which is undefined behavior and typically results in a crash or bug."
+  },
+  {
+    "format": "Q4_K_M",
+    "test": "c_null_terminator",
+    "passed": true,
+    "elapsed_s": 0.77,
+    "output": "6"
+  },
+  {
+    "format": "Q4_K_M",
+    "test": "python_off_by_one",
+    "passed": false,
+    "elapsed_s": 9.5,
+    "output": "The error is that `range(len(nums) + 1)` is out of bounds, as it attempts to access `nums[4]`, which does not exist. The corrected `range(...)` call should be `range(len(nums))` to avoid this issue."
+  },
+  {
+    "format": "Q4_K_M",
+    "test": "order_of_ops",
+    "passed": false,
+    "elapsed_s": 1.02,
+    "output": "10"
+  },
+  {
+    "format": "Q4_K_M",
+    "test": "logic_compliance",
+    "passed": true,
+    "elapsed_s": 1.02,
+    "output": "NO"
+  },
+  {
+    "format": "Q4_K_M",
+    "test": "constrained_sentence",
+    "passed": true,
+    "elapsed_s": 3.29,
+    "output": "Model quantization reduces model size by converting floating-point weights to fixed-point bits, significantly reducing inference time."
+  },
+  {
+    "format": "Q4_K_M",
+    "test": "http_created",
+    "passed": true,
+    "elapsed_s": 0.88,
+    "output": "201"
+  },
+  {
+    "format": "Q4_K_M",
+    "test": "log_extraction",
+    "passed": true,
+    "elapsed_s": 1.1,
+    "output": "E_TIMEOUT"
+  },
+  {
+    "format": "Q3_K_M",
+    "test": "json_object",
+    "passed": false,
+    "elapsed_s": 4.05,
+    "output": "```json\n{\n  \"name\": \"Marco\",\n  \"age\": 22,\n  \"city\": \"Tokyo\"\n}\n```"
+  },
+  {
+    "format": "Q3_K_M",
+    "test": "json_array",
+    "passed": false,
+    "elapsed_s": 2.15,
+    "output": "```json\n[\"Python\", \"C\", \"Rust\"]\n```"
+  },
+  {
+    "format": "Q3_K_M",
+    "test": "c_pointer_bug",
+    "passed": true,
+    "elapsed_s": 8.65,
+    "output": "The statement `int *p; *p = 5;` declares a pointer to an integer but immediately assigns it the value 5, which is not valid in C. This causes a crash or undefined behavior because the pointer is not properly initialized, leading to a segmentation fault or other runtime errors."
+  },
+  {
+    "format": "Q3_K_M",
+    "test": "c_null_terminator",
+    "passed": false,
+    "elapsed_s": 0.75,
+    "output": "8"
+  },
+  {
+    "format": "Q3_K_M",
+    "test": "python_off_by_one",
+    "passed": false,
+    "elapsed_s": 6.8,
+    "output": "The error is that the `range` call in the list comprehension is incorrect because it includes an additional element beyond the length of the list. The corrected `range` call should be `range(len(nums))` to avoid the error."
+  },
+  {
+    "format": "Q3_K_M",
+    "test": "order_of_ops",
+    "passed": false,
+    "elapsed_s": 0.77,
+    "output": "10"
+  },
+  {
+    "format": "Q3_K_M",
+    "test": "logic_compliance",
+    "passed": true,
+    "elapsed_s": 0.77,
+    "output": "NO"
+  },
+  {
+    "format": "Q3_K_M",
+    "test": "constrained_sentence",
+    "passed": false,
+    "elapsed_s": 4.69,
+    "output": "Model quantization involves converting model parameters from floating-point to integer values, reducing precision to bits, and optimizing weights for efficient storage and inference, crucial for reducing model size and improving energy efficiency."
+  },
+  {
+    "format": "Q3_K_M",
+    "test": "http_created",
+    "passed": true,
+    "elapsed_s": 0.82,
+    "output": "201"
+  },
+  {
+    "format": "Q3_K_M",
+    "test": "log_extraction",
+    "passed": false,
+    "elapsed_s": 2.14,
+    "output": "The error code value from the log line is `E_TIMEOUT`."
+  }
+]

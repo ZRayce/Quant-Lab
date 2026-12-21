@@ -1,0 +1,6 @@
+model,backend,quant_format,file_size_mb,prompt_tok_s,prompt_std,gen_tok_s,gen_std,notes
+Qwen2.5-1.5B-Instruct,cpu,F16,2950.4,21.2,12.2,1.7,0.12,-t 4 -fa off -r 3
+Qwen2.5-1.5B-Instruct,cpu,Q8_0,1570.3,36.39,1.42,3.88,0.26,-t 4 -fa off -r 3
+Qwen2.5-1.5B-Instruct,cpu,Q5_K_M,1072.9,71.25,11.12,6.32,0.53,-t 4 -fa off -r 3
+Qwen2.5-1.5B-Instruct,cpu,Q4_K_M,940.4,55.29,8.63,6.43,0.46,-t 4 -fa off -r 3
+Qwen2.5-1.5B-Instruct,cpu,Q3_K_M,786.0,76.02,9.83,7.94,0.56,-t 4 -fa off -r 3

@@ -1,0 +1,18 @@
+# Local model weights (never commit these)
+models/
+*.gguf
+*.bin
+*.safetensors
+*.kld
+
+# Python artifacts
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS / editor clutter 
+Thumbs.db
+.vscode/
+*.kld
+data/

@@ -1,0 +1,6 @@
+model,backend,quant_format,file_size_mb,prompt_tok_s,prompt_std,gen_tok_s,gen_std,notes
+Qwen2.5-1.5B-Instruct,vulkan,F16,2950.4,43.01,17.11,0.84,0.03,-t 4 -fa off -r 3
+Qwen2.5-1.5B-Instruct,vulkan,Q8_0,1570.3,104.46,6.49,1.67,0.23,-t 4 -fa off -r 3
+Qwen2.5-1.5B-Instruct,vulkan,Q5_K_M,1072.9,126.24,4.51,2.72,0.18,-t 4 -fa off -r 3
+Qwen2.5-1.5B-Instruct,vulkan,Q4_K_M,940.4,143.76,2.24,3.18,0.34,-t 4 -fa off -r 3
+Qwen2.5-1.5B-Instruct,vulkan,Q3_K_M,786.0,152.1,9.81,3.78,0.04,-t 4 -fa off -r 3

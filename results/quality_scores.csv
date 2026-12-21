@@ -1,0 +1,6 @@
+model,quant_format,file_size_mb,passed,total,pass_rate
+Qwen2.5-1.5B-Instruct,F16,2950.4,3,10,3/10
+Qwen2.5-1.5B-Instruct,Q8_0,1570.3,3,10,3/10
+Qwen2.5-1.5B-Instruct,Q5_K_M,1072.9,4,10,4/10
+Qwen2.5-1.5B-Instruct,Q4_K_M,940.4,6,10,6/10
+Qwen2.5-1.5B-Instruct,Q3_K_M,786.0,3,10,3/10
