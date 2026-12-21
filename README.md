@@ -7,10 +7,10 @@ Hands-on study of LLM weight quantization and low-RAM local inference on consume
 - CPU: Intel Core i5-1135G7 (4 physical cores / 8 logical threads; AVX-512 / VNNI)
 - RAM: 8 GB (CPU-only and integrated-graphics Vulkan comparison)
 - Engine: `llama.cpp` build `b13494`
-- Base Model: `Qwen2.5-1.5B-Instruct-f16.gguf` (`bartowski/Qwen2.5-1.5B-Instruct-GGUF`)
+- Base Model: `Qwen2.5-1.5B-Instruct-f16.gguf` ([bartowski/Qwen2.5-1.5B-Instruct-GGUF](https://huggingface.co/bartowski/Qwen2.5-1.5B-Instruct-GGUF))
 
 ## Key Findings
-1. **Q5_K_M beat Q4_K_M as the overall sweet spot on 1.5B:** For +132.5 MB over Q4_K_M (1072.9 MB vs 940.4 MB), Q5_K_M delivered statistically tied CPU decode speed (6.32 +/- 0.53 vs 6.43 +/- 0.46 tok/s) while cutting Mean KLD by 2.34x (0.0228 vs 0.0532).
+1. **Q5_K_M beat Q4_K_M as the overall sweet spot on 1.5B:** For +132.5 MB over Q4_K_M (1072.9 MB vs 940.4 MB), Q5_K_M delivered effectively tied CPU decode speed (6.32 +/- 0.53 vs 6.43 +/- 0.46 tok/s; overlapping +/- 1 stddev error bars at n=3) while cutting Mean KLD by 2.34x (0.0228 vs 0.0532, computed from unrounded logs).
 2. **Sharp quality cliff at Q3_K_M without imatrix calibration:** Saving 154.4 MB from Q4_K_M to Q3_K_M pushed Mean KLD up 3.70x (0.0532 to 0.1968), Max KLD up 7.71x (0.7478 to 5.7627), relative PPL penalty from +3.86% to +20.17%, and dropped top-token agreement to 83.73% (roughly 1 in 6 tokens changed).
 3. **Pure CPU beat Vulkan iGPU for interactive replies:** Vulkan read prompts 1.77x to 2.87x faster, but pure CPU generated tokens 2.02x to 2.32x faster. For a 128-token prompt plus 128-token reply on Q4_K_M, CPU completes in ~22.22 s vs ~41.14 s on Vulkan.
 4. **Why single-run benchmarks and tiny quizzes mislead:** Initial `-r 1` timings falsely made Q3_K_M look slower than Q4_K_M; `-r 3` overturned that artifact. Likewise, a 10-prompt greedy quiz suffered from formatting-fence penalties and base-model reasoning noise (F16 3/10, Q8_0 3/10, Q5_K_M 4/10, Q4_K_M 6/10, Q3_K_M 3/10), so KL Divergence against F16 logits was used to measure true distribution drift.
@@ -37,7 +37,7 @@ Hands-on study of LLM weight quantization and low-RAM local inference on consume
 
 Notes on limitations:
 - Standalone F16 run printed `PPL = 9.1472 +/- 1.20340`; paired KLD comparisons report `Mean PPL(base) = 9.0485 +/- 1.1657` over matched token positions.
-- `--chunks 2` at `n_ctx=512` evaluates 1,024 tokens (a laptop-feasible baseline, not a full WikiText-2 run). Absolute PPL bars are wide, while paired KLD error bars clearly separate every tier.
+- `--chunks 2` at `n_ctx=512` processes 1,024 context tokens, scoring the second half of each chunk (255 predictions per chunk, 510 scored tokens total). This is a laptop-feasible baseline, not a full WikiText-2 run: absolute PPL bars are wide, while paired KLD error bars clearly separate every tier.
 - Default `llama-quantize` was used without an importance matrix (`imatrix`); future work will test whether `llama-imatrix` reduces the Q3_K_M KLD spike.
 
 ## Repository Layout
@@ -60,3 +60,5 @@ python scripts/benchmark.py vulkan
 # 3. 10-prompt smoke test
 python scripts/eval_quality.py
 ```
+## License
+Released under the [MIT License](LICENSE).
