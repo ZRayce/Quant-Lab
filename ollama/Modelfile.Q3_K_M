@@ -1,0 +1,17 @@
+FROM ../models_archive/qwen-1.5b-Q3_K_M.gguf
+
+PARAMETER num_gpu 0
+PARAMETER num_ctx 512
+PARAMETER num_batch 128
+PARAMETER temperature 0.2
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "<|endoftext|>"
+
+TEMPLATE """{{ if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}{{ if .Prompt }}<|im_start|>user
+{{ .Prompt }}<|im_end|>
+{{ end }}<|im_start|>assistant
+{{ .Response }}<|im_end|>"""
+
+SYSTEM "You are a helpful, concise assistant."

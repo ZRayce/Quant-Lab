@@ -1,0 +1,13 @@
+variant,filename,size_bytes,size_mib,reported_bpw,build_s,status
+IQ3_XXS-imatrix,qwen-1.5b-IQ3_XXS-imatrix.gguf,668799072,637.82,3.4350,293.2,ok
+Q2_K-imatrix,qwen-1.5b-Q2_K-imatrix.gguf,676311648,644.98,3.4740,146.3,ok
+IQ2_M-imatrix,qwen-1.5b-IQ2_M-imatrix.gguf,601061472,573.22,3.0840,116.9,ok
+IQ2_XS-imatrix,qwen-1.5b-IQ2_XS-imatrix.gguf,550333536,524.84,2.8211,224.5,ok
+IQ2_XS-embq4-imatrix,qwen-1.5b-IQ2_XS-embq4-imatrix.gguf,521161824,497.02,2.6699,595.2,ok
+IQ2_XXS-imatrix,qwen-1.5b-IQ2_XXS-imatrix.gguf,511024224,487.35,2.6174,456.6,ok
+IQ1_M-imatrix,qwen-1.5b-IQ1_M-imatrix.gguf,464468064,442.95,2.3761,456.9,ok
+IQ1_S-imatrix,qwen-1.5b-IQ1_S-imatrix.gguf,436534368,416.31,2.2314,373.9,ok
+Q1_0-imatrix,qwen-1.5b-Q1_0-imatrix.gguf,382222944,364.52,1.9499,92.8,ok
+target500m-imatrix,qwen-1.5b-target500m-imatrix.gguf,524284512,500.0,2.6861,1189.5,ok
+IQ3_M-embq4-imatrix,qwen-1.5b-IQ3_M-embq4-imatrix.gguf,716504160,683.31,,290.5,ok
+IQ3_XS-imatrix,qwen-1.5b-IQ3_XS-imatrix.gguf,731705952,697.81,,318.2,ok

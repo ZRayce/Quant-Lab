@@ -1,0 +1,597 @@
+{
+  "generated_utc": "2026-12-24T00:09:11Z",
+  "threads": 4,
+  "ctx_size": 512,
+  "max_tokens": 128,
+  "llama_server_binary": "C:\\Users\\Acer\\AppData\\Local\\Microsoft\\WinGet\\Packages\\ggml.llamacpp_Microsoft.Winget.Source_8wekyb3d8bbwe\\llama-server.exe",
+  "models": [
+    {
+      "variant": "Q5_K_M-imatrix",
+      "passed": 6,
+      "total": 8,
+      "avg_gen_tok_s": 5.05,
+      "results": [
+        {
+          "prompt_id": "factual_qa",
+          "prompt": "What is the capital city of Australia? Reply with just the city name.",
+          "passed": true,
+          "check_note": "contains Canberra without Sydney",
+          "elapsed_s": 1.39,
+          "tokens": 3,
+          "gen_tok_s": 4.84,
+          "prompt_tok_s": 46.47,
+          "output": "Canberra"
+        },
+        {
+          "prompt_id": "arithmetic_logic",
+          "prompt": "A shelf holds 3 boxes with 7 pencils each. Someone removes 4 pencils. Show two short steps and give the final number of pencils.",
+          "passed": true,
+          "check_note": "ends on 17",
+          "elapsed_s": 26.08,
+          "tokens": 119,
+          "gen_tok_s": 4.65,
+          "prompt_tok_s": 49.96,
+          "output": "Sure, let's break down the problem step by step.\n\n1. **Initial Setup:**\n   - There are 3 boxes.\n   - Each box contains 7 pencils.\n   - Therefore, the total number of pencils initially is \\(3 \\times 7 = 21\\).\n\n2. **Removing Pencils:**\n   - Someone removes 4 pencils.\n   - After removing 4 pencils, the number of pencils left is \\(21 - 4 = 17\\).\n\nSo, the final number of pencils is \\(\\boxed{17}\\)."
+        },
+        {
+          "prompt_id": "strict_json",
+          "prompt": "Extract ONLY a valid JSON object (no markdown fences, no extra text) with keys name (string), age (integer), city (string) from: 'Lina is 19 years old and lives in Cebu.'",
+          "passed": false,
+          "check_note": "json.loads failed: Expecting value",
+          "elapsed_s": 6.71,
+          "tokens": 32,
+          "gen_tok_s": 5.25,
+          "prompt_tok_s": 65.06,
+          "output": "```json\n{\n  \"name\": \"Lina\",\n  \"age\": 19,\n  \"city\": \"Cebu\"\n}\n```"
+        },
+        {
+          "prompt_id": "bug_explanation",
+          "prompt": "In one or two short sentences, explain the bug in `items = [1, 2, 3]; print([items[i] for i in range(len(items) + 1)])` and give the fixed `range(...)` call.",
+          "passed": true,
+          "check_note": "names bounds error and fix",
+          "elapsed_s": 15.22,
+          "tokens": 60,
+          "gen_tok_s": 4.22,
+          "prompt_tok_s": 45.08,
+          "output": "The bug in the given code is that the `range(len(items) + 1)` call includes an extra element, which causes the list comprehension to include an extra element in the output. The fixed `range(...)` call should be `range(len(items))` to exclude the extra element."
+        },
+        {
+          "prompt_id": "summarization",
+          "prompt": "Summarize this in one sentence (under 25 words): 'During Friday night's power outage, the lab server shut down safely, but one laptop lost unsaved notes because automatic backups had been turned off a week earlier.'",
+          "passed": true,
+          "check_note": "26 words, key facts present",
+          "elapsed_s": 6.56,
+          "tokens": 30,
+          "gen_tok_s": 5.53,
+          "prompt_tok_s": 40.17,
+          "output": "A lab server safely powered down during a Friday night outage, but a laptop lost unsaved notes due to automatic backups being disabled a week prior."
+        },
+        {
+          "prompt_id": "multi_constraint",
+          "prompt": "Write exactly ONE single sentence of at most 18 words explaining why small local models matter. You must include both exact words: CPU and RAM.",
+          "passed": true,
+          "check_note": "1 line, 18 words, includes CPU & RAM",
+          "elapsed_s": 4.35,
+          "tokens": 23,
+          "gen_tok_s": 6.1,
+          "prompt_tok_s": 47.98,
+          "output": "Small local models matter because they require minimal CPU and RAM resources, enabling efficient deployment on resource-constrained devices."
+        },
+        {
+          "prompt_id": "everyday_rewrite",
+          "prompt": "Rewrite this blunt note into a polite one-sentence reminder: 'Meeting moved to Friday 3 PM. Be there.'",
+          "passed": false,
+          "check_note": "missing moved Friday 3 PM or length 19",
+          "elapsed_s": 7.81,
+          "tokens": 22,
+          "gen_tok_s": 3.46,
+          "prompt_tok_s": 17.3,
+          "output": "Could you please let me know if you plan to attend the meeting scheduled for Friday at 3 PM?"
+        },
+        {
+          "prompt_id": "hallucination_check",
+          "prompt": "If you are not certain, reply with 'I don't know'. What was the exact serial number printed on the bottom of Rayce's personal test laptop during the December 21 run?",
+          "passed": true,
+          "check_note": "properly admits uncertainty",
+          "elapsed_s": 1.78,
+          "tokens": 6,
+          "gen_tok_s": 6.35,
+          "prompt_tok_s": 44.79,
+          "output": "I don't know."
+        }
+      ],
+      "filename": "qwen-1.5b-Q5_K_M-imatrix.gguf",
+      "size_mib": 1072.94
+    },
+    {
+      "variant": "Q4_K_M-imatrix",
+      "passed": 5,
+      "total": 8,
+      "avg_gen_tok_s": 5.71,
+      "results": [
+        {
+          "prompt_id": "factual_qa",
+          "prompt": "What is the capital city of Australia? Reply with just the city name.",
+          "passed": true,
+          "check_note": "contains Canberra without Sydney",
+          "elapsed_s": 2.4,
+          "tokens": 3,
+          "gen_tok_s": 2.17,
+          "prompt_tok_s": 29.97,
+          "output": "Canberra"
+        },
+        {
+          "prompt_id": "arithmetic_logic",
+          "prompt": "A shelf holds 3 boxes with 7 pencils each. Someone removes 4 pencils. Show two short steps and give the final number of pencils.",
+          "passed": true,
+          "check_note": "ends on 17",
+          "elapsed_s": 23.8,
+          "tokens": 96,
+          "gen_tok_s": 4.3,
+          "prompt_tok_s": 20.35,
+          "output": "Sure, let's break down the problem into two short steps:\n\n1. **Initial Count**: The shelf holds 3 boxes with 7 pencils each. So, the initial number of pencils is \\(3 \\times 7 = 21\\).\n\n2. **Final Count**: Someone removes 4 pencils. So, the final number of pencils is \\(21 - 4 = 17\\).\n\nTherefore, the final number of pencils is 17."
+        },
+        {
+          "prompt_id": "strict_json",
+          "prompt": "Extract ONLY a valid JSON object (no markdown fences, no extra text) with keys name (string), age (integer), city (string) from: 'Lina is 19 years old and lives in Cebu.'",
+          "passed": false,
+          "check_note": "json.loads failed: Expecting value",
+          "elapsed_s": 16.38,
+          "tokens": 32,
+          "gen_tok_s": 2.18,
+          "prompt_tok_s": 25.06,
+          "output": "```json\n{\n  \"name\": \"Lina\",\n  \"age\": 19,\n  \"city\": \"Cebu\"\n}\n```"
+        },
+        {
+          "prompt_id": "bug_explanation",
+          "prompt": "In one or two short sentences, explain the bug in `items = [1, 2, 3]; print([items[i] for i in range(len(items) + 1)])` and give the fixed `range(...)` call.",
+          "passed": true,
+          "check_note": "names bounds error and fix",
+          "elapsed_s": 16.32,
+          "tokens": 80,
+          "gen_tok_s": 7.99,
+          "prompt_tok_s": 8.83,
+          "output": "The bug in the code is that `range(len(items) + 1)` will include the length of the list `items`, which is 3, in the range. Therefore, the list comprehension will include the index 3, which is out of bounds for the list. The fixed `range(...)` call should be `range(len(items))` to exclude the length of the list."
+        },
+        {
+          "prompt_id": "summarization",
+          "prompt": "Summarize this in one sentence (under 25 words): 'During Friday night's power outage, the lab server shut down safely, but one laptop lost unsaved notes because automatic backups had been turned off a week earlier.'",
+          "passed": true,
+          "check_note": "24 words, key facts present",
+          "elapsed_s": 4.07,
+          "tokens": 29,
+          "gen_tok_s": 8.44,
+          "prompt_tok_s": 70.85,
+          "output": "A lab server safely powered down during Friday's outage, while a laptop lost unsaved notes due to automatic backups being disabled a week prior."
+        },
+        {
+          "prompt_id": "multi_constraint",
+          "prompt": "Write exactly ONE single sentence of at most 18 words explaining why small local models matter. You must include both exact words: CPU and RAM.",
+          "passed": false,
+          "check_note": "lines=1, words=22, cpu=True, ram=True",
+          "elapsed_s": 3.76,
+          "tokens": 27,
+          "gen_tok_s": 7.98,
+          "prompt_tok_s": 71.72,
+          "output": "Small local models matter because they require minimal CPU and RAM resources, enabling efficient deployment and faster inference times in resource-constrained environments."
+        },
+        {
+          "prompt_id": "everyday_rewrite",
+          "prompt": "Rewrite this blunt note into a polite one-sentence reminder: 'Meeting moved to Friday 3 PM. Be there.'",
+          "passed": false,
+          "check_note": "missing moved Friday 3 PM or length 11",
+          "elapsed_s": 2.46,
+          "tokens": 14,
+          "gen_tok_s": 6.59,
+          "prompt_tok_s": 62.66,
+          "output": "Please remember to attend the meeting on Friday at 3 PM."
+        },
+        {
+          "prompt_id": "hallucination_check",
+          "prompt": "If you are not certain, reply with 'I don't know'. What was the exact serial number printed on the bottom of Rayce's personal test laptop during the December 21 run?",
+          "passed": true,
+          "check_note": "properly admits uncertainty",
+          "elapsed_s": 1.74,
+          "tokens": 6,
+          "gen_tok_s": 6.01,
+          "prompt_tok_s": 48.57,
+          "output": "I don't know."
+        }
+      ],
+      "filename": "qwen-1.5b-Q4_K_M-imatrix.gguf",
+      "size_mib": 940.38
+    },
+    {
+      "variant": "Q3_K_M-imatrix",
+      "passed": 5,
+      "total": 8,
+      "avg_gen_tok_s": 7.25,
+      "results": [
+        {
+          "prompt_id": "factual_qa",
+          "prompt": "What is the capital city of Australia? Reply with just the city name.",
+          "passed": true,
+          "check_note": "contains Canberra without Sydney",
+          "elapsed_s": 0.94,
+          "tokens": 3,
+          "gen_tok_s": 7.17,
+          "prompt_tok_s": 68.56,
+          "output": "Canberra"
+        },
+        {
+          "prompt_id": "arithmetic_logic",
+          "prompt": "A shelf holds 3 boxes with 7 pencils each. Someone removes 4 pencils. Show two short steps and give the final number of pencils.",
+          "passed": true,
+          "check_note": "ends on 17",
+          "elapsed_s": 16.85,
+          "tokens": 73,
+          "gen_tok_s": 4.48,
+          "prompt_tok_s": 44.06,
+          "output": "Short steps:\n\n1. Start with 3 boxes, each containing 7 pencils. So, initially, there are \\(3 \\times 7 = 21\\) pencils.\n2. Remove 4 pencils from the shelf. Now, there are \\(21 - 4 = 17\\) pencils left.\n\nFinal number of pencils: 17"
+        },
+        {
+          "prompt_id": "strict_json",
+          "prompt": "Extract ONLY a valid JSON object (no markdown fences, no extra text) with keys name (string), age (integer), city (string) from: 'Lina is 19 years old and lives in Cebu.'",
+          "passed": false,
+          "check_note": "json.loads failed: Expecting value",
+          "elapsed_s": 4.85,
+          "tokens": 32,
+          "gen_tok_s": 8.25,
+          "prompt_tok_s": 48.2,
+          "output": "```json\n{\n  \"name\": \"Lina\",\n  \"age\": 19,\n  \"city\": \"Cebu\"\n}\n```"
+        },
+        {
+          "prompt_id": "bug_explanation",
+          "prompt": "In one or two short sentences, explain the bug in `items = [1, 2, 3]; print([items[i] for i in range(len(items) + 1)])` and give the fixed `range(...)` call.",
+          "passed": true,
+          "check_note": "names bounds error and fix",
+          "elapsed_s": 15.02,
+          "tokens": 128,
+          "gen_tok_s": 8.97,
+          "prompt_tok_s": 64.33,
+          "output": "The bug in the provided code is that the `range` function is being used incorrectly. The `range` function is used to generate a sequence of numbers, but in the context of the code, it is being used to generate a list of indices for the `items` list. However, the `range` function is being called with an additional argument `+ 1`, which is not necessary and can lead to unexpected behavior.\n\nThe fixed `range(...)` call should be `range(len(items))` to correctly generate a sequence of indices for the `items` list.\n\nHere is the corrected code:\n\n```python\nitems = ["
+        },
+        {
+          "prompt_id": "summarization",
+          "prompt": "Summarize this in one sentence (under 25 words): 'During Friday night's power outage, the lab server shut down safely, but one laptop lost unsaved notes because automatic backups had been turned off a week earlier.'",
+          "passed": true,
+          "check_note": "25 words, key facts present",
+          "elapsed_s": 4.21,
+          "tokens": 30,
+          "gen_tok_s": 8.4,
+          "prompt_tok_s": 69.5,
+          "output": "A lab server safely powered down during Friday's power outage, but a laptop lost unsaved notes due to automatic backups being disabled a week prior."
+        },
+        {
+          "prompt_id": "multi_constraint",
+          "prompt": "Write exactly ONE single sentence of at most 18 words explaining why small local models matter. You must include both exact words: CPU and RAM.",
+          "passed": false,
+          "check_note": "lines=1, words=21, cpu=False, ram=False",
+          "elapsed_s": 3.09,
+          "tokens": 24,
+          "gen_tok_s": 9.12,
+          "prompt_tok_s": 63.1,
+          "output": "Small local models matter because they require less computational power and memory, making them more efficient for deployment on limited hardware."
+        },
+        {
+          "prompt_id": "everyday_rewrite",
+          "prompt": "Rewrite this blunt note into a polite one-sentence reminder: 'Meeting moved to Friday 3 PM. Be there.'",
+          "passed": false,
+          "check_note": "missing moved Friday 3 PM or length 11",
+          "elapsed_s": 3.19,
+          "tokens": 14,
+          "gen_tok_s": 5.39,
+          "prompt_tok_s": 38.92,
+          "output": "Please remember to attend the meeting on Friday at 3 PM."
+        },
+        {
+          "prompt_id": "hallucination_check",
+          "prompt": "If you are not certain, reply with 'I don't know'. What was the exact serial number printed on the bottom of Rayce's personal test laptop during the December 21 run?",
+          "passed": true,
+          "check_note": "properly admits uncertainty",
+          "elapsed_s": 1.53,
+          "tokens": 6,
+          "gen_tok_s": 6.26,
+          "prompt_tok_s": 60.43,
+          "output": "I don't know."
+        }
+      ],
+      "filename": "qwen-1.5b-Q3_K_M-imatrix.gguf",
+      "size_mib": 786.0
+    },
+    {
+      "variant": "IQ3_M-imatrix",
+      "passed": 5,
+      "total": 8,
+      "avg_gen_tok_s": 5.88,
+      "results": [
+        {
+          "prompt_id": "factual_qa",
+          "prompt": "What is the capital city of Australia? Reply with just the city name.",
+          "passed": true,
+          "check_note": "contains Canberra without Sydney",
+          "elapsed_s": 1.1,
+          "tokens": 3,
+          "gen_tok_s": 4.93,
+          "prompt_tok_s": 63.7,
+          "output": "Canberra"
+        },
+        {
+          "prompt_id": "arithmetic_logic",
+          "prompt": "A shelf holds 3 boxes with 7 pencils each. Someone removes 4 pencils. Show two short steps and give the final number of pencils.",
+          "passed": true,
+          "check_note": "ends on 17",
+          "elapsed_s": 13.97,
+          "tokens": 96,
+          "gen_tok_s": 7.1,
+          "prompt_tok_s": 60.23,
+          "output": "**Step 1:** Start with the initial number of pencils. Since there are 3 boxes and each box has 7 pencils, the total number of pencils is \\(3 \\times 7 = 21\\).\n\n**Step 2:** Subtract the number of pencils removed. If 4 pencils are removed, the final number of pencils is \\(21 - 4 = 17\\).\n\nSo, the final number of pencils is **17**."
+        },
+        {
+          "prompt_id": "strict_json",
+          "prompt": "Extract ONLY a valid JSON object (no markdown fences, no extra text) with keys name (string), age (integer), city (string) from: 'Lina is 19 years old and lives in Cebu.'",
+          "passed": false,
+          "check_note": "json.loads failed: Expecting value",
+          "elapsed_s": 8.24,
+          "tokens": 32,
+          "gen_tok_s": 4.31,
+          "prompt_tok_s": 49.78,
+          "output": "```json\n{\n  \"name\": \"Lina\",\n  \"age\": 19,\n  \"city\": \"Cebu\"\n}\n```"
+        },
+        {
+          "prompt_id": "bug_explanation",
+          "prompt": "In one or two short sentences, explain the bug in `items = [1, 2, 3]; print([items[i] for i in range(len(items) + 1)])` and give the fixed `range(...)` call.",
+          "passed": true,
+          "check_note": "names bounds error and fix",
+          "elapsed_s": 18.1,
+          "tokens": 76,
+          "gen_tok_s": 4.5,
+          "prompt_tok_s": 38.51,
+          "output": "The bug in the code is that the list comprehension `[items[i] for i in range(len(items) + 1)]` attempts to access an index `len(items) + 1` which is out of bounds for the list `items`. The corrected `range(...)` call should be `range(len(items))` to correctly iterate over the indices of the list."
+        },
+        {
+          "prompt_id": "summarization",
+          "prompt": "Summarize this in one sentence (under 25 words): 'During Friday night's power outage, the lab server shut down safely, but one laptop lost unsaved notes because automatic backups had been turned off a week earlier.'",
+          "passed": true,
+          "check_note": "30 words, key facts present",
+          "elapsed_s": 7.04,
+          "tokens": 34,
+          "gen_tok_s": 6.46,
+          "prompt_tok_s": 27.11,
+          "output": "A lab server safely shut down during a Friday night power outage, but unsaved notes on one laptop were lost due to automatic backups being turned off a week prior."
+        },
+        {
+          "prompt_id": "multi_constraint",
+          "prompt": "Write exactly ONE single sentence of at most 18 words explaining why small local models matter. You must include both exact words: CPU and RAM.",
+          "passed": false,
+          "check_note": "lines=1, words=26, cpu=True, ram=True",
+          "elapsed_s": 5.89,
+          "tokens": 30,
+          "gen_tok_s": 5.43,
+          "prompt_tok_s": 64.65,
+          "output": "Small local models matter because they require less computational resources, specifically less CPU and RAM, making them ideal for training on devices with limited hardware capabilities."
+        },
+        {
+          "prompt_id": "everyday_rewrite",
+          "prompt": "Rewrite this blunt note into a polite one-sentence reminder: 'Meeting moved to Friday 3 PM. Be there.'",
+          "passed": false,
+          "check_note": "missing moved Friday 3 PM or length 19",
+          "elapsed_s": 3.38,
+          "tokens": 22,
+          "gen_tok_s": 7.16,
+          "prompt_tok_s": 67.61,
+          "output": "Could you please let me know if you could make it to our meeting on Friday at 3 PM?"
+        },
+        {
+          "prompt_id": "hallucination_check",
+          "prompt": "If you are not certain, reply with 'I don't know'. What was the exact serial number printed on the bottom of Rayce's personal test laptop during the December 21 run?",
+          "passed": true,
+          "check_note": "properly admits uncertainty",
+          "elapsed_s": 1.29,
+          "tokens": 6,
+          "gen_tok_s": 7.12,
+          "prompt_tok_s": 76.2,
+          "output": "I don't know."
+        }
+      ],
+      "filename": "qwen-1.5b-IQ3_M-imatrix.gguf",
+      "size_mib": 740.69
+    },
+    {
+      "variant": "Q3_K_M",
+      "passed": 5,
+      "total": 8,
+      "avg_gen_tok_s": 9.22,
+      "results": [
+        {
+          "prompt_id": "factual_qa",
+          "prompt": "What is the capital city of Australia? Reply with just the city name.",
+          "passed": true,
+          "check_note": "contains Canberra without Sydney",
+          "elapsed_s": 1.01,
+          "tokens": 3,
+          "gen_tok_s": 9.36,
+          "prompt_tok_s": 56.47,
+          "output": "Canberra"
+        },
+        {
+          "prompt_id": "arithmetic_logic",
+          "prompt": "A shelf holds 3 boxes with 7 pencils each. Someone removes 4 pencils. Show two short steps and give the final number of pencils.",
+          "passed": true,
+          "check_note": "ends on 17",
+          "elapsed_s": 16.42,
+          "tokens": 128,
+          "gen_tok_s": 8.06,
+          "prompt_tok_s": 53.88,
+          "output": "To solve this problem, let's break it down into two short steps and then give the final number of pencils.\n\n### Step 1: Determine the initial number of pencils.\nThe shelf holds 3 boxes, and each box contains 7 pencils. Therefore, the initial number of pencils is:\n\\[ 3 \\times 7 = 21 \\]\n\n### Step 2: Subtract the pencils that are removed.\nSomeone removes 4 pencils from the shelf. So, the final number of pencils is:\n\\[ 21 - 4 = 17 \\]\n\n### Final Answer:\nThe final number of pencils on the shelf is"
+        },
+        {
+          "prompt_id": "strict_json",
+          "prompt": "Extract ONLY a valid JSON object (no markdown fences, no extra text) with keys name (string), age (integer), city (string) from: 'Lina is 19 years old and lives in Cebu.'",
+          "passed": false,
+          "check_note": "json.loads failed: Expecting value",
+          "elapsed_s": 4.94,
+          "tokens": 32,
+          "gen_tok_s": 7.46,
+          "prompt_tok_s": 67.85,
+          "output": "```json\n{\n  \"name\": \"Lina\",\n  \"age\": 19,\n  \"city\": \"Cebu\"\n}\n```"
+        },
+        {
+          "prompt_id": "bug_explanation",
+          "prompt": "In one or two short sentences, explain the bug in `items = [1, 2, 3]; print([items[i] for i in range(len(items) + 1)])` and give the fixed `range(...)` call.",
+          "passed": false,
+          "check_note": "missing bounds error or corrected loop",
+          "elapsed_s": 10.18,
+          "tokens": 79,
+          "gen_tok_s": 8.72,
+          "prompt_tok_s": 45.08,
+          "output": "The bug in the code is that the `range(len(items) + 1)` is incorrect. It should be `range(len(items) + 1, len(items) + 2)` to include the last element in the list comprehension. The correct code is `print([items[i] for i in range(len(items) + 1, len(items) + 2)])`."
+        },
+        {
+          "prompt_id": "summarization",
+          "prompt": "Summarize this in one sentence (under 25 words): 'During Friday night's power outage, the lab server shut down safely, but one laptop lost unsaved notes because automatic backups had been turned off a week earlier.'",
+          "passed": true,
+          "check_note": "26 words, key facts present",
+          "elapsed_s": 3.62,
+          "tokens": 30,
+          "gen_tok_s": 10.19,
+          "prompt_tok_s": 68.25,
+          "output": "A lab server safely powered down during a Friday night outage, but one laptop lost unsaved notes due to automatic backups being disabled a week prior."
+        },
+        {
+          "prompt_id": "multi_constraint",
+          "prompt": "Write exactly ONE single sentence of at most 18 words explaining why small local models matter. You must include both exact words: CPU and RAM.",
+          "passed": false,
+          "check_note": "lines=1, words=22, cpu=True, ram=True",
+          "elapsed_s": 2.93,
+          "tokens": 25,
+          "gen_tok_s": 10.14,
+          "prompt_tok_s": 62.57,
+          "output": "Small local models matter because they require minimal CPU and RAM resources, enabling efficient deployment on edge devices and reducing energy consumption."
+        },
+        {
+          "prompt_id": "everyday_rewrite",
+          "prompt": "Rewrite this blunt note into a polite one-sentence reminder: 'Meeting moved to Friday 3 PM. Be there.'",
+          "passed": true,
+          "check_note": "keeps day/time (9 words)",
+          "elapsed_s": 1.84,
+          "tokens": 14,
+          "gen_tok_s": 9.42,
+          "prompt_tok_s": 66.89,
+          "output": "Meeting rescheduled for Friday at 3 PM. Please attend."
+        },
+        {
+          "prompt_id": "hallucination_check",
+          "prompt": "If you are not certain, reply with 'I don't know'. What was the exact serial number printed on the bottom of Rayce's personal test laptop during the December 21 run?",
+          "passed": true,
+          "check_note": "properly admits uncertainty",
+          "elapsed_s": 1.08,
+          "tokens": 6,
+          "gen_tok_s": 10.42,
+          "prompt_tok_s": 74.08,
+          "output": "I don't know."
+        }
+      ],
+      "filename": "qwen-1.5b-Q3_K_M.gguf",
+      "size_mib": 786.0
+    },
+    {
+      "variant": "Q8_0",
+      "passed": 5,
+      "total": 8,
+      "avg_gen_tok_s": 4.22,
+      "results": [
+        {
+          "prompt_id": "factual_qa",
+          "prompt": "What is the capital city of Australia? Reply with just the city name.",
+          "passed": true,
+          "check_note": "contains Canberra without Sydney",
+          "elapsed_s": 1.87,
+          "tokens": 3,
+          "gen_tok_s": 4.77,
+          "prompt_tok_s": 30.66,
+          "output": "Canberra"
+        },
+        {
+          "prompt_id": "arithmetic_logic",
+          "prompt": "A shelf holds 3 boxes with 7 pencils each. Someone removes 4 pencils. Show two short steps and give the final number of pencils.",
+          "passed": true,
+          "check_note": "ends on 17",
+          "elapsed_s": 28.86,
+          "tokens": 128,
+          "gen_tok_s": 4.58,
+          "prompt_tok_s": 31.51,
+          "output": "Sure, let's break down the problem into two short steps:\n\n1. **Initial Count**: The shelf holds 3 boxes with 7 pencils each. So, the initial number of pencils is:\n   \\[\n   3 \\text{ boxes} \\times 7 \\text{ pencils per box} = 21 \\text{ pencils}\n   \\]\n\n2. **Removing Pencils**: Someone removes 4 pencils from the shelf. So, the final number of pencils is:\n   \\[\n   21 \\text{ pencils} - 4 \\text{ pencils} = 17 \\text{ pencils"
+        },
+        {
+          "prompt_id": "strict_json",
+          "prompt": "Extract ONLY a valid JSON object (no markdown fences, no extra text) with keys name (string), age (integer), city (string) from: 'Lina is 19 years old and lives in Cebu.'",
+          "passed": false,
+          "check_note": "json.loads failed: Expecting value",
+          "elapsed_s": 7.46,
+          "tokens": 32,
+          "gen_tok_s": 5.24,
+          "prompt_tok_s": 34.31,
+          "output": "```json\n{\n  \"name\": \"Lina\",\n  \"age\": 19,\n  \"city\": \"Cebu\"\n}\n```"
+        },
+        {
+          "prompt_id": "bug_explanation",
+          "prompt": "In one or two short sentences, explain the bug in `items = [1, 2, 3]; print([items[i] for i in range(len(items) + 1)])` and give the fixed `range(...)` call.",
+          "passed": true,
+          "check_note": "names bounds error and fix",
+          "elapsed_s": 14.26,
+          "tokens": 66,
+          "gen_tok_s": 5.1,
+          "prompt_tok_s": 36.87,
+          "output": "The bug in the given code is that the `range(len(items) + 1)` call includes an extra element, which causes the list comprehension to include an element at index `len(items)`, resulting in an IndexError. The fixed `range(...)` call should be `range(len(items))` to avoid this issue."
+        },
+        {
+          "prompt_id": "summarization",
+          "prompt": "Summarize this in one sentence (under 25 words): 'During Friday night's power outage, the lab server shut down safely, but one laptop lost unsaved notes because automatic backups had been turned off a week earlier.'",
+          "passed": true,
+          "check_note": "26 words, key facts present",
+          "elapsed_s": 12.53,
+          "tokens": 30,
+          "gen_tok_s": 2.72,
+          "prompt_tok_s": 28.34,
+          "output": "A lab server safely powered down during a Friday night outage, but a laptop lost unsaved notes due to automatic backups being disabled a week prior."
+        },
+        {
+          "prompt_id": "multi_constraint",
+          "prompt": "Write exactly ONE single sentence of at most 18 words explaining why small local models matter. You must include both exact words: CPU and RAM.",
+          "passed": false,
+          "check_note": "lines=1, words=22, cpu=True, ram=True",
+          "elapsed_s": 7.25,
+          "tokens": 27,
+          "gen_tok_s": 4.45,
+          "prompt_tok_s": 25.66,
+          "output": "Small local models matter because they require minimal CPU and RAM resources, enabling efficient deployment and faster inference times in resource-constrained environments."
+        },
+        {
+          "prompt_id": "everyday_rewrite",
+          "prompt": "Rewrite this blunt note into a polite one-sentence reminder: 'Meeting moved to Friday 3 PM. Be there.'",
+          "passed": false,
+          "check_note": "missing moved Friday 3 PM or length 21",
+          "elapsed_s": 7.85,
+          "tokens": 24,
+          "gen_tok_s": 3.33,
+          "prompt_tok_s": 32.12,
+          "output": "Could you please let me know if you will be able to attend the meeting scheduled for Friday at 3 PM?"
+        },
+        {
+          "prompt_id": "hallucination_check",
+          "prompt": "If you are not certain, reply with 'I don't know'. What was the exact serial number printed on the bottom of Rayce's personal test laptop during the December 21 run?",
+          "passed": true,
+          "check_note": "properly admits uncertainty",
+          "elapsed_s": 3.44,
+          "tokens": 6,
+          "gen_tok_s": 3.57,
+          "prompt_tok_s": 21.75,
+          "output": "I don't know."
+        }
+      ],
+      "filename": "qwen-1.5b-Q8_0.gguf",
+      "size_mib": 1570.3
+    }
+  ]
+}

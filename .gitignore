@@ -1,9 +1,15 @@
-# Local model weights (never commit these)
+# Local model weights, archives, and large generated artifacts (never commit to Git)
 models/
+models_archive/
+hf_release/*.gguf
 *.gguf
 *.bin
 *.safetensors
 *.kld
+*.log
+
+# Local datasets (regenerate or download via scripts/docs)
+data/
 
 # Python artifacts
 __pycache__/
@@ -11,8 +17,14 @@ __pycache__/
 .venv/
 venv/
 
-# OS / editor clutter 
+# OS / editor clutter
 Thumbs.db
 .vscode/
-*.kld
-data/
+.DS_Store
+
+# Local-only LinkedIn article assets (keep on disk, do not push)
+docs/LINKEDIN_ARTICLE.md
+results/quantlab_linkedin_cover.png
+results/quantlab_v1_3_table.png
+scripts/make_linkedin_cover.py
+scripts/make_v1_3_table_image.py

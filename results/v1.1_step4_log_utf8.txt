@@ -1,0 +1,259 @@
+=== QuantLab v1.1 Step 4 Log ===
+
+=== F16 BASE ===
+0.01.735.967 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.03.047.575 I cmn          init: llama threadpool init, n_threads = 4
+0.20.585.513 I 
+0.20.874.570 I system_info: n_threads = 4 (n_threads_batch = 4) / 8 | Vulkan : CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.20.878.085 I perplexity: saving all logits to .\results\f16_base.kld
+0.20.878.142 I perplexity: tokenizing the input ..
+0.22.486.039 I perplexity: tokenization took 1607.76 ms
+0.22.495.940 I perplexity: calculating perplexity over 2 chunks, n_ctx=512, batch_size=2048, n_seq=4
+0.62 minutes
+[1]6.4736,[2]9.1472,
+1.37.582.280 I perplexity: 74.89 seconds per pass - ETA 1.38.928.511 I Final estimate: PPL = 9.1472 +/- 1.20340
+
+
+=== KLD: Q5_K_M (imatrix) ===
+0.02.990.487 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.06.187.260 I cmn          init: llama threadpool init, n_threads = 4
+0.07.222.759 I 
+0.07.371.131 I system_info: n_threads = 4 (n_threads_batch = 4) / 8 | Vulkan : CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.07.451.427 I kl_divergence: computing over 2 chunks, n_ctx=512, batch_size=2048, n_seq=4
+0.13 minutes
+
+chunk             PPL               ln(PPL(Q)/PPL(base))          KL Divergence              delta_p RMS            Same top p
+   1       6.5573 +/-    1.1066       0.01285 +/-    0.01730       0.02280 +/-    0.00619     4.255 +/-  0.800 %    93.725 +/-  1.522 %
+   2       9.2705 +/-    1.2227       0.02424 +/-    0.01419       0.02026 +/-    0.00315     3.800 +/-  0.470 %    94.706 +/-  0.992 %
+
+====== Perplexity statistics ======
+Mean PPL(Q)                   :   9.270539 +/-   1.222709
+Mean PPL(base)                :   9.048500 +/-   1.165730
+Cor(ln(PPL(Q)), ln(PPL(base))):  99.43%
+Mean ln(PPL(Q)/PPL(base))     :   0.024243 +/-   0.014195
+Mean PPL(Q)/PPL(base)         :   1.024539 +/-   0.014543
+Mean PPL(Q)-PPL(base)         :   0.222039 +/-   0.139148
+
+====== KL divergence statistics ======
+Mean    KLD:   0.020264 +/-   0.003152
+Maximum KLD:   1.535041
+99.9%   KLD:   0.872145
+99.0%   KLD:   0.126658
+95.0%   KLD:   0.049938
+90.0%   KLD:   0.038538
+Median  KLD:   0.011742
+10.0%   KLD:   0.000222
+ 5.0%   KLD:   0.000019
+ 1.0%   KLD:   0.000002
+ 0.1%   KLD:   0.000000
+Minimum KLD:  -0.000000
+
+====== Token probability statistics ======
+Mean    delta_p:  0.033 +/- 0.168 %
+Maximum delta_p: 18.658%
+99.9%   delta_p: 18.647%
+99.0%   delta_p: 10.368%
+95.0%   delta_p:  5.359%
+90.0%   delta_p:  3.340%
+75.0%   delta_p:  0.750%
+Median  delta_p:  0.001%
+25.0%   delta_p: -0.476%
+10.0%   delta_p: -3.050%
+ 5.0%   delta_p: -5.483%
+ 1.0%   delta_p: -9.116%
+ 0.1%   delta_p: -30.829%
+Minimum delta_p: -40.181%
+RMS delta_p    :  3.800 +/- 0.470 %
+Same top p: 94.706 +/- 0.992 %
+
+0.23.537.273 I kl_divergence: 16.08 seconds per pass - ETA 
+
+=== KLD: Q4_K_M (imatrix) ===
+0.02.304.318 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.06.157.095 I cmn          init: llama threadpool init, n_threads = 4
+0.07.188.371 I 
+0.07.431.221 I system_info: n_threads = 4 (n_threads_batch = 4) / 8 | Vulkan : CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.07.515.983 I kl_divergence: computing over 2 chunks, n_ctx=512, batch_size=2048, n_seq=4
+0.18 minutes
+
+chunk             PPL               ln(PPL(Q)/PPL(base))          KL Divergence              delta_p RMS            Same top p
+   1       6.6062 +/-    1.1233       0.02027 +/-    0.01699       0.03565 +/-    0.00404     5.001 +/-  0.608 %    95.686 +/-  1.275 %
+   2       9.3274 +/-    1.2223       0.03036 +/-    0.01585       0.03324 +/-    0.00230     4.511 +/-  0.377 %    93.725 +/-  1.075 %
+
+====== Perplexity statistics ======
+Mean PPL(Q)                   :   9.327405 +/-   1.222280
+Mean PPL(base)                :   9.048500 +/-   1.165730
+Cor(ln(PPL(Q)), ln(PPL(base))):  99.27%
+Mean ln(PPL(Q)/PPL(base))     :   0.030358 +/-   0.015846
+Mean PPL(Q)/PPL(base)         :   1.030823 +/-   0.016335
+Mean PPL(Q)-PPL(base)         :   0.278905 +/-   0.154850
+
+====== KL divergence statistics ======
+Mean    KLD:   0.033238 +/-   0.002295
+Maximum KLD:   0.521712
+99.9%   KLD:   0.440411
+99.0%   KLD:   0.286970
+95.0%   KLD:   0.123383
+90.0%   KLD:   0.070253
+Median  KLD:   0.018776
+10.0%   KLD:   0.000542
+ 5.0%   KLD:   0.000109
+ 1.0%   KLD:   0.000009
+ 0.1%   KLD:   0.000001
+Minimum KLD:  -0.000001
+
+====== Token probability statistics ======
+Mean    delta_p: -0.401 +/- 0.199 %
+Maximum delta_p: 23.262%
+99.9%   delta_p: 21.305%
+99.0%   delta_p:  9.345%
+95.0%   delta_p:  5.172%
+90.0%   delta_p:  3.724%
+75.0%   delta_p:  0.836%
+Median  delta_p: -0.002%
+25.0%   delta_p: -1.084%
+10.0%   delta_p: -4.185%
+ 5.0%   delta_p: -7.549%
+ 1.0%   delta_p: -16.588%
+ 0.1%   delta_p: -28.930%
+Minimum delta_p: -29.006%
+RMS delta_p    :  4.511 +/- 0.377 %
+Same top p: 93.725 +/- 1.075 %
+
+0.29.647.174 I kl_divergence: 22.13 seconds per pass - ETA 
+
+=== KLD: Q3_K_M (imatrix) ===
+0.02.713.367 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.07.901.756 I cmn          init: llama threadpool init, n_threads = 4
+0.08.314.945 I 
+0.08.345.525 I system_info: n_threads = 4 (n_threads_batch = 4) / 8 | Vulkan : CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.08.415.673 I kl_divergence: computing over 2 chunks, n_ctx=512, batch_size=2048, n_seq=4
+0.12 minutes
+
+chunk             PPL               ln(PPL(Q)/PPL(base))          KL Divergence              delta_p RMS            Same top p
+   1       7.3461 +/-    1.2981       0.12644 +/-    0.03596       0.11077 +/-    0.01558     9.382 +/-  1.168 %    88.235 +/-  2.022 %
+   2      10.2373 +/-    1.3877       0.12344 +/-    0.02715       0.10564 +/-    0.00920     8.995 +/-  0.791 %    87.647 +/-  1.458 %
+
+====== Perplexity statistics ======
+Mean PPL(Q)                   :  10.237342 +/-   1.387749
+Mean PPL(base)                :   9.048500 +/-   1.165730
+Cor(ln(PPL(Q)), ln(PPL(base))):  98.02%
+Mean ln(PPL(Q)/PPL(base))     :   0.123443 +/-   0.027155
+Mean PPL(Q)/PPL(base)         :   1.131386 +/-   0.030722
+Mean PPL(Q)-PPL(base)         :   1.188842 +/-   0.336759
+
+====== KL divergence statistics ======
+Mean    KLD:   0.105645 +/-   0.009201
+Maximum KLD:   2.049697
+99.9%   KLD:   1.799668
+99.0%   KLD:   1.156695
+95.0%   KLD:   0.338154
+90.0%   KLD:   0.219796
+Median  KLD:   0.051634
+10.0%   KLD:   0.001478
+ 5.0%   KLD:   0.000319
+ 1.0%   KLD:   0.000037
+ 0.1%   KLD:   0.000007
+Minimum KLD:   0.000006
+
+====== Token probability statistics ======
+Mean    delta_p: -1.661 +/- 0.392 %
+Maximum delta_p: 31.094%
+99.9%   delta_p: 28.424%
+99.0%   delta_p: 19.779%
+95.0%   delta_p:  8.826%
+90.0%   delta_p:  4.833%
+75.0%   delta_p:  0.679%
+Median  delta_p: -0.037%
+25.0%   delta_p: -2.886%
+10.0%   delta_p: -9.233%
+ 5.0%   delta_p: -15.343%
+ 1.0%   delta_p: -37.213%
+ 0.1%   delta_p: -59.315%
+Minimum delta_p: -66.791%
+RMS delta_p    :  8.995 +/- 0.791 %
+Same top p: 87.647 +/- 1.458 %
+
+0.23.421.673 I kl_divergence: 15.00 seconds per pass - ETA 
+
+=== KLD: IQ3_M (imatrix) ===
+0.03.157.704 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.05.722.768 I cmn          init: llama threadpool init, n_threads = 4
+0.07.137.776 I 
+0.07.208.775 I system_info: n_threads = 4 (n_threads_batch = 4) / 8 | Vulkan : CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.07.299.460 I kl_divergence: computing over 2 chunks, n_ctx=512, batch_size=2048, n_seq=4
+0.12 minutes
+
+chunk             PPL               ln(PPL(Q)/PPL(base))          KL Divergence              delta_p RMS            Same top p
+   1       7.5768 +/-    1.3104       0.15735 +/-    0.04062       0.13640 +/-    0.01944    11.679 +/-  1.708 %    85.098 +/-  2.234 %
+   2      10.4441 +/-    1.4019       0.14344 +/-    0.03089       0.13708 +/-    0.01480    10.878 +/-  1.256 %    83.725 +/-  1.636 %
+
+====== Perplexity statistics ======
+Mean PPL(Q)                   :  10.444087 +/-   1.401921
+Mean PPL(base)                :   9.048500 +/-   1.165730
+Cor(ln(PPL(Q)), ln(PPL(base))):  97.32%
+Mean ln(PPL(Q)/PPL(base))     :   0.143437 +/-   0.030893
+Mean PPL(Q)/PPL(base)         :   1.154234 +/-   0.035658
+Mean PPL(Q)-PPL(base)         :   1.395587 +/-   0.378449
+
+====== KL divergence statistics ======
+Mean    KLD:   0.137082 +/-   0.014800
+Maximum KLD:   5.393572
+99.9%   KLD:   4.122120
+99.0%   KLD:   1.444551
+95.0%   KLD:   0.450943
+90.0%   KLD:   0.266076
+Median  KLD:   0.065291
+10.0%   KLD:   0.002051
+ 5.0%   KLD:   0.000354
+ 1.0%   KLD:   0.000057
+ 0.1%   KLD:   0.000022
+Minimum KLD:   0.000014
+
+====== Token probability statistics ======
+Mean    delta_p: -3.130 +/- 0.462 %
+Maximum delta_p: 33.851%
+99.9%   delta_p: 29.228%
+99.0%   delta_p: 14.556%
+95.0%   delta_p:  6.266%
+90.0%   delta_p:  2.911%
+75.0%   delta_p:  0.220%
+Median  delta_p: -0.225%
+25.0%   delta_p: -4.519%
+10.0%   delta_p: -11.410%
+ 5.0%   delta_p: -18.614%
+ 1.0%   delta_p: -40.226%
+ 0.1%   delta_p: -92.180%
+Minimum delta_p: -94.450%
+RMS delta_p    : 10.878 +/- 1.256 %
+Same top p: 83.725 +/- 1.636 %
+
+0.22.817.684 I kl_divergence: 15.52 seconds per pass - ETA 
+
+=== BENCH CPU: Q3_K_M (imatrix) ===
+load_backend: loaded RPC backend from C:\Users\Acer\AppData\Local\Microsoft\WinGet\Packages\ggml.llamacpp_Microsoft.Winget.Source_8wekyb3d8bbwe\ggml-rpc.dll
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = Intel(R) Iris(R) Xe Graphics (Intel Corporation) | uma: 1 | rebar: 1 | fp16: 1 | bf16: 0 | fp8: 0 | fp4: 0 | warp size: 32 | shared memory: 32768 | int dot: 1 | matrix cores: none
+ggml_vulkan: codegen: on (shaderc)
+load_backend: loaded Vulkan backend from C:\Users\Acer\AppData\Local\Microsoft\WinGet\Packages\ggml.llamacpp_Microsoft.Winget.Source_8wekyb3d8bbwe\ggml-vulkan.dll
+load_backend: loaded CPU backend from C:\Users\Acer\AppData\Local\Microsoft\WinGet\Packages\ggml.llamacpp_Microsoft.Winget.Source_8wekyb3d8bbwe\ggml-cpu-icelake.dll
+| model                          |       size |     params | backend    | ngl |  fa | dev          |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | --: | ------------ | --------------: | -------------------: |
+| qwen2 1.5B Q3_K - Medium       | 780.32 MiB |     1.54 B | Vulkan     |   0 |   0 | none         |           pp128 |         36.96 +/- 9.94 |
+| qwen2 1.5B Q3_K - Medium       | 780.32 MiB |     1.54 B | Vulkan     |   0 |   0 | none         |           tg128 |          4.17 +/- 0.15 |
+
+build: 22089e2be (13494)
+
+=== BENCH CPU: IQ3_M (imatrix) ===
+load_backend: loaded RPC backend from C:\Users\Acer\AppData\Local\Microsoft\WinGet\Packages\ggml.llamacpp_Microsoft.Winget.Source_8wekyb3d8bbwe\ggml-rpc.dll
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = Intel(R) Iris(R) Xe Graphics (Intel Corporation) | uma: 1 | rebar: 1 | fp16: 1 | bf16: 0 | fp8: 0 | fp4: 0 | warp size: 32 | shared memory: 32768 | int dot: 1 | matrix cores: none
+ggml_vulkan: codegen: on (shaderc)
+load_backend: loaded Vulkan backend from C:\Users\Acer\AppData\Local\Microsoft\WinGet\Packages\ggml.llamacpp_Microsoft.Winget.Source_8wekyb3d8bbwe\ggml-vulkan.dll
+load_backend: loaded CPU backend from C:\Users\Acer\AppData\Local\Microsoft\WinGet\Packages\ggml.llamacpp_Microsoft.Winget.Source_8wekyb3d8bbwe\ggml-cpu-icelake.dll
+| model                          |       size |     params | backend    | ngl |  fa | dev          |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | --: | ------------ | --------------: | -------------------: |
+| qwen2 1.5B IQ3_S mix - 3.66 bpw | 735.01 MiB |     1.54 B | Vulkan     |   0 |   0 | none         |           pp128 |        44.02 +/- 11.41 |
+| qwen2 1.5B IQ3_S mix - 3.66 bpw | 735.01 MiB |     1.54 B | Vulkan     |   0 |   0 | none         |           tg128 |          3.33 +/- 0.18 |
+
+build: 22089e2be (13494)

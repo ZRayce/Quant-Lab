@@ -1,0 +1,9 @@
+model,backend,quant_format,imatrix,file_size_mb,prompt_tok_s,prompt_std,gen_tok_s,gen_std,internal_label,session_utc,notes
+Qwen2.5-1.5B-Instruct,cpu,IQ3_M-imatrix,true,740.7,52.42,10.86,5.78,0.67,qwen2 1.5B IQ3_S mix - 3.66 bpw,2026-12-23T23:50:32Z,-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off
+Qwen2.5-1.5B-Instruct,cpu,Q3_K_M-imatrix,true,786.0,56.09,38.43,6.23,1.68,qwen2 1.5B Q3_K - Medium,2026-12-23T23:50:32Z,-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off
+Qwen2.5-1.5B-Instruct,cpu,Q3_K_M,false,786.0,60.42,3.23,6.23,0.7,qwen2 1.5B Q3_K - Medium,2026-12-23T23:50:32Z,-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off
+Qwen2.5-1.5B-Instruct,cpu,Q4_K_M-imatrix,true,940.4,42.37,10.06,6.16,2.32,qwen2 1.5B Q4_K - Medium,2026-12-23T23:50:32Z,-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off
+Qwen2.5-1.5B-Instruct,cpu,Q4_K_M,false,940.4,46.88,29.05,4.95,0.44,qwen2 1.5B Q4_K - Medium,2026-12-23T23:50:32Z,-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off
+Qwen2.5-1.5B-Instruct,cpu,Q5_K_M-imatrix,true,1072.9,68.75,18.7,4.8,0.43,qwen2 1.5B Q5_K - Medium,2026-12-23T23:50:32Z,-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off
+Qwen2.5-1.5B-Instruct,cpu,Q5_K_M,false,1072.9,52.76,16.72,6.79,0.16,qwen2 1.5B Q5_K - Medium,2026-12-23T23:50:32Z,-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off
+Qwen2.5-1.5B-Instruct,cpu,Q8_0,false,1570.3,22.68,2.44,3.75,0.55,qwen2 1.5B Q8_0,2026-12-23T23:50:32Z,-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off

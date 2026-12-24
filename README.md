@@ -40,13 +40,82 @@ Notes on limitations:
 - `--chunks 2` at `n_ctx=512` processes 1,024 context tokens, scoring the second half of each chunk (255 predictions per chunk, 510 scored tokens total). This is a laptop-feasible baseline, not a full WikiText-2 run: absolute PPL bars are wide, while paired KLD error bars clearly separate every tier.
 - Default `llama-quantize` was used without an importance matrix (`imatrix`); future work will test whether `llama-imatrix` reduces the Q3_K_M KLD spike.
 
+## QuantLab v1.3 Breakthrough (Multi-Domain Calibration + Surgical Mixed Precision)
+
+Combined a leak-free 20-chunk multi-domain `imatrix` (`--parse-special --process-output`) with per-tensor surgery protecting attention projections, edge layers (`blk.0,1,26,27`), and SwiGLU `ffn_down`. Full write-up: [docs/V1_3_BREAKTHROUGH_REPORT.md](docs/V1_3_BREAKTHROUGH_REPORT.md) and deprecated archive index: [metadata/DEPRECATED_MODELS.md](metadata/DEPRECATED_MODELS.md).
+
+- **`v1.3-IQ3_M-embq4` (`683.31 MiB`, 76.8% smaller than F16):** Exact same byte size as v1.2, cut Mean KLD by **19.4%** (`0.1684 -> 0.1357`) and PPL (`10.67 -> 10.31`), **beating `740.69 MiB` `IQ3_M-imatrix`** (`0.1371` KLD, `10.44` PPL) while keeping JSON `leftover: 7`, `$20`, `x = 7`, `11`, and `5/8` smoke test intact.
+- **`v1.3-IQ3_M-embq3` (`653.75 MiB`, 77.8% smaller than F16):** `4/8` strict problem solving, `5/8` smoke test (`IndexError` + `range(len(items))`), `8.13 tok/s` CPU decode.
+- **`v1.3-surg-swiglu-d2s-g2xs` (`527.36 MiB`, 82.1% smaller than F16):** Cut Mean KLD by **33.0%** vs `524.84 MiB` `IQ2_XS-imatrix` (`0.6577 -> 0.4406`), turned `0/8` loops into `3/8` problem solving and `5/8` smoke test, at **`12.29 +/- 1.22 tok/s`** CPU decode (valid JSON syntax; `leftover` slips to `1`).
+- **New v1.3 charts:** `results/quantlab_v1_3_breakthrough.png` and `results/quantlab_v1_3_speed_vs_capability.png`.
+
+## QuantLab v1.2 Update (Compression Floor & Problem-Solving Cliff: Down to 364.52 MiB)
+
+Built and tested 12 ultra-low-bit `imatrix` models spanning `697.81 MiB` down to `364.52 MiB` (`Q1_0`, 8.09x smaller than F16) across WikiText-2 KLD/PPL ([kld_summary_v1_2.csv](results/kld_summary_v1_2.csv)), paired CPU speed ([benchmarks_cpu_v1_2.csv](results/benchmarks_cpu_v1_2.csv)), and an 8-task problem-solving benchmark ([problem_solving_report.md](results/problem_solving_report.md)).
+
+- **Sub-700 MiB champion (`qwen-1.5b-IQ3_M-embq4-imatrix.gguf`, `683.31 MiB`, 76.8% smaller than F16):** Trimming only the tied 152K-vocab embedding (`--token-embedding-type q4_K`) saved `57.38 MiB` vs `IQ3_M-imatrix` (`740.69 MiB`) and `102.69 MiB` vs uncalibrated `Q3_K_M` (`786.00 MiB`) while beating uncalibrated `Q3_K_M` on PPL (`10.67` vs `10.87`), Mean KLD (`0.1684` vs `0.1968`), speed (`7.57 +/- 0.04 tok/s`), and keeping exact JSON math (`leftover: 7`), `$20` word problem, `95` sequence, and `total += x` bug explanation intact.
+- **Lowest coherent algebra:** `IQ2_M-imatrix` (`573.22 MiB`, `9.72 +/- 0.09 tok/s`, 1/8 strict). Below `525 MiB`, problem solving collapses into repetition loops (`0/8` to `1/8`), and `Q1_0-imatrix` (`364.52 MiB`) hits PPL `68.4 billion` (pure garbage).
+- **New v1.2 charts:** `results/quantlab_v1_2_compression_cliff.png` and `results/quantlab_v1_2_problem_solving.png`.
+
+## QuantLab v1.1 Update (imatrix, Archived Q3 Suite, Launchers, and ELI5 Paper)
+
+All 8 quantized builds plus `qwen-1.5b-imatrix.gguf` are archived safely in `models_archive/` (originals in `models/` untouched) with verified SHA256 hashes in [metadata/MANIFEST.json](metadata/MANIFEST.json) and [metadata/SHA256SUMS.txt](metadata/SHA256SUMS.txt).
+
+### New Docs and Guides
+- [MODELS_GUIDE.md](MODELS_GUIDE.md): Plain-English picker, RAM math (including honest 1 GB free vs total RAM guidance), and Q3 watch-outs.
+- [docs/RESEARCH_PAPER_ELI5.md](docs/RESEARCH_PAPER_ELI5.md): Beginner-friendly 7-section write-up with charts and honest limits.
+- [docs/LM_EVAL_GUIDE.md](docs/LM_EVAL_GUIDE.md): Optional lightweight `lm_eval[api]` setup against `llama-server`.
+- [ollama/README.md](ollama/README.md): Optional Ollama `Modelfile` templates for every quantized build.
+- [hf_release/README.md](hf_release/README.md): Hugging Face Model Card (Apache 2.0 attribution to `Qwen/Qwen2.5-1.5B-Instruct`, excluding `f16_base.kld` and F16 weights).
+- [results/smoke_test_report.md](results/smoke_test_report.md): Side-by-side raw replies from the 8-prompt practical sanity check (`-c 512`, CPU-only).
+
+### v1.1 imatrix Quality Summary (`llama-perplexity`, WikiText-2 `-c 512 --chunks 2`, 510 scored tokens)
+| Format | Size (MiB) | Paired PPL | Mean KLD vs F16 | Max KLD | Same Top Token | Worst Delta p | Paired v1.1 CPU `tg128` (tok/s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Q5_K_M-imatrix | 1,072.94 | 9.2705 +/- 1.2227 | 0.020264 +/- 0.003152 | 1.535041 | 94.706% | -40.181% | 4.80 +/- 0.43 |
+| Q4_K_M-imatrix | 940.38 | 9.3274 +/- 1.2223 | 0.033238 +/- 0.002295 | 0.521712 | 93.725% | -29.006% | 6.16 +/- 2.32 |
+| Q3_K_M-imatrix | 786.00 | 10.2373 +/- 1.3877 | 0.105645 +/- 0.009201 | 2.049697 | 87.647% | -66.791% | 6.23 +/- 1.68 |
+| IQ3_M-imatrix | 740.69 | 10.4441 +/- 1.4019 | 0.137082 +/- 0.014800 | 5.393572 | 83.725% | -94.450% | 5.78 +/- 0.67 |
+
+Full v1.1 charts live under `results/`: `quantlab_v1_1_overview.png`, `quantlab_v1_1_imatrix_impact.png`, `quantlab_v1_1_cpu_speed.png`, and `quantlab_v1_1_smoke_ram.png`. Note that `Q3_K_M` (uncalibrated) and `Q3_K_M-imatrix` tied at `6.23 tok/s` in the same v1.1 CPU session (`903.0 MiB` free RAM with background apps open; see [results/benchmarks_cpu_v1_1.csv](results/benchmarks_cpu_v1_1.csv)).
+
+### v1.1 Quick Commands
+```powershell
+# Check RAM, power state, and active background apps
+powershell -ExecutionPolicy Bypass -File scripts/check_env.ps1
+
+# Interactive launcher (add -LowRam for -c 512 -b 128 -ub 64)
+powershell -ExecutionPolicy Bypass -File scripts/run_model.ps1
+
+# OpenAI-compatible local server on http://127.0.0.1:8080
+powershell -ExecutionPolicy Bypass -File scripts/start_server.ps1 -Model qwen-1.5b-Q4_K_M-imatrix.gguf -LowRam
+
+# Verify SHA256 hashes and run the 8-prompt smoke test
+python scripts/verify_models.py --hash-only
+python scripts/verify_models.py --ctx 512
+
+# Dry-run Hugging Face upload plan (requires modern `hf` CLI only when using -Execute)
+powershell -ExecutionPolicy Bypass -File scripts/publish_hf.ps1
+```
+
 ## Repository Layout
 - `METHODOLOGY.md`: Quantization math, runtime constraints, and evaluation rules.
-- `scripts/quant_math.py`: From-scratch symmetric INT8 and INT4 quantizer (Python stdlib).
-- `scripts/benchmark.py`: Automated CPU vs Vulkan `llama-bench` runner (`-r 3`).
-- `scripts/eval_quality.py`: Loopback `llama-server` 10-prompt deterministic smoke test.
-- `results/`: Raw CSV and JSON outputs (`.kld` logits excluded via `.gitignore`).
-- `models/` and `data/`: Local-only model weights and test corpus (gitignored).
+- `MODELS_GUIDE.md`: Plain-English model guide and memory reality check.
+- `docs/`: `RESEARCH_PAPER_ELI5.md` and `LM_EVAL_GUIDE.md`.
+- `metadata/`: `MANIFEST.json` and `SHA256SUMS.txt`.
+- `ollama/`: Optional Ollama `Modelfile` templates.
+- `hf_release/`: Hugging Face Model Card (`README.md`) ready for upload staging.
+- `scripts/`:
+  - `quant_math.py`: From-scratch symmetric INT8 and INT4 quantizer (Python stdlib).
+  - `benchmark.py`: v1.0 CPU vs Vulkan `llama-bench` runner (`-r 3`).
+  - `eval_quality.py`: v1.0 loopback `llama-server` 10-prompt deterministic smoke test.
+  - `bench_v1_1.py`: Paired v1.1 CPU `llama-bench` runner (`results/benchmarks_cpu_v1_1.csv`).
+  - `build_manifest.py`: Rebuilds `metadata/MANIFEST.json` and `metadata/SHA256SUMS.txt`.
+  - `verify_models.py`: SHA256 verifier, strict `llama-perplexity` error parser, and 8-prompt smoke test.
+  - `make_charts.py`: Generates v1.1 high-contrast matplotlib charts.
+  - `run_model.ps1`, `start_server.ps1`, `check_env.ps1`, `publish_hf.ps1`: Windows launchers and helpers.
+- `results/`: Raw CSV, JSON, Markdown reports, and PNG charts (`.kld` logits excluded via `.gitignore`).
+- `models/`, `models_archive/`, and `data/`: Local-only weights, archive copies, and test corpus (gitignored).
 
 ## Quickstart
 ```powershell
@@ -61,4 +130,4 @@ python scripts/benchmark.py vulkan
 python scripts/eval_quality.py
 ```
 ## License
-Released under the [MIT License](LICENSE).
+Code, scripts, and documentation are released under the [MIT License](LICENSE). Quantized `Qwen2.5-1.5B-Instruct` GGUF weights inherit the upstream Apache 2.0 License from `Qwen/Qwen2.5-1.5B-Instruct`.
