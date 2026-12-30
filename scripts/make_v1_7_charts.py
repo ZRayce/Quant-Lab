@@ -45,7 +45,7 @@ def load_csv(fn: str, key: str = "variant") -> dict[str, dict]:
 
 
 def chart_gpsq_proof() -> None:
-    c4 = load_csv("v1_7_gpsq_4chunk_verify.csv")
+    c4 = load_csv("data/v1_7_gpsq_4chunk_verify.csv")
 
     fig, axes = plt.subplots(1, 2, figsize=(15.0, 5.5))
     fig.suptitle(
@@ -131,18 +131,18 @@ def chart_gpsq_proof() -> None:
         ha="center", fontsize=7.9, color=MUTED,
     )
     plt.tight_layout(rect=[0, 0.05, 1, 0.88])
-    out = RESULTS / "quantlab_v1_7_gpsq_proof.png"
+    out = RESULTS / "charts/quantlab_v1_7_gpsq_proof.png"
     fig.savefig(out, dpi=150, facecolor=BG)
     plt.close(fig)
     print(f"Wrote {out}")
 
 
 def chart_2c_vs_4c_and_limits() -> None:
-    c4 = load_csv("v1_7_gpsq_4chunk_verify.csv")
-    v17 = load_csv("v1_7_kld_summary.csv")
-    gpsq = load_csv("v1_7_gpsq_kld_summary.csv")
-    v15 = load_csv("v1_5_kld_summary.csv")
-    v16 = load_csv("v1_6_kld_summary.csv")
+    c4 = load_csv("data/v1_7_gpsq_4chunk_verify.csv")
+    v17 = load_csv("data/v1_7_kld_summary.csv")
+    gpsq = load_csv("data/v1_7_gpsq_kld_summary.csv")
+    v15 = load_csv("data/v1_5_kld_summary.csv")
+    v16 = load_csv("data/v1_6_kld_summary.csv")
 
     fig, axes = plt.subplots(1, 2, figsize=(14.6, 5.2))
     fig.suptitle(
@@ -210,7 +210,7 @@ def chart_2c_vs_4c_and_limits() -> None:
         ha="center", fontsize=7.9, color=MUTED,
     )
     plt.tight_layout(rect=[0, 0.05, 1, 0.88])
-    out = RESULTS / "quantlab_v1_7_gpsq_robustness.png"
+    out = RESULTS / "charts/quantlab_v1_7_gpsq_robustness.png"
     fig.savefig(out, dpi=150, facecolor=BG)
     plt.close(fig)
     print(f"Wrote {out}")

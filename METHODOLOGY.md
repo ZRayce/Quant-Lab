@@ -52,4 +52,4 @@ Scoring and precision rules:
 - Runtime: loopback `llama-server.exe` on pure CPU (`-dev none -ngl 0 -t 4 -c 2048`).
 - Deterministic sampling: `temperature=0.0`, `seed=42`, `max_tokens=96`.
 - Suite: 10 prompts covering JSON extraction, C pointers/strings, Python indexing, arithmetic, logic, constrained word-count writing, HTTP status codes, and log parsing.
-- Role and limitations: used strictly for qualitative failure inspection (`results/quality_details.json`), not model ranking. With `n=10`, strict substring/fence grading penalized valid paraphrases while base 1.5B reasoning flaws (such as claiming `len(nums)` returns a list in `F16`, `Q8_0`, and `Q5_K_M`) and word-count misses outweighed quantization differences.
+- Role and limitations: used strictly for qualitative failure inspection (`results/data/quality_details.json`), not model ranking. With `n=10`, strict substring/fence grading penalized valid paraphrases while base 1.5B reasoning flaws (such as claiming `len(nums)` returns a list in `F16`, `Q8_0`, and `Q5_K_M`) and word-count misses outweighed quantization differences.

@@ -46,10 +46,10 @@ def load_csv(fn: str, key: str) -> dict[str, dict]:
 
 
 def chart_extreme_curve() -> None:
-    v12 = load_csv("kld_summary_v1_2.csv", "variant")
-    v14 = load_csv("v1_4_kld_summary.csv", "variant")
-    v15 = load_csv("v1_5_kld_summary.csv", "variant")
-    v16 = load_csv("v1_6_kld_summary.csv", "variant")
+    v12 = load_csv("data/kld_summary_v1_2.csv", "variant")
+    v14 = load_csv("data/v1_4_kld_summary.csv", "variant")
+    v15 = load_csv("data/v1_5_kld_summary.csv", "variant")
+    v16 = load_csv("data/v1_6_kld_summary.csv", "variant")
 
     # Left: Sub-560 MiB PPL comparison (log scale)
     bars_data = [
@@ -64,8 +64,8 @@ def chart_extreme_curve() -> None:
     ]
 
     # Right: Combined n=20 Deep Eval across v1.5 + v1.6
-    d15 = json.loads((RESULTS / "v1_5_deep_eval.json").read_text(encoding="utf-8"))["models"]
-    d16 = json.loads((RESULTS / "v1_6_deep_eval.json").read_text(encoding="utf-8"))["models"]
+    d15 = json.loads((RESULTS / "data/v1_5_deep_eval.json").read_text(encoding="utf-8"))["models"]
+    d16 = json.loads((RESULTS / "data/v1_6_deep_eval.json").read_text(encoding="utf-8"))["models"]
     all_d = sorted(d15 + d16, key=lambda m: m["size_mib"], reverse=True)
 
     fig, axes = plt.subplots(1, 2, figsize=(15.4, 5.7))
@@ -149,14 +149,14 @@ def chart_extreme_curve() -> None:
         ha="center", fontsize=7.9, color=MUTED,
     )
     plt.tight_layout(rect=[0, 0.05, 1, 0.88])
-    out = RESULTS / "quantlab_v1_6_extreme_curve.png"
+    out = RESULTS / "charts/quantlab_v1_6_extreme_curve.png"
     fig.savefig(out, dpi=150, facecolor=BG)
     plt.close(fig)
     print(f"Wrote {out}")
 
 
 def chart_usability_matrix() -> None:
-    bat = json.loads((RESULTS / "v1_6_usability_battery.json").read_text(encoding="utf-8"))
+    bat = json.loads((RESULTS / "data/v1_6_usability_battery.json").read_text(encoding="utf-8"))
     models = bat["models"]
     check_ids = [c["id"] for c in models[0]["checks"]]
     pretty_checks = {
@@ -217,7 +217,7 @@ def chart_usability_matrix() -> None:
         ha="center", fontsize=7.8, color=MUTED,
     )
     plt.tight_layout(rect=[0, 0.055, 1, 0.88])
-    out = RESULTS / "quantlab_v1_6_usability_battery.png"
+    out = RESULTS / "charts/quantlab_v1_6_usability_battery.png"
     fig.savefig(out, dpi=150, facecolor=BG)
     plt.close(fig)
     print(f"Wrote {out}")

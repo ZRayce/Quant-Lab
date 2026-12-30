@@ -13,7 +13,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "results"
-STATS_TXT = RESULTS / "imatrix_v1_3_stats.txt"
+STATS_TXT = RESULTS / "reports/imatrix_v1_3_stats.txt"
 
 BG = "#FAF8F4"
 PANEL = "#FFFFFF"
@@ -128,7 +128,7 @@ def main() -> None:
         ha="center", fontsize=8.0, color=MUTED,
     )
     plt.tight_layout(rect=[0, 0.05, 1, 0.88])
-    out1 = RESULTS / "quantlab_v1_4_xray_profile.png"
+    out1 = RESULTS / "charts/quantlab_v1_4_xray_profile.png"
     fig.savefig(out1, dpi=150, facecolor=BG)
     plt.close(fig)
     print(f"Wrote {out1}")
@@ -138,12 +138,12 @@ def main() -> None:
         with (RESULTS / fn).open("r", encoding="utf-8", newline="") as f:
             return {r[key]: r for r in csv.DictReader(f)}
 
-    v12 = load_csv("kld_summary_v1_2.csv", "variant")
-    v13 = load_csv("v1_3_kld_summary.csv", "variant")
-    v14_p = RESULTS / "v1_4_kld_summary.csv"
+    v12 = load_csv("data/kld_summary_v1_2.csv", "variant")
+    v13 = load_csv("data/v1_3_kld_summary.csv", "variant")
+    v14_p = RESULTS / "data/v1_4_kld_summary.csv"
     if not v14_p.exists():
         return
-    v14 = load_csv("v1_4_kld_summary.csv", "variant")
+    v14 = load_csv("data/v1_4_kld_summary.csv", "variant")
 
     comps = []
     pairs = [
@@ -186,7 +186,7 @@ def main() -> None:
             ha="center", fontsize=8.0, color=MUTED,
         )
         plt.tight_layout(rect=[0, 0.045, 1, 0.91])
-        out2 = RESULTS / "quantlab_v1_4_xray_gains.png"
+        out2 = RESULTS / "charts/quantlab_v1_4_xray_gains.png"
         fig.savefig(out2, dpi=150, facecolor=BG)
         plt.close(fig)
         print(f"Wrote {out2}")

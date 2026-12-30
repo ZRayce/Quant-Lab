@@ -2,11 +2,11 @@
 
 *Push goal: look directly inside `Qwen2.5-1.5B-Instruct` activations with `llama-imatrix --show-statistics`, test whether protecting outlier "super-weight" tensors beats uniform compression below 500 MiB (including negative ablations), measure real Windows peak RAM (`PeakWorkingSet64`), verify unseen held-out prompts and fence-free grammar JSON, and archive every superseded model intact.*
 
-## 1. X-Ray Inside `Qwen2.5-1.5B-Instruct` (`results/imatrix_v1_3_stats.txt`)
+## 1. X-Ray Inside `Qwen2.5-1.5B-Instruct` (`results/reports/imatrix_v1_3_stats.txt`)
 
 Running `llama-imatrix.exe -m models\Qwen2.5-1.5B-Instruct-f16.gguf --in-file models\qwen-1.5b-imatrix-v1.3.gguf --show-statistics` revealed extreme concentration of outlier activations in five `ffn_down` tensors plus the tied embedding table, while the middle layers (`blk.6..20`) stay relatively calm:
 
-![X-Ray Inside Qwen2.5-1.5B-Instruct](../results/quantlab_v1_4_xray_profile.png)
+![X-Ray Inside Qwen2.5-1.5B-Instruct](../results/charts/quantlab_v1_4_xray_profile.png)
 
 | Tensor / Zone | Kurtosis | Activation Energy (`sum E[A^2]`) | H Norm | Gain | L2 Dist / Note |
 | --- | ---: | ---: | ---: | ---: | --- |
@@ -22,7 +22,7 @@ Running `llama-imatrix.exe -m models\Qwen2.5-1.5B-Instruct-f16.gguf --in-file mo
 
 ## 2. Full v1.4 Results (Quality, Problem Solving & Paired CPU Speed)
 
-Every v1.4 build used the leak-free 20-chunk multi-domain `qwen-1.5b-imatrix-v1.3.gguf` (`--parse-special --process-output`). `data/eval_corpus.txt` was never used for calibration. Paired `Mean PPL(base)` = `9.048500 +/- 1.165730`. Raw logs: [v1_4_kld_summary.csv](../results/v1_4_kld_summary.csv), [v1_4_problem_solving_report.md](../results/v1_4_problem_solving_report.md), [v1_4_benchmarks_cpu.csv](../results/v1_4_benchmarks_cpu.csv).
+Every v1.4 build used the leak-free 20-chunk multi-domain `qwen-1.5b-imatrix-v1.3.gguf` (`--parse-special --process-output`). `data/eval_corpus.txt` was never used for calibration. Paired `Mean PPL(base)` = `9.048500 +/- 1.165730`. Raw logs: [v1_4_kld_summary.csv](../results/data/v1_4_kld_summary.csv), [v1_4_problem_solving_report.md](../results/reports/v1_4_problem_solving_report.md), [v1_4_benchmarks_cpu.csv](../results/data/v1_4_benchmarks_cpu.csv).
 
 | Model | Size (MiB) | Shrink vs F16 | BPW | PPL | Mean KLD vs F16 | Same Top Token | Worst Drop | PS (/8) | Paired v1.4 `tg128` (tok/s) | Status |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
@@ -39,7 +39,7 @@ Every v1.4 build used the leak-free 20-chunk multi-domain `qwen-1.5b-imatrix-v1.
 
 ## 3. Matched-Size Comparisons (Wins AND Honest Negative Ablations)
 
-![QuantLab v1.4 Matched-Size KLD Comparisons](../results/quantlab_v1_4_xray_gains.png)
+![QuantLab v1.4 Matched-Size KLD Comparisons](../results/charts/quantlab_v1_4_xray_gains.png)
 
 1. **Sub-500 MiB breakthrough (`v1.4-xray-486m` vs `IQ2_XXS-imatrix` & `target500m-imatrix`):**
    - vs `IQ2_XXS-imatrix` (`487.35 MiB`): Mean KLD dropped **-33.64%** (`1.044633 -> 0.693195`, **1.51x** closer to F16), PPL dropped **-30.36%** (`24.34 -> 16.95`, **1.44x**), top-token match rose `58.824% -> 62.353%`.
@@ -60,9 +60,9 @@ Every v1.4 build used the leak-free 20-chunk multi-domain `qwen-1.5b-imatrix-v1.
 
 ## 4. Fresh Held-Out Generalization, Grammar JSON & Real Measured RAM
 
-To check against overfitting to our earlier 8-problem suite, [eval_v1_4_usability.py](../scripts/eval_v1_4_usability.py) ran 8 brand-new unseen prompts (`max_tokens=128`, `-c 512 -b 128 -ub 64 -np 1 -lm mmap --no-warmup`), a strict JSON-schema prompt via [chat_structured.py](../scripts/chat_structured.py), and recorded actual Windows `PeakWorkingSet64` RAM. Full report: [v1_4_usability_report.md](../results/v1_4_usability_report.md).
+To check against overfitting to our earlier 8-problem suite, [eval_v1_4_usability.py](../scripts/eval_v1_4_usability.py) ran 8 brand-new unseen prompts (`max_tokens=128`, `-c 512 -b 128 -ub 64 -np 1 -lm mmap --no-warmup`), a strict JSON-schema prompt via [chat_structured.py](../scripts/chat_structured.py), and recorded actual Windows `PeakWorkingSet64` RAM. Full report: [v1_4_usability_report.md](../results/reports/v1_4_usability_report.md).
 
-![QuantLab v1.4 Measured Peak RAM vs Held-Out Score](../results/quantlab_v1_4_ram_holdout.png)
+![QuantLab v1.4 Measured Peak RAM vs Held-Out Score](../results/charts/quantlab_v1_4_ram_holdout.png)
 
 | Model | File Size (MiB) | Peak Process RAM (MiB) | Held-Out (/8) | Grammar JSON (`response_format: json_schema`) | Observed Output |
 | --- | ---: | ---: | ---: | :---: | --- |

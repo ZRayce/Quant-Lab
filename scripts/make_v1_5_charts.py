@@ -48,12 +48,12 @@ def load_csv(fn: str, key: str) -> dict[str, dict]:
 
 
 def chart_frontier() -> None:
-    v11 = load_csv("kld_summary_v1_1.csv", "variant")
-    v12 = load_csv("kld_summary_v1_2.csv", "variant")
-    v13 = load_csv("v1_3_kld_summary.csv", "variant")
-    v14 = load_csv("v1_4_kld_summary.csv", "variant")
-    v15 = load_csv("v1_5_kld_summary.csv", "variant")
-    deep = json.loads((RESULTS / "v1_5_deep_eval.json").read_text(encoding="utf-8"))
+    v11 = load_csv("data/kld_summary_v1_1.csv", "variant")
+    v12 = load_csv("data/kld_summary_v1_2.csv", "variant")
+    v13 = load_csv("data/v1_3_kld_summary.csv", "variant")
+    v14 = load_csv("data/v1_4_kld_summary.csv", "variant")
+    v15 = load_csv("data/v1_5_kld_summary.csv", "variant")
+    deep = json.loads((RESULTS / "data/v1_5_deep_eval.json").read_text(encoding="utf-8"))
 
     # Left panel: v1.1-v1.5 Pareto Frontier (size_mib vs mean_kld, log scale)
     v11_12_pts = [
@@ -178,16 +178,16 @@ def chart_frontier() -> None:
         ha="center", fontsize=8.0, color=MUTED,
     )
     plt.tight_layout(rect=[0, 0.048, 1, 0.88])
-    out = RESULTS / "quantlab_v1_5_frontier.png"
+    out = RESULTS / "charts/quantlab_v1_5_frontier.png"
     fig.savefig(out, dpi=150, facecolor=BG)
     plt.close(fig)
     print(f"Wrote {out}")
 
 
 def chart_embedding_and_roles() -> None:
-    v13 = load_csv("v1_3_kld_summary.csv", "variant")
-    v14 = load_csv("v1_4_kld_summary.csv", "variant")
-    v15 = load_csv("v1_5_kld_summary.csv", "variant")
+    v13 = load_csv("data/v1_3_kld_summary.csv", "variant")
+    v14 = load_csv("data/v1_4_kld_summary.csv", "variant")
+    v15 = load_csv("data/v1_5_kld_summary.csv", "variant")
 
     emb_pts = [
         ("q4_K\n683 MiB", float(v13["v1.3-IQ3_M-embq4"]["mean_kld"]), float(v13["v1.3-IQ3_M-embq4"]["ppl_q"])),
@@ -198,7 +198,7 @@ def chart_embedding_and_roles() -> None:
     ]
 
     # Parse auto role BPW directly from v1_5_auto_recipes.md
-    rec_txt = (RESULTS / "v1_5_auto_recipes.md").read_text(encoding="utf-8")
+    rec_txt = (RESULTS / "reports/v1_5_auto_recipes.md").read_text(encoding="utf-8")
     roles = ["token_embd", "attn_output", "attn_v", "ffn_down", "attn_q/k", "ffn_up", "ffn_gate"]
     model_rows: dict[str, list[float]] = {}
     for m in re.finditer(r"^\|\s*`(v1\.5-auto-\d+m)`\s*\|\s*[\d.]+\s*\|\s*([\d.]+)\s*\|\s*([\d.]+)\s*\|\s*([\d.]+)\s*\|\s*([\d.]+)\s*\|\s*([\d.]+)\s*\|\s*([\d.]+)\s*\|\s*([\d.]+)\s*\|", rec_txt, re.MULTILINE):
@@ -263,14 +263,14 @@ def chart_embedding_and_roles() -> None:
         ha="center", fontsize=8.0, color=MUTED,
     )
     plt.tight_layout(rect=[0, 0.05, 1, 0.88])
-    out = RESULTS / "quantlab_v1_5_embedding_cliff.png"
+    out = RESULTS / "charts/quantlab_v1_5_embedding_cliff.png"
     fig.savefig(out, dpi=150, facecolor=BG)
     plt.close(fig)
     print(f"Wrote {out}")
 
 
 def chart_kvcache() -> None:
-    kv = json.loads((RESULTS / "v1_5_kvcache.json").read_text(encoding="utf-8"))
+    kv = json.loads((RESULTS / "data/v1_5_kvcache.json").read_text(encoding="utf-8"))
     runs = {r["label"]: r for r in kv["runs"] if r.get("status") == "ok"}
 
     fig, axes = plt.subplots(1, 2, figsize=(13.8, 5.2))
@@ -328,7 +328,7 @@ def chart_kvcache() -> None:
         ha="center", fontsize=8.0, color=MUTED,
     )
     plt.tight_layout(rect=[0, 0.05, 1, 0.88])
-    out = RESULTS / "quantlab_v1_5_kvcache.png"
+    out = RESULTS / "charts/quantlab_v1_5_kvcache.png"
     fig.savefig(out, dpi=150, facecolor=BG)
     plt.close(fig)
     print(f"Wrote {out}")

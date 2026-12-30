@@ -39,9 +39,9 @@ IM_V13 = MODELS / "qwen-1.5b-imatrix-v1.3.gguf"
 EVAL_CORPUS = DATA / "eval_corpus.txt"
 BASE_C4 = DATA / "f16_base_c4.kld"
 
-KLD_CSV = RESULTS / "v1_8_4chunk_verify.csv"
-PS_JSON = RESULTS / "v1_8_problem_solving.json"
-PS_MD = RESULTS / "v1_8_problem_solving_report.md"
+KLD_CSV = RESULTS / "data/v1_8_4chunk_verify.csv"
+PS_JSON = RESULTS / "data/v1_8_problem_solving.json"
+PS_MD = RESULTS / "reports/v1_8_problem_solving_report.md"
 
 
 def find_bin(name: str) -> str:
@@ -76,7 +76,7 @@ def main() -> None:
     ]
     rows = list(csv.DictReader(KLD_CSV.open("r", encoding="utf-8"))) if KLD_CSV.exists() else []
     done = {r["variant"]: r for r in rows}
-    v17_rows = {r["variant"]: r for r in csv.DictReader((RESULTS / "v1_7_gpsq_4chunk_verify.csv").open("r", encoding="utf-8"))}
+    v17_rows = {r["variant"]: r for r in csv.DictReader((RESULTS / "data/v1_7_gpsq_4chunk_verify.csv").open("r", encoding="utf-8"))}
 
     for var, fn, src_log, cfg_name, twin_var in surgs:
         if var in done and done[var].get("status") == "ok":

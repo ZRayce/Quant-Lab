@@ -46,8 +46,8 @@ def setup() -> None:
 
 def main() -> None:
     setup()
-    v19 = {r["variant"]: r for r in csv.DictReader((RESULTS / "v1_9_holdout_6chunk.csv").open("r", encoding="utf-8"))}
-    v20 = {r["variant"]: r for r in csv.DictReader((RESULTS / "v2_0_onpolicy_holdout_6chunk.csv").open("r", encoding="utf-8"))}
+    v19 = {r["variant"]: r for r in csv.DictReader((RESULTS / "data/v1_9_holdout_6chunk.csv").open("r", encoding="utf-8"))}
+    v20 = {r["variant"]: r for r in csv.DictReader((RESULTS / "data/v2_0_onpolicy_holdout_6chunk.csv").open("r", encoding="utf-8"))}
 
     fig, axes = plt.subplots(1, 2, figsize=(15.4, 5.65))
     fig.suptitle(
@@ -127,7 +127,7 @@ def main() -> None:
         ha="center", fontsize=7.7, color=MUTED,
     )
     plt.tight_layout(rect=[0, 0.05, 1, 0.88])
-    out = RESULTS / "quantlab_v2_0_capstone.png"
+    out = RESULTS / "charts/quantlab_v2_0_capstone.png"
     fig.savefig(out, dpi=150, facecolor=BG)
     plt.close(fig)
     print(f"Wrote {out}")

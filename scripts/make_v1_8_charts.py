@@ -43,7 +43,7 @@ def setup() -> None:
 
 def load_4c() -> dict[str, dict]:
     d: dict[str, dict] = {}
-    for fn in ("v1_7_gpsq_4chunk_verify.csv", "v1_8_4chunk_verify.csv"):
+    for fn in ("data/v1_7_gpsq_4chunk_verify.csv", "data/v1_8_4chunk_verify.csv"):
         with (RESULTS / fn).open("r", encoding="utf-8", newline="") as f:
             for r in csv.DictReader(f):
                 d[r["variant"]] = r
@@ -146,7 +146,7 @@ def chart_phase_transition() -> None:
         ha="center", fontsize=7.9, color=MUTED,
     )
     plt.tight_layout(rect=[0, 0.05, 1, 0.88])
-    out = RESULTS / "quantlab_v1_8_phase_transition.png"
+    out = RESULTS / "charts/quantlab_v1_8_phase_transition.png"
     fig.savefig(out, dpi=150, facecolor=BG)
     plt.close(fig)
     print(f"Wrote {out}")
@@ -253,7 +253,7 @@ def chart_sub400_frontier() -> None:
         ha="center", fontsize=7.8, color=MUTED,
     )
     plt.tight_layout(rect=[0, 0.05, 1, 0.88])
-    out = RESULTS / "quantlab_v1_8_sub400_frontier.png"
+    out = RESULTS / "charts/quantlab_v1_8_sub400_frontier.png"
     fig.savefig(out, dpi=150, facecolor=BG)
     plt.close(fig)
     print(f"Wrote {out}")

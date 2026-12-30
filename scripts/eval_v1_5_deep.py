@@ -30,8 +30,8 @@ import verify_models as vm
 MODELS = ROOT / "models"
 ARCHIVE = ROOT / "models_archive"
 RESULTS = ROOT / "results"
-OUT_JSON = RESULTS / "v1_5_deep_eval.json"
-OUT_MD = RESULTS / "v1_5_deep_eval_report.md"
+OUT_JSON = RESULTS / "data/v1_5_deep_eval.json"
+OUT_MD = RESULTS / "reports/v1_5_deep_eval_report.md"
 
 
 def resolve(fn: str) -> Path:

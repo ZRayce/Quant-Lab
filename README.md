@@ -4,7 +4,7 @@ Hands-on study of how small you can shrink **`Qwen2.5-1.5B-Instruct`** (`2,950.3
 
 > **Start here:** [Full Research Paper (`v1.0` to `v2.0`)](docs/QUANTLAB_V2_0_PAPER.md) | [Breakthrough Guide (`sGPSQ`)](BREAKTHROUGH.md) | [Beginner ELI5 Paper](docs/RESEARCH_PAPER_ELI5.md) | [Models Guide](MODELS_GUIDE.md) | [Manifest (`87` files)](metadata/MANIFEST.json)
 
-![QuantLab v2.0 Capstone](results/quantlab_v2_0_capstone.png)
+![QuantLab v2.0 Capstone](results/charts/quantlab_v2_0_capstone.png)
 
 ## Target Hardware and Environment
 - **OS:** Windows 11
@@ -39,11 +39,11 @@ On **`1,530` strictly held-out unseen WikiText-2 tokens** (`v1.9`, zero overlap 
 - **Surgical `--gate-types iq1_s` (`bytes_diff = +0`) never hurt any budget:** `+0.12%` tie at `525 MiB`, **`-8.58%` (`z = -1.98`) at `485 MiB`**, **`-11.07%` (`z = -3.24`) at `435 MiB`**, and **`-10.61%` (`z = -3.42`) at `400 MiB`**.
 - **Flagship `v1.8-sel-485m` (`484.99 MiB`, `6.08x` smaller, only `4` `iq1_s` gates flipped)** jumped from `4/20` to **`9/20`** deep eval and passed **`6/8`** usability battery checks (including `exec_code_dedupe` 3/3 unit tests and 3-fact 1,554-token RAG), beating both full swap (`4/8`) and global no-1-bit `v1.9-no1b-485m` (`4/8`, `0/3` RAG).
 
-![QuantLab v1.9 Out-of-Sample Proof](results/quantlab_v1_9_holdout_proof.png)
+![QuantLab v1.9 Out-of-Sample Proof](results/charts/quantlab_v1_9_holdout_proof.png)
 
-![QuantLab v1.8 Surgical sGPSQ Phase Transition](results/quantlab_v1_8_phase_transition.png)
+![QuantLab v1.8 Surgical sGPSQ Phase Transition](results/charts/quantlab_v1_8_phase_transition.png)
 
-![QuantLab v1.8 Sub-400 MiB Frontier](results/quantlab_v1_8_sub400_frontier.png)
+![QuantLab v1.8 Sub-400 MiB Frontier](results/charts/quantlab_v1_8_sub400_frontier.png)
 
 ### Reproduce sGPSQ in Two Commands
 ```powershell
@@ -69,7 +69,7 @@ Replacing `v1.3` multi-domain `imatrix` with `qwen-1.5b-imatrix-onpolicy-v2.0.gg
 
 Pure CPU beat Vulkan iGPU `2.02x` to `2.32x` on reply speed (`llama-bench -t 4 -p 128 -n 128 -r 3 -fa off`), while uncalibrated `Q3_K_M` hit a sharp KLD spike (`0.1968`, `83.73%` top-token match).
 
-![QuantLab Benchmark Summary](results/quantlab_benchmark.png)
+![QuantLab Benchmark Summary](results/charts/quantlab_benchmark.png)
 
 | Format | Size (MB) | Shrink vs F16 | CPU PP (tok/s) | CPU TG (tok/s) | Vulkan PP (tok/s) | Vulkan TG (tok/s) | Uncal Mean KLD | Same Top Token |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -88,8 +88,8 @@ Pure CPU beat Vulkan iGPU `2.02x` to `2.32x` on reply speed (`llama-bench -t 4 -
 
 Exact-byte 3-way permutation (`498,445,920 B`, `475.36 MiB`, `1,020` tok): `ffn_up=iq1_s` beat `ffn_gate=iq1_s` by `-15.34%` KLD (`z = -3.33`) and `ffn_down=iq1_s` by `-14.59%` (`z = -3.14`). Even isolated strictly to `ffn_gate`, `Q1_0` (`PPL 2,261-2,976`) and `TQ1_0` (`PPL 670,026`) collapsed. Report: [docs/V1_7_GPSQ_BREAKTHROUGH.md](docs/V1_7_GPSQ_BREAKTHROUGH.md).
 
-![QuantLab v1.7 GPSQ Proof](results/quantlab_v1_7_gpsq_proof.png)
-![QuantLab v1.7 Honesty Check](results/quantlab_v1_7_gpsq_robustness.png)
+![QuantLab v1.7 GPSQ Proof](results/charts/quantlab_v1_7_gpsq_proof.png)
+![QuantLab v1.7 Honesty Check](results/charts/quantlab_v1_7_gpsq_robustness.png)
 </details>
 
 <details>
@@ -97,8 +97,8 @@ Exact-byte 3-way permutation (`498,445,920 B`, `475.36 MiB`, `1,020` tok): `ffn_
 
 `v1.6-asym-495m` beat `v1.5-auto-485m` across every metric (`10/20` vs `4/20` deep eval). `v1.6-auto-400m` (`400.00 MiB`, `7.38x` smaller) achieved `15.12x` lower PPL vs `IQ1_S`. All `7/7` tested models down to `485.49 MiB` passed 3-turn memory, bullets, stability, and 3-fact 1.5K RAG. Report: [docs/V1_6_USABILITY_REPORT.md](docs/V1_6_USABILITY_REPORT.md).
 
-![QuantLab v1.6 Extreme Curve](results/quantlab_v1_6_extreme_curve.png)
-![QuantLab v1.6 Usability Battery](results/quantlab_v1_6_usability_battery.png)
+![QuantLab v1.6 Extreme Curve](results/charts/quantlab_v1_6_extreme_curve.png)
+![QuantLab v1.6 Usability Battery](results/charts/quantlab_v1_6_usability_battery.png)
 </details>
 
 <details>
@@ -106,9 +106,9 @@ Exact-byte 3-way permutation (`498,445,920 B`, `475.36 MiB`, `1,020` tok): `ffn_
 
 `v1.5-auto-525m` (`524.99 MiB`) scored `12/20` deep at `653.5 MiB` RAM. Dropping `token_embd` to `q2_0` detonated KLD `10.9x` (`0.256 -> 2.788`), and `Q2_0`/`TQ2_0`/`PTQ1_0` collapsed (`0.000%` top-1). Enabling `-KvQuant` (`q8_0` KV cache + Flash Attention) cut 4K RAM `-75.7 MiB` and doubled speed (`1.99x`); `q4_0` KV broke. Report: [docs/V1_5_BREAKTHROUGH_REPORT.md](docs/V1_5_BREAKTHROUGH_REPORT.md).
 
-![QuantLab v1.5 Frontier](results/quantlab_v1_5_frontier.png)
-![QuantLab v1.5 Embedding Cliff](results/quantlab_v1_5_embedding_cliff.png)
-![QuantLab v1.5 KV Cache](results/quantlab_v1_5_kvcache.png)
+![QuantLab v1.5 Frontier](results/charts/quantlab_v1_5_frontier.png)
+![QuantLab v1.5 Embedding Cliff](results/charts/quantlab_v1_5_embedding_cliff.png)
+![QuantLab v1.5 KV Cache](results/charts/quantlab_v1_5_kvcache.png)
 </details>
 
 <details>
@@ -116,9 +116,9 @@ Exact-byte 3-way permutation (`498,445,920 B`, `475.36 MiB`, `1,020` tok): `ffn_
 
 Only 4 edge layers hold giant outliers (`blk.1.ffn_down` Kurt `5,054`). `v1.4-IQ3_M-embiq3xxs` (`643.32 MiB`) fit `834.7 MiB` peak RAM (`6/8` unseen held-out, `14/20` deep, `7/8` battery). `q6_K` overrides backfired at `527 MiB` (`+34.09%` KLD), and pruning `blk.9` raised KLD to `0.2395`. Report: [docs/V1_4_XRAY_REPORT.md](docs/V1_4_XRAY_REPORT.md).
 
-![QuantLab v1.4 X-Ray Profile](results/quantlab_v1_4_xray_profile.png)
-![QuantLab v1.4 X-Ray Gains](results/quantlab_v1_4_xray_gains.png)
-![QuantLab v1.4 RAM vs Holdout](results/quantlab_v1_4_ram_holdout.png)
+![QuantLab v1.4 X-Ray Profile](results/charts/quantlab_v1_4_xray_profile.png)
+![QuantLab v1.4 X-Ray Gains](results/charts/quantlab_v1_4_xray_gains.png)
+![QuantLab v1.4 RAM vs Holdout](results/charts/quantlab_v1_4_ram_holdout.png)
 </details>
 
 <details>
@@ -126,8 +126,8 @@ Only 4 edge layers hold giant outliers (`blk.1.ffn_down` Kurt `5,054`). `v1.4-IQ
 
 `v1.3-IQ3_M-embq4` (`683.31 MiB`) cut Mean KLD `-19.4%` (`0.1684 -> 0.1357`) at the exact same byte size, beating `740.69 MiB` `IQ3_M-imatrix`. `v1.3-surg-swiglu-d2s-g2xs` (`527.36 MiB`) cut KLD `-33.0%` vs `IQ2_XS-imatrix` at `12.29 tok/s`. Report: [docs/V1_3_BREAKTHROUGH_REPORT.md](docs/V1_3_BREAKTHROUGH_REPORT.md).
 
-![QuantLab v1.3 Breakthrough](results/quantlab_v1_3_breakthrough.png)
-![QuantLab v1.3 Speed vs Capability](results/quantlab_v1_3_speed_vs_capability.png)
+![QuantLab v1.3 Breakthrough](results/charts/quantlab_v1_3_breakthrough.png)
+![QuantLab v1.3 Speed vs Capability](results/charts/quantlab_v1_3_speed_vs_capability.png)
 </details>
 
 <details>
@@ -135,14 +135,14 @@ Only 4 edge layers hold giant outliers (`blk.1.ffn_down` Kurt `5,054`). `v1.4-IQ
 
 `IQ3_M-embq4-imatrix` (`683.31 MiB`) beat `786 MiB` uncalibrated `Q3_K_M` while saving `102.69 MiB`. Below `525 MiB`, default problem solving collapsed into loops, and `Q1_0` (`364.52 MiB`) hit PPL `68.4 billion`.
 
-![QuantLab v1.2 Compression Cliff](results/quantlab_v1_2_compression_cliff.png)
-![QuantLab v1.2 Problem Solving](results/quantlab_v1_2_problem_solving.png)
+![QuantLab v1.2 Compression Cliff](results/charts/quantlab_v1_2_compression_cliff.png)
+![QuantLab v1.2 Problem Solving](results/charts/quantlab_v1_2_problem_solving.png)
 </details>
 
 <details>
 <summary><b>v1.1: `imatrix` Calibration, Q3 Rescue & Smoke Checks</b></summary>
 
-`imatrix` cut `Q3_K_M` KLD nearly in half (`0.1968 -> 0.105645`) and `Q4_K_M` by `-37.5%` (`0.0532 -> 0.033238`) for `+224` bytes. Full raw outputs: [results/smoke_test_report.md](results/smoke_test_report.md).
+`imatrix` cut `Q3_K_M` KLD nearly in half (`0.1968 -> 0.105645`) and `Q4_K_M` by `-37.5%` (`0.0532 -> 0.033238`) for `+224` bytes. Full raw outputs: [results/reports/smoke_test_report.md](results/reports/smoke_test_report.md).
 
 | Format | Size (MiB) | Paired PPL | Mean KLD vs F16 | Same Top Token | Worst Delta p | Paired v1.1 `tg128` (tok/s) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -151,10 +151,10 @@ Only 4 edge layers hold giant outliers (`blk.1.ffn_down` Kurt `5,054`). `v1.4-IQ
 | Q3_K_M-imatrix | 786.00 | 10.2373 +/- 1.3877 | 0.105645 +/- 0.009201 | 87.647% | -66.791% | 6.23 +/- 1.68 |
 | IQ3_M-imatrix | 740.69 | 10.4441 +/- 1.4019 | 0.137082 +/- 0.014800 | 83.725% | -94.450% | 5.78 +/- 0.67 |
 
-![QuantLab v1.1 Overview](results/quantlab_v1_1_overview.png)
-![QuantLab v1.1 imatrix Impact](results/quantlab_v1_1_imatrix_impact.png)
-![QuantLab v1.1 CPU Speed](results/quantlab_v1_1_cpu_speed.png)
-![QuantLab v1.1 Smoke and RAM](results/quantlab_v1_1_smoke_ram.png)
+![QuantLab v1.1 Overview](results/charts/quantlab_v1_1_overview.png)
+![QuantLab v1.1 imatrix Impact](results/charts/quantlab_v1_1_imatrix_impact.png)
+![QuantLab v1.1 CPU Speed](results/charts/quantlab_v1_1_cpu_speed.png)
+![QuantLab v1.1 Smoke and RAM](results/charts/quantlab_v1_1_smoke_ram.png)
 </details>
 
 ---

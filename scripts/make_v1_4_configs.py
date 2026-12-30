@@ -1,6 +1,6 @@
 """Generate data-driven v1.4 X-ray super-weight tensor recipes for Qwen2.5-1.5B-Instruct.
 
-Informed directly by results/imatrix_v1_3_stats.txt (llama-imatrix --show-statistics):
+Informed directly by results/reports/imatrix_v1_3_stats.txt (llama-imatrix --show-statistics):
 - Monster outlier ffn_down tensors (super-weights):
     blk.1.ffn_down  (Kurt 5054.68, E[A^2] 50089.82, H Norm  8.11%)
     blk.24.ffn_down (Kurt 3561.21, E[A^2]  1933.26, H Norm 86.42%)

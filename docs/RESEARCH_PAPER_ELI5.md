@@ -37,7 +37,7 @@ Every test ran on pure CPU (`-dev none -ngl 0 -t 4 -fa off`) with `llama.cpp` bu
 ## 4. What Happened
 
 ### Overview Chart
-![QuantLab v1.1 Overview](../results/quantlab_v1_1_overview.png)
+![QuantLab v1.1 Overview](../results/charts/quantlab_v1_1_overview.png)
 
 ### Numbers at a Glance
 
@@ -59,7 +59,7 @@ Every test ran on pure CPU (`-dev none -ngl 0 -t 4 -fa off`) with `llama.cpp` bu
 - **Perplexity / PPL (how confused was it?):** Lower means less surprised by real English text. Moving from `F16` (`9.05` paired base) to `Q5_K_M-imatrix` (`9.27`) or `Q4_K_M-imatrix` (`9.33`) barely moves confusion (+2.45% and +3.08%). Moving down to 3-bit raises confusion more clearly (`Q3_K_M-imatrix` `10.24`, +13.14%; `IQ3_M-imatrix` `10.44`, +15.42%; uncalibrated `Q3_K_M` `10.87`, +20.17%).
 - **KL Divergence / Mean KLD (how far did it drift from the teacher?):** Lower means its word guesses match the full-size `F16` model more closely. This is where `imatrix` shines brightest:
 
-![Before vs After imatrix Impact](../results/quantlab_v1_1_imatrix_impact.png)
+![Before vs After imatrix Impact](../results/charts/quantlab_v1_1_imatrix_impact.png)
 
   - `Q5_K_M`: `0.0228` dropped to `0.0203` (**-11.1%**, **1.13x** closer to F16), and top-word match rose from `91.6%` to `94.7%` (though its single worst confidence drop went slightly from `-36.02%` to `-40.18%`).
   - `Q4_K_M`: `0.0532` dropped to `0.0332` (**-37.5%**, **1.60x** closer to F16).
@@ -67,7 +67,7 @@ Every test ran on pure CPU (`-dev none -ngl 0 -t 4 -fa off`) with `llama.cpp` bu
 - **Same top word (how often did it pick the exact same next word as F16?):** Higher is better. `Q5_K_M-imatrix` matched `94.7%` of top picks. Uncalibrated `Q3_K_M` and `IQ3_M-imatrix` matched `83.7%` (roughly 1 in 6 words changed).
 - **How fast did it talk (`tok/s`)?** Tokens are roughly short word pieces (about 3/4 of a word). In our paired v1.1 CPU session (when Windows had only **903.0 MiB free RAM** with Discord, Brave, ProtonVPN, Antigravity, and WebView2 open), the quantized models wrote replies at roughly **3.75 to 6.79 tok/s**, and reading speed (`pp128`) had very wide error bars because background apps shared the CPU.
 
-![Paired CPU Reading vs Writing Speed](../results/quantlab_v1_1_cpu_speed.png)
+![Paired CPU Reading vs Writing Speed](../results/charts/quantlab_v1_1_cpu_speed.png)
 
 - **Did it still follow directions? (8-prompt smoke test):** Numbers alone do not show real replies, so we asked 6 models the same 8 everyday questions at low-RAM settings (`-c 512 -np 1 --no-warmup`). Every single model ran with **zero crashes**.
   - All 6 answered `Canberra` (capital of Australia), solved `3 x 7 - 4 = 17`, summarized the power-outage paragraph, and honestly replied `I don't know.` when asked for a private laptop serial number.
@@ -75,7 +75,7 @@ Every test ran on pure CPU (`-dev none -ngl 0 -t 4 -fa off`) with `llama.cpp` bu
   - **The clearest real-world bug gap:** on the Python off-by-one bug prompt, **uncalibrated `Q3_K_M` was the only model that failed**, inventing the broken code `range(len(items) + 1, len(items) + 2)`. Every `-imatrix` model (`Q5_K_M-imatrix`, `Q4_K_M-imatrix`, `Q3_K_M-imatrix`, `IQ3_M-imatrix`) and `Q8_0` gave the right fix `range(len(items))`.
   - Strict word counts were hit-or-miss for every 1.5B model: only `Q5_K_M-imatrix` stayed at 18 words AND included both `CPU` and `RAM` on the multi-constraint prompt.
 
-![Memory Footprint and Smoke Test](../results/quantlab_v1_1_smoke_ram.png)
+![Memory Footprint and Smoke Test](../results/charts/quantlab_v1_1_smoke_ram.png)
 
 ## 5. Which One Should You Pick?
 
@@ -91,7 +91,7 @@ Every test ran on pure CPU (`-dev none -ngl 0 -t 4 -fa off`) with `llama.cpp` bu
 - **One small model only:** Everything here is `Qwen2.5-1.5B-Instruct`. Larger models (7B, 8B, 14B) behave differently when shrunk to 3-bit or 4-bit.
 - **One laptop:** Tested on a single Windows 11 laptop (`i5-1135G7`, 8 GB RAM) with real background apps open (`903.0 MiB` free RAM during the v1.1 CPU speed run). That explains why the v1.1 speed error bars are wide and why speed rankings between `Q4_K_M` and `Q5_K_M` shifted compared to the cleaner v1.0 session.
 - **Short text test:** WikiText-2 KLD used `--chunks 2` at `-c 512` (`510` scored tokens). That separates the quantization tiers cleanly with paired KLD error bars, but it is not a full leaderboard run.
-- **Small prompt set:** Our 8-prompt smoke test is a practical inspection tool, not a statistical exam. Full side-by-side replies live in [smoke_test_report.md](../results/smoke_test_report.md).
+- **Small prompt set:** Our 8-prompt smoke test is a practical inspection tool, not a statistical exam. Full side-by-side replies live in [smoke_test_report.md](../results/reports/smoke_test_report.md).
 
 ## 7. v1.2 Update: How Low Can We Go? (Pushing Down to 365 MiB)
 
@@ -99,7 +99,7 @@ After v1.1, we asked a follow-up question: **what is the absolute smallest size 
 
 We built **12 smaller `imatrix` models** all the way down to **`364.52 MiB`** (`Q1_0`, **8.09x smaller** than F16) and tested every single one on KLD/PPL and an 8-task problem-solving exam (word problem math, algebra, logic ordering, number sequence, combinatorics, Python bug fix, binary search, and JSON budget math).
 
-![QuantLab v1.2 Compression Cliff](../results/quantlab_v1_2_compression_cliff.png)
+![QuantLab v1.2 Compression Cliff](../results/charts/quantlab_v1_2_compression_cliff.png)
 
 ### The Big Secret Inside Qwen2.5-1.5B
 Its word dictionary (tied `token_embd` table, `151,936` words) is **huge** for a tiny model (`445.12 MiB` in F16). Default tiny quantizations still leave that dictionary large (`~153 MiB`), squeezing the actual thinking layers instead. When we trimmed **only the dictionary** (`--token-embedding-type q4_K`) and kept the thinking layers at `IQ3_M`, we got:
@@ -110,7 +110,7 @@ Its word dictionary (tied `token_embd` table, `151,936` words) is **huge** for a
   - **Faster CPU speed** than `IQ3_M-imatrix` (`7.57 +/- 0.04` vs `7.02 +/- 0.18 tok/s` decode, `93.67` prompt read).
   - **Still solved the practical tasks:** `$20` word problem, `95` sequence, `total += x` bug explanation + fix, exact JSON (`leftover: 7`, wrapped in fences), and reached `x = 35 / 5` on algebra before the 110-token cap.
 
-![QuantLab v1.2 Problem-Solving Matrix and Speed](../results/quantlab_v1_2_problem_solving.png)
+![QuantLab v1.2 Problem-Solving Matrix and Speed](../results/charts/quantlab_v1_2_problem_solving.png)
 
 ### Where Everything Breaks (The Real Cliff)
 - **`IQ3_XXS-imatrix` (`637.82 MiB`) and `Q2_K-imatrix` (`644.98 MiB`):** Still speak clearly and solve algebra (`x = 7`), but JSON math breaks (`leftover: 8` or `1`).
@@ -129,9 +129,9 @@ Yes! Keeping `eval_corpus.txt` completely untouched (zero cheating):
 - **`v1.3-IQ3_M-embq3` (`653.75 MiB`, 77.8% smaller than F16):** Tighter dictionary (`q3_K`), scoring **`4/8` strict on problem solving** and **`5/8` on the smoke test** at `8.13 tok/s` (JSON `leftover` slipped to `8`).
 - **`v1.3-surg-swiglu-d2s-g2xs` (`527.36 MiB`, 82.1% smaller than F16):** By protecting attention, the first/last 2 layers, and `ffn_down`, this **527 MiB** build cut KLD by **33.0%** vs `524.84 MiB` `IQ2_XS` (`0.6577 -> 0.4406`), jumped from `0/8` loops to **`3/8` problem solving** and **`5/8` smoke test**, and ran at **`12.29 tok/s`** on pure CPU!
 
-![QuantLab v1.3 Breakthrough](../results/quantlab_v1_3_breakthrough.png)
+![QuantLab v1.3 Breakthrough](../results/charts/quantlab_v1_3_breakthrough.png)
 
-![QuantLab v1.3 Speed vs Capability](../results/quantlab_v1_3_speed_vs_capability.png)
+![QuantLab v1.3 Speed vs Capability](../results/charts/quantlab_v1_3_speed_vs_capability.png)
 
 Honest catch: below `683 MiB`, JSON subtraction slips (`leftover: 8` or `1`), and `527 MiB` occasionally mixes up code explanations or copies summary sentences verbatim. Every deprecated model is saved safely under `models_archive/` and `models_archive/deprecated/` (see [V1_3_BREAKTHROUGH_REPORT.md](V1_3_BREAKTHROUGH_REPORT.md) and [DEPRECATED_MODELS.md](../metadata/DEPRECATED_MODELS.md)).
 
@@ -139,7 +139,7 @@ Honest catch: below `683 MiB`, JSON subtraction slips (`leftover: 8` or `1`), an
 
 In v1.4, we took an X-ray inside the model using `llama-imatrix --show-statistics`. Imagine finding out that out of 28 storybook pages, only **4 pages** (`blk.1`, `blk.2`, `blk.26`, `blk.27`) hold giant neon highlights (outlier spikes up to **5,054** kurtosis in `blk.1.ffn_down`!), while the middle pages (`blk.6..20`) stay calm and quiet.
 
-![X-Ray Inside Qwen2.5-1.5B-Instruct](../results/quantlab_v1_4_xray_profile.png)
+![X-Ray Inside Qwen2.5-1.5B-Instruct](../results/charts/quantlab_v1_4_xray_profile.png)
 
 What we tested (and what actually worked vs flopped):
 - **Protecting those 4 neon pages helped below 500 MiB:**
@@ -149,9 +149,9 @@ What we tested (and what actually worked vs flopped):
 - **New real-world RAM champion (`v1.4-IQ3_M-embiq3xxs`, `643.32 MiB`):** By trimming just the word dictionary to `iq3_xxs`, it used only **`834.7 MiB` of real Windows peak RAM** (saving `164.7 MiB` vs `v1.3-IQ3_M-embq4` at `999.4 MiB`), scored **`6/8` on 8 brand-new unseen prompts**, and passed strict fence-free JSON (`total_usd: 41`) via `scripts/chat_structured.py`!
 - **Layer pruning (`v1.4-prune-blk9`, 27 layers, `634.21 MiB`):** Removing the calmest layer (`blk.9`) kept worst confidence drop lowest under 900 MiB (`-74.95%`), though KLD climbed and JSON math slipped, so we archived it.
 
-![QuantLab v1.4 Matched-Size KLD Comparisons](../results/quantlab_v1_4_xray_gains.png)
+![QuantLab v1.4 Matched-Size KLD Comparisons](../results/charts/quantlab_v1_4_xray_gains.png)
 
-![QuantLab v1.4 Measured Peak RAM vs Held-Out Score](../results/quantlab_v1_4_ram_holdout.png)
+![QuantLab v1.4 Measured Peak RAM vs Held-Out Score](../results/charts/quantlab_v1_4_ram_holdout.png)
 
 Full technical details and negative ablations are in [V1_4_XRAY_REPORT.md](V1_4_XRAY_REPORT.md).
 
@@ -166,11 +166,11 @@ What it discovered surprised us:
 - **Big bonus for long chats (`q8_0` memory cache):** Turning on `-KvQuant` (`q8_0` KV cache + Flash Attention) let `v1.4-IQ3_M-embiq3xxs` remember a secret passcode hidden inside **2,153 tokens (`-c 4096`)** using **`797.0 MiB` RAM** (saving `75.7 MiB`) and talking **2x faster** (`5.55` vs `2.79 tok/s`)! (Skip `q4_0` KV cache: it turned answers into word soup.)
 - **New extreme records (and honest flops):** `v1.5-auto-485m` (`0.6646` KLD) and `v1.5-auto-435m` (`24.89` PPL vs `156.80` on `IQ1_M`) set new size-vs-drift records, while `Q2_0`, `TQ2_0`, and `PTQ1_0` with trimmed embeddings collapsed completely (`0%` top-word match).
 
-![QuantLab v1.5 Frontier and Deep 20-Prompt Eval](../results/quantlab_v1_5_frontier.png)
+![QuantLab v1.5 Frontier and Deep 20-Prompt Eval](../results/charts/quantlab_v1_5_frontier.png)
 
-![Two Structural Discoveries in Qwen2.5-1.5B-Instruct](../results/quantlab_v1_5_embedding_cliff.png)
+![Two Structural Discoveries in Qwen2.5-1.5B-Instruct](../results/charts/quantlab_v1_5_embedding_cliff.png)
 
-![QuantLab v1.5 KV-Cache Quantization](../results/quantlab_v1_5_kvcache.png)
+![QuantLab v1.5 KV-Cache Quantization](../results/charts/quantlab_v1_5_kvcache.png)
 
 Full write-up and raw logs are in [V1_5_BREAKTHROUGH_REPORT.md](V1_5_BREAKTHROUGH_REPORT.md).
 
@@ -182,11 +182,11 @@ It **beat** `llama-quantize`'s built-in optimizer (`v1.5-auto-485m`) on **every 
 
 We also pushed the smallest non-gibberish file all the way down to **`400.00 MiB` (`v1.6-auto-400m`, 86.4% smaller / 7.38x smaller than F16!)**, cutting confusion **15.12x lower** than `IQ1_S` (`32.50` vs `491.27` PPL)!
 
-![QuantLab v1.6 Extreme Curve and 13-Model 20-Prompt Eval](../results/quantlab_v1_6_extreme_curve.png)
+![QuantLab v1.6 Extreme Curve and 13-Model 20-Prompt Eval](../results/charts/quantlab_v1_6_extreme_curve.png)
 
 Then we threw our top 7 models into a **real-life usability obstacle course** (3-turn memory, picking the right tool, obeying system rules, writing real Python functions that actually pass unit tests, long non-repeating paragraphs, and finding **3 hidden facts inside 1,554 tokens** at `-c 4096` with `q8_0` memory cache):
 
-![QuantLab v1.6 Real-World Usability Battery](../results/quantlab_v1_6_usability_battery.png)
+![QuantLab v1.6 Real-World Usability Battery](../results/charts/quantlab_v1_6_usability_battery.png)
 
 - **ALL 7/7 models down to `485.49 MiB`** remembered the 3-turn project settings, obeyed the 3-bullet "no coffee" rule, wrote smooth non-looping text, and found **all 3 hidden facts** (`Osaka`, `7`, `Elena`) inside 1,554 tokens!
 - **`v1.4-IQ3_M-embiq3xxs` (`643.32 MiB`) scored `7/8`** in just **`883.0 MiB` of peak RAM at 4K context**, nearly matching `Q4_K_M-imatrix` (`8/8` at `1,230.6 MiB` RAM)!
@@ -207,9 +207,9 @@ We noticed `llama-quantize`'s auto-tuner gave the faucet handle (`ffn_gate`) **f
 
 Then we flipped `ffn_gate <-> ffn_up` (**zero extra bytes!**) on 4 more models (`525m`, `485.5m`, `485m`, `435m`) and checked on **1,020 tokens (double our normal test)**. **All 5 out of 5** improved on both drift (`KLD`) AND top-word match!
 
-![QuantLab v1.7 GPSQ Proof](../results/quantlab_v1_7_gpsq_proof.png)
+![QuantLab v1.7 GPSQ Proof](../results/charts/quantlab_v1_7_gpsq_proof.png)
 
-![QuantLab v1.7 Honesty Check](../results/quantlab_v1_7_gpsq_robustness.png)
+![QuantLab v1.7 Honesty Check](../results/charts/quantlab_v1_7_gpsq_robustness.png)
 
 Honest limits: `Q1_0` and `TQ1_0` still break even if put only on `ffn_gate`, and on tiny greedy quizzes `v1.5-auto-525m` (`12/20`) still edged `v1.7-inv-auto-525m` (`9/20`), whereas `v1.7-inv-auto-485m` beat `auto-485m` across the board (`7/20` vs `4/20`). Anyone can test the exact rule with one command using `python scripts/gpsq_swap.py`. Full write-up: [V1_7_GPSQ_BREAKTHROUGH.md](V1_7_GPSQ_BREAKTHROUGH.md).
 
@@ -229,9 +229,9 @@ What we found was even cooler than "always flip everything":
   - **`400 MiB` (`v1.8-inv-auto-400m`, `7.38x` smaller, `576.9 MiB` RAM)**: **RAG-only edge!** Still found all 3 hidden facts (`Osaka`, `7`, `Elena`) inside 1,554 tokens, but math, code, and loops broke (`1/8` battery, `2/20` deep).
   - **`392 MiB` down to `335 MiB` (`7.53x` to `8.79x` smaller)**: sGPSQ still cut drift (`-11.46%` at `391.91 MiB`!), yet answers turned repetitive and collapsed into numerical soup at `335.48 MiB` (`PPL 2,175`).
 
-![QuantLab v1.8 Surgical GPSQ Phase Transition](../results/quantlab_v1_8_phase_transition.png)
+![QuantLab v1.8 Surgical GPSQ Phase Transition](../results/charts/quantlab_v1_8_phase_transition.png)
 
-![QuantLab v1.8 Sub-400 MiB Frontier](../results/quantlab_v1_8_sub400_frontier.png)
+![QuantLab v1.8 Sub-400 MiB Frontier](../results/charts/quantlab_v1_8_sub400_frontier.png)
 
 Full standalone breakthrough write-up: [BREAKTHROUGH.md](../BREAKTHROUGH.md).
 
@@ -242,7 +242,7 @@ To make sure we did not fool ourselves on the same 4 paragraphs, we tested **16 
 - **Surgical sGPSQ (flip ONLY the tiny 1.56-bit `iq1_s` handles, `+0` extra bytes!) NEVER hurt anywhere:** `0.12%` tie at `525 MiB`, **`-8.58%` (`z = -1.98`) at `485 MiB`**, **`-11.07%` (`z = -3.24`) at `435 MiB`**, and **`-10.61%` (`z = -3.42`) at `400 MiB`**.
 - **Bonus comparison (`v1.9-no1b-485m`):** Banning `iq1_s` completely at `485 MiB` tied `v1.8-sel-485m` on unseen drift (`0.7139` vs `0.7196`, `10/20` deep) yet **missed the 3-fact 4K RAG check (`4/8` vs `6/8`)**, and cannot physically fit below `~450 MiB`, where surgical sGPSQ still saves `-11%`.
 
-![QuantLab v1.9 Out-of-Sample Proof](../results/quantlab_v1_9_holdout_proof.png)
+![QuantLab v1.9 Out-of-Sample Proof](../results/charts/quantlab_v1_9_holdout_proof.png)
 
 ## 15. v2.0 Finish Line: On-Policy Self-Calibration Check
 
@@ -251,7 +251,7 @@ For our final `v2.0` test, we let our near-lossless `Q8_0` model write `24` bran
 - On unseen held-out text (`1,530` tokens), it **tied** our `v1.3` multi-domain `imatrix` (`|z| <= 0.49`).
 - On the 20-question exam, `435m` climbed `4/20 -> 6/20` and `400m` doubled `2/20 -> 4/20`, though `400m` lost its `3/3` long-notes recall (`0/3`) and `v1.8-sel-485m` stayed our undefeated sub-500 MiB winner (`6/8` battery, `9/20` deep).
 
-![QuantLab v2.0 Capstone](../results/quantlab_v2_0_capstone.png)
+![QuantLab v2.0 Capstone](../results/charts/quantlab_v2_0_capstone.png)
 
 Full polished v1.0-v2.0 research paper: **[QUANTLAB_V2_0_PAPER.md](QUANTLAB_V2_0_PAPER.md)**.
 

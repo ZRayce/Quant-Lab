@@ -6,8 +6,8 @@ Prompts explicitly ask for concise plain-text answers (no LaTeX) so models
 do not hit token limits mid-sentence on CPU.
 
 Saves full replies, latency, tok/s, and honest pass/fail checks to:
-- results/problem_solving_results.json
-- results/problem_solving_report.md
+- results/data/problem_solving_results.json
+- results/reports/problem_solving_report.md
 """
 
 from __future__ import annotations
@@ -28,8 +28,8 @@ MODELS_DIR = ROOT / "models"
 ARCHIVE_DIR = ROOT / "models_archive"
 RESULTS_DIR = ROOT / "results"
 SERVER_LOG = RESULTS_DIR / "ps_server_last.log"
-OUT_JSON = RESULTS_DIR / "problem_solving_results.json"
-OUT_MD = RESULTS_DIR / "problem_solving_report.md"
+OUT_JSON = RESULTS_DIR / "data/problem_solving_results.json"
+OUT_MD = RESULTS_DIR / "reports/problem_solving_report.md"
 
 DEFAULT_MODELS = [
     ("Q5_K_M-imatrix", "qwen-1.5b-Q5_K_M-imatrix.gguf"),

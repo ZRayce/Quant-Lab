@@ -6,8 +6,8 @@ Features:
    llama-perplexity can exit with code 0 even on missing base files or vocab mismatch).
 3) Run an 8-prompt real-world smoke test against llama-server (auto-start/stop
    or --url for an already running instance) and write:
-   - results/smoke_test_results.json
-   - results/smoke_test_report.md
+   - results/data/smoke_test_results.json
+   - results/reports/smoke_test_report.md
 """
 
 from __future__ import annotations
@@ -30,8 +30,8 @@ ROOT = Path(__file__).resolve().parent.parent
 MANIFEST_PATH = ROOT / "metadata" / "MANIFEST.json"
 RESULTS_DIR = ROOT / "results"
 SERVER_LOG = RESULTS_DIR / "verify_server_last.log"
-OUT_JSON = RESULTS_DIR / "smoke_test_results.json"
-OUT_MD = RESULTS_DIR / "smoke_test_report.md"
+OUT_JSON = RESULTS_DIR / "data/smoke_test_results.json"
+OUT_MD = RESULTS_DIR / "reports/smoke_test_report.md"
 
 # Error patterns that indicate a broken llama-perplexity run even when return code is 0.
 PERPLEXITY_ERROR_PATTERNS = [

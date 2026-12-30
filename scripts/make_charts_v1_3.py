@@ -52,10 +52,10 @@ def load_csv_map(path: Path, key: str) -> dict[str, dict]:
 
 def main() -> None:
     setup_style()
-    v12 = load_csv_map(RESULTS / "kld_summary_v1_2.csv", "variant")
-    v13 = load_csv_map(RESULTS / "v1_3_kld_summary.csv", "variant")
-    v11 = load_csv_map(RESULTS / "kld_summary_v1_1.csv", "variant")
-    v13_b = load_csv_map(RESULTS / "v1_3_benchmarks_cpu.csv", "quant_format")
+    v12 = load_csv_map(RESULTS / "data/kld_summary_v1_2.csv", "variant")
+    v13 = load_csv_map(RESULTS / "data/v1_3_kld_summary.csv", "variant")
+    v11 = load_csv_map(RESULTS / "data/kld_summary_v1_1.csv", "variant")
+    v13_b = load_csv_map(RESULTS / "data/v1_3_benchmarks_cpu.csv", "quant_format")
 
     # Chart 1: Same-size / matched-budget v1.1/v1.2 vs v1.3 breakthrough chart
     fig, axes = plt.subplots(1, 2, figsize=(14.6, 5.6))
@@ -157,7 +157,7 @@ def main() -> None:
     )
 
     plt.tight_layout(rect=[0, 0.03, 1, 0.89])
-    out1 = RESULTS / "quantlab_v1_3_breakthrough.png"
+    out1 = RESULTS / "charts/quantlab_v1_3_breakthrough.png"
     fig.savefig(out1, dpi=150)
     plt.close(fig)
     print(f"Wrote {out1}")
@@ -189,7 +189,7 @@ def main() -> None:
         ax.text(v + e + 0.3, bar.get_y() + bar.get_height() / 2, f"{v:.2f} +/- {e:.2f} tok/s  |  {note}", va="center", fontsize=7.9, fontweight="bold" if "NEW" in note or "ULTRA" in note else "normal")
     ax.set_xlabel("CPU Token Generation Speed (tok/s, -dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off)")
     plt.tight_layout(rect=[0, 0.02, 1, 0.91])
-    out2 = RESULTS / "quantlab_v1_3_speed_vs_capability.png"
+    out2 = RESULTS / "charts/quantlab_v1_3_speed_vs_capability.png"
     fig.savefig(out2, dpi=150)
     plt.close(fig)
     print(f"Wrote {out2}")

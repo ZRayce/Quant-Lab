@@ -42,7 +42,7 @@ def setup() -> None:
 
 
 def load_h() -> dict[str, dict]:
-    with (RESULTS / "v1_9_holdout_6chunk.csv").open("r", encoding="utf-8", newline="") as f:
+    with (RESULTS / "data/v1_9_holdout_6chunk.csv").open("r", encoding="utf-8", newline="") as f:
         return {r["variant"]: r for r in csv.DictReader(f)}
 
 
@@ -178,7 +178,7 @@ def main() -> None:
         ha="center", fontsize=7.65, color=MUTED,
     )
     plt.tight_layout(rect=[0, 0.05, 1, 0.88])
-    out = RESULTS / "quantlab_v1_9_holdout_proof.png"
+    out = RESULTS / "charts/quantlab_v1_9_holdout_proof.png"
     fig.savefig(out, dpi=150, facecolor=BG)
     plt.close(fig)
     print(f"Wrote {out}")

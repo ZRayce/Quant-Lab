@@ -6,7 +6,7 @@
 
 ## Abstract
 
-When compressing SwiGLU models below 3 bits per weight, `llama-quantize --target-size --target-scoring estimated` assigns **`ffn_gate` roughly `0.24` to `0.54 BPW` fewer bits than `ffn_up`** (verified across 4 budgets in [v1_5_auto_recipes.md](../results/v1_5_auto_recipes.md)). We initially hypothesized the reverse ("Switch-Bit": crushing `ffn_gate` to 1-bit/1.56-bit). **Our own exact-byte 3-way causal control falsified that hypothesis and uncovered the opposite rule:**
+When compressing SwiGLU models below 3 bits per weight, `llama-quantize --target-size --target-scoring estimated` assigns **`ffn_gate` roughly `0.24` to `0.54 BPW` fewer bits than `ffn_up`** (verified across 4 budgets in [v1_5_auto_recipes.md](../results/reports/v1_5_auto_recipes.md)). We initially hypothesized the reverse ("Switch-Bit": crushing `ffn_gate` to 1-bit/1.56-bit). **Our own exact-byte 3-way causal control falsified that hypothesis and uncovered the opposite rule:**
 
 **Gate-Priority SwiGLU Quantization (GPSQ): swapping `ffn_gate <-> ffn_up` at exact zero extra bytes (`bytes_diff = +0`) lowers Mean KL Divergence vs F16 on 5/5 tested models and raises Top-1 token agreement on 5/5 tested models on an independent 4-chunk (`1,020` scored tokens) WikiText-2 verification.**
 
@@ -22,7 +22,7 @@ $$
 h = \operatorname{SiLU}(W_{\text{gate}} x) \odot (W_{\text{up}} x), \qquad y = W_{\text{down}} h
 $$
 
-Because `ffn_gate` and `ffn_up` consume the exact same normalized input tensor $x$, `llama-imatrix` records **identical activation statistics** for both tensors (verified directly in [imatrix_v1_3_stats.txt](../results/imatrix_v1_3_stats.txt)):
+Because `ffn_gate` and `ffn_up` consume the exact same normalized input tensor $x$, `llama-imatrix` records **identical activation statistics** for both tensors (verified directly in [imatrix_v1_3_stats.txt](../results/reports/imatrix_v1_3_stats.txt)):
 - `blk.1.ffn_gate.weight` and `blk.1.ffn_up.weight`: both `Kurt = 321.6134`, `sum E[A^2] = 6025.1171`, `L2 = 61.0214`.
 - `blk.9.ffn_gate.weight` and `blk.9.ffn_up.weight`: both `Kurt = 167.3638`, `sum E[A^2] = 441.2430`, `L2 = 2.0880`.
 
@@ -30,9 +30,9 @@ Linear weight-error estimation (`--target-scoring estimated`) therefore sees no 
 
 ## 2. Exact-Byte Proof (Independent 4-Chunk / 1,020-Token Verification)
 
-![QuantLab v1.7 GPSQ Proof](../results/quantlab_v1_7_gpsq_proof.png)
+![QuantLab v1.7 GPSQ Proof](../results/charts/quantlab_v1_7_gpsq_proof.png)
 
-Raw CSV: [v1_7_gpsq_4chunk_verify.csv](../results/v1_7_gpsq_4chunk_verify.csv). Paired F16 4-chunk base PPL: `9.193442`. Every pair passed `assert int(old.size_bytes) == int(new.size_bytes)`. Z-scores use the conservative unpaired sum-of-variances SE from stdout.
+Raw CSV: [v1_7_gpsq_4chunk_verify.csv](../results/data/v1_7_gpsq_4chunk_verify.csv). Paired F16 4-chunk base PPL: `9.193442`. Every pair passed `assert int(old.size_bytes) == int(new.size_bytes)`. Z-scores use the conservative unpaired sum-of-variances SE from stdout.
 
 ### A) Exact-Byte 3-Way Causal Permutation (`498,445,920` Bytes, `475.36 MiB`, `2.5522 BPW`)
 
@@ -59,9 +59,9 @@ Every layer `0..27` held the exact same tensor-type multiset (`0` mismatches; gl
 
 ## 3. Honesty Check: 2-Chunk vs 4-Chunk, Negative Results & Downstream Trade-Offs
 
-![QuantLab v1.7 Honesty Check](../results/quantlab_v1_7_gpsq_robustness.png)
+![QuantLab v1.7 Honesty Check](../results/charts/quantlab_v1_7_gpsq_robustness.png)
 
-1. **2-chunk vs 4-chunk transparency:** On the smaller 510-token run ([v1_7_gpsq_kld_summary.csv](../results/v1_7_gpsq_kld_summary.csv)), `auto-525m` briefly appeared `+2.15%` worse and `auto-485m` appeared `-9.21%` better; doubling to `1,020` scored tokens stabilized both cleanly (`-4.70%` and `-1.76%`), giving **5/5 KLD wins**.
+1. **2-chunk vs 4-chunk transparency:** On the smaller 510-token run ([v1_7_gpsq_kld_summary.csv](../results/data/v1_7_gpsq_kld_summary.csv)), `auto-525m` briefly appeared `+2.15%` worse and `auto-485m` appeared `-9.21%` better; doubling to `1,020` scored tokens stabilized both cleanly (`-4.70%` and `-1.76%`), giving **5/5 KLD wins**.
 2. **Even isolated strictly to `ffn_gate`, `Q1_0` and `TQ1_0` still collapse in `llama.cpp b13494`:**
    - `v1.7-switch-tq1-up2s-d3x` (`503.25 MiB`, `TQ1_0` on `ffn_gate`): **PPL `670,026`**, KLD `11.49`, Top-1 `1.569%`.
    - `v1.7-switch-q1-up2s-d3x` (`477.41 MiB`, `Q1_0` on `ffn_gate`): **PPL `2,261`**, KLD `5.53`, Top-1 `10.392%`.

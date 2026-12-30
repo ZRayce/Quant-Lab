@@ -1,7 +1,7 @@
 """Run strict llama-perplexity KLD/PPL checks for QuantLab v1.2 ultra-low-bit models.
 
 Uses verify_models.inspect_perplexity_output() so silent exit-code-0 failures are caught.
-Writes results/kld_summary_v1_2.csv and raw logs under results/kld_v1_2_logs/.
+Writes results/data/kld_summary_v1_2.csv and raw logs under results/kld_v1_2_logs/.
 """
 
 from __future__ import annotations
@@ -25,7 +25,7 @@ RESULTS_DIR = ROOT / "results"
 LOG_DIR = RESULTS_DIR / "kld_v1_2_logs"
 EVAL_CORPUS = ROOT / "data" / "eval_corpus.txt"
 BASE_KLD = RESULTS_DIR / "f16_base.kld"
-OUT_CSV = RESULTS_DIR / "kld_summary_v1_2.csv"
+OUT_CSV = RESULTS_DIR / "data/kld_summary_v1_2.csv"
 
 DEFAULT_MODELS = [
     ("IQ3_XXS-imatrix", "qwen-1.5b-IQ3_XXS-imatrix.gguf"),

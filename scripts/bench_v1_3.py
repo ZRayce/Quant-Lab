@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 MODELS = ROOT / "models"
 ARCHIVE = ROOT / "models_archive"
-OUT_CSV = ROOT / "results" / "v1_3_benchmarks_cpu.csv"
+OUT_CSV = ROOT / "results" / "data/v1_3_benchmarks_cpu.csv"
 
 TARGETS = [
     ("IQ3_M-imatrix", "qwen-1.5b-IQ3_M-imatrix.gguf"),

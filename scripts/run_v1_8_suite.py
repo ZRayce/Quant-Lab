@@ -5,7 +5,7 @@
    - Exact-byte sub-400 MiB control: ctrl-391m-g1s (ffn_gate=iq1_s vs ffn_up=iq1_s)
 2) Run paired 4-chunk (1,020 scored tokens) WikiText-2 KLD verification against cached
    data/f16_base_c4.kld for all 11 v1.8 builds PLUS their 4 v1.6 baseline twins.
-3) Save results/v1_8_4chunk_verify.csv incrementally and print exact byte diffs & z-scores.
+3) Save results/data/v1_8_4chunk_verify.csv incrementally and print exact byte diffs & z-scores.
 """
 
 from __future__ import annotations
@@ -35,7 +35,7 @@ BASE = MODELS / "Qwen2.5-1.5B-Instruct-f16.gguf"
 IM_V13 = MODELS / "qwen-1.5b-imatrix-v1.3.gguf"
 EVAL_CORPUS = DATA / "eval_corpus.txt"
 BASE_C4 = DATA / "f16_base_c4.kld"
-OUT_CSV = RESULTS / "v1_8_4chunk_verify.csv"
+OUT_CSV = RESULTS / "data/v1_8_4chunk_verify.csv"
 
 # (variant, filename, cfg_name_or_None, twin_variant_or_None, group)
 JOBS = [

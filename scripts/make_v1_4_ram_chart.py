@@ -12,7 +12,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "results"
-USAB_JSON = RESULTS / "v1_4_usability.json"
+USAB_JSON = RESULTS / "data/v1_4_usability.json"
 
 BG = "#FAF8F4"
 PANEL = "#FFFFFF"
@@ -147,7 +147,7 @@ def main() -> None:
         ha="center", fontsize=8.0, color=MUTED,
     )
     plt.tight_layout(rect=[0, 0.05, 1, 0.88])
-    out = RESULTS / "quantlab_v1_4_ram_holdout.png"
+    out = RESULTS / "charts/quantlab_v1_4_ram_holdout.png"
     fig.savefig(out, dpi=150, facecolor=BG)
     plt.close(fig)
     print(f"Wrote {out}")

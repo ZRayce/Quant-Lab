@@ -9,8 +9,8 @@ import urllib.request
 from pathlib import Path
 
 MODELS_DIR = Path("models")
-RESULTS_CSV = Path("results/quality_scores.csv")
-DETAILS_JSON = Path("results/quality_details.json")
+RESULTS_CSV = Path("results/data/quality_scores.csv")
+DETAILS_JSON = Path("results/data/quality_details.json")
 SERVER_LOG = Path("results/server_last.log")
 HOST = "127.0.0.1"
 PORT = 18080

@@ -10,7 +10,7 @@
 2. **New sub-500 MiB and extreme 435 MiB KLD records:**
    - **`v1.5-auto-485m` (`484.99 MiB`, 83.6% shrink / 6.08x):** Mean KLD **`0.6646`** (**-4.12%** vs `v1.4-xray-486m`, **-36.38%** vs `IQ2_XXS-imatrix`), top-token match `66.275%`. Still falls off the reasoning cliff (`4/20` deep eval, `612.1 MiB` peak RAM).
    - **`v1.5-auto-435m` (`435.00 MiB`, 85.3% shrink / 6.78x):** Mean KLD **`1.0679`** (**-5.53%** vs `v1.4-xray-436m`, **-61.68%** vs `IQ1_M-imatrix`), PPL **`24.89`** (**6.30x lower** than `IQ1_M-imatrix` at `156.80`).
-3. **Why the built-in Pareto optimizer beat our hand-written rules (`results/v1_5_auto_recipes.md`):**
+3. **Why the built-in Pareto optimizer beat our hand-written rules (`results/reports/v1_5_auto_recipes.md`):**
    - `llama-quantize --target-size --target-scoring estimated` (with `qwen-1.5b-imatrix-v1.3.gguf` and shared `data/v1_5_target_state.bin`) consistently compressed **`ffn_gate` 0.47 to 0.54 BPW lower than `ffn_up`** (for example `blk.2.ffn_gate=iq1_s` vs `blk.2.ffn_up=iq3_xxs`) while pinning `token_embd.weight` at **`3.44-4.25 BPW`**. Our v1.3/v1.4 hand-written configs had always tied `ffn_gate == ffn_up`.
 4. **Exact tied-embedding cliff mapped (`token_embd.weight` alone, all 28 layers locked at pure `IQ3_M`):**
    - `q4_K` (`683.31 MiB`): KLD `0.1357`, PPL `10.31`
@@ -23,11 +23,11 @@
 6. **Honest negative result on `Q2_0`, `TQ2_0`, and `PTQ1_0` presets:**
    - All three with trimmed `iq3_xxs` embeddings completely collapsed in `b13494` (`PPL 6.30M-13.02M`, `KLD 13.45-14.15`, **`0.000%` top-token match**, multilingual token soup).
 
-![QuantLab v1.5 Frontier and Deep 20-Prompt Eval](../results/quantlab_v1_5_frontier.png)
+![QuantLab v1.5 Frontier and Deep 20-Prompt Eval](../results/charts/quantlab_v1_5_frontier.png)
 
 ## 2. All 10 v1.5 Models: Quality, Problem Solving & Paired CPU Speed
 
-Raw data: [v1_5_kld_summary.csv](../results/v1_5_kld_summary.csv), [v1_5_problem_solving_report.md](../results/v1_5_problem_solving_report.md), [v1_5_benchmarks_cpu.csv](../results/v1_5_benchmarks_cpu.csv). Paired `Mean PPL(base)` = `9.048500 +/- 1.165730`.
+Raw data: [v1_5_kld_summary.csv](../results/data/v1_5_kld_summary.csv), [v1_5_problem_solving_report.md](../results/reports/v1_5_problem_solving_report.md), [v1_5_benchmarks_cpu.csv](../results/data/v1_5_benchmarks_cpu.csv). Paired `Mean PPL(base)` = `9.048500 +/- 1.165730`.
 
 | Model | Size (MiB) | Shrink vs F16 | BPW | PPL | Mean KLD | Same Top | PS (/8) | Paired v1.5 `tg128` | Status |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
@@ -46,9 +46,9 @@ Raw data: [v1_5_kld_summary.csv](../results/v1_5_kld_summary.csv), [v1_5_problem
 
 ## 3. Structural Discoveries: Tied-Embedding Cliff & Asymmetric SwiGLU Roles
 
-![Two Structural Discoveries in Qwen2.5-1.5B-Instruct](../results/quantlab_v1_5_embedding_cliff.png)
+![Two Structural Discoveries in Qwen2.5-1.5B-Instruct](../results/charts/quantlab_v1_5_embedding_cliff.png)
 
-Average BPW chosen by `llama-quantize --target-size --target-scoring estimated` (full table in [v1_5_auto_recipes.md](../results/v1_5_auto_recipes.md)):
+Average BPW chosen by `llama-quantize --target-size --target-scoring estimated` (full table in [v1_5_auto_recipes.md](../results/reports/v1_5_auto_recipes.md)):
 
 | Model | File Size (MiB) | `token_embd` | `ffn_down` | `ffn_up` | `ffn_gate` | `attn_q/k` | `attn_v` | `attn_output` |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -64,7 +64,7 @@ Notice three independent patterns converging:
 
 ## 4. Deep 20-Prompt Evaluation & Real Measured Peak RAM
 
-Full matrix: [v1_5_deep_eval_report.md](../results/v1_5_deep_eval_report.md). All 20 prompts are freshly written, disjoint from `data/calib_multidomain_v1_3.txt`, and use `max_tokens=200` on math/algebra so step-by-step derivations are not cut off mid-equation.
+Full matrix: [v1_5_deep_eval_report.md](../results/reports/v1_5_deep_eval_report.md). All 20 prompts are freshly written, disjoint from `data/calib_multidomain_v1_3.txt`, and use `max_tokens=200` on math/algebra so step-by-step derivations are not cut off mid-equation.
 
 | Model | File Size (MiB) | Peak RAM (MiB) | Deep Eval (/20) | % | Grammar JSON (`raw_no_fence=True`) | Avg Gen (tok/s) |
 | --- | ---: | ---: | ---: | ---: | --- | ---: |
@@ -81,9 +81,9 @@ Note on the grammar JSON prompt (`"one mouse at $24, two cables at $8 each, one 
 
 ## 5. KV-Cache Quantization & Long-Context RAM (`v1.4-IQ3_M-embiq3xxs`)
 
-Full table: [v1_5_kvcache_report.md](../results/v1_5_kvcache_report.md). Needle: `ORCHARD-4729`.
+Full table: [v1_5_kvcache_report.md](../results/reports/v1_5_kvcache_report.md). Needle: `ORCHARD-4729`.
 
-![QuantLab v1.5 KV-Cache Quantization](../results/quantlab_v1_5_kvcache.png)
+![QuantLab v1.5 KV-Cache Quantization](../results/charts/quantlab_v1_5_kvcache.png)
 
 - `c512_f16` (273 tok): `690.2 MiB` peak RAM (short single-prompt run; compare `833.4 MiB` on full 20-prompt workload), `6.89 tok/s`, **PASS**.
 - `c2048_f16` vs **`c2048_q8_0`** (1,119 tok): `725.9` vs **`711.1 MiB` RAM** (`-14.8 MiB`), `4.27` vs `3.52 tok/s`, **both PASS**.

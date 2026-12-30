@@ -1,6 +1,6 @@
 """Run paired same-session CPU benchmarks (QuantLab v1.1) without overwriting v1.0 CSV.
 
-Writes results/benchmarks_cpu_v1_1.csv using exact baseline flags:
+Writes results/data/benchmarks_cpu_v1_1.csv using exact baseline flags:
 -dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off -o json
 """
 
@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST_PATH = ROOT / "metadata" / "MANIFEST.json"
-OUT_CSV = ROOT / "results" / "benchmarks_cpu_v1_1.csv"
+OUT_CSV = ROOT / "results" / "data/benchmarks_cpu_v1_1.csv"
 
 DEFAULT_VARIANTS = [
     "Q8_0",

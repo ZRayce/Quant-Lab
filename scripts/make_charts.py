@@ -1,7 +1,7 @@
 """Generate QuantLab v1.1 high-contrast benchmark and quality charts (matplotlib).
 
-Reads strictly from metadata/MANIFEST.json, results/benchmarks_cpu_v1_1.csv,
-and results/smoke_test_results.json (leaving v1.0 results/quantlab_benchmark.png untouched).
+Reads strictly from metadata/MANIFEST.json, results/data/benchmarks_cpu_v1_1.csv,
+and results/data/smoke_test_results.json (leaving v1.0 results/charts/quantlab_benchmark.png untouched).
 """
 
 from __future__ import annotations
@@ -17,8 +17,8 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST_PATH = ROOT / "metadata" / "MANIFEST.json"
-BENCH_V1_1_CSV = ROOT / "results" / "benchmarks_cpu_v1_1.csv"
-SMOKE_JSON = ROOT / "results" / "smoke_test_results.json"
+BENCH_V1_1_CSV = ROOT / "results" / "data/benchmarks_cpu_v1_1.csv"
+SMOKE_JSON = ROOT / "results" / "data/smoke_test_results.json"
 RESULTS_DIR = ROOT / "results"
 
 # High-contrast colorblind-safe palette
@@ -169,20 +169,20 @@ def make_overview_chart(by_variant: dict[str, dict], bench_rows: list[dict[str, 
         ax.set_title("Paired CPU Write Speed (tg128)\n-dev none -ngl 0 -t 4 -r 3 -fa off", fontsize=10.5, fontweight="bold")
         ax.set_xlabel("Tokens / sec (higher is faster)")
     else:
-        ax.text(0.5, 0.5, "No results/benchmarks_cpu_v1_1.csv yet", ha="center", va="center", transform=ax.transAxes)
+        ax.text(0.5, 0.5, "No results/data/benchmarks_cpu_v1_1.csv yet", ha="center", va="center", transform=ax.transAxes)
         ax.set_title("Paired CPU Write Speed (tg128)", fontsize=10.5, fontweight="bold")
 
     fig.text(
         0.5,
         0.015,
-        "Sources: metadata/MANIFEST.json, results/kld_summary_v1_1.csv, README.md (v1.0 uncalibrated KLD), and results/benchmarks_cpu_v1_1.csv. "
+        "Sources: metadata/MANIFEST.json, results/data/kld_summary_v1_1.csv, README.md (v1.0 uncalibrated KLD), and results/benchmarks_cpu_v1_1.csv. "
         "Error bars show paired KLD uncertainty (Panel 1) and +/- 1 stddev across 3 benchmark runs (Panel 3).",
         ha="center",
         fontsize=8.0,
         color="#475569",
     )
     plt.tight_layout(rect=[0, 0.04, 1, 0.89])
-    out = RESULTS_DIR / "quantlab_v1_1_overview.png"
+    out = RESULTS_DIR / "charts/quantlab_v1_1_overview.png"
     fig.savefig(out, dpi=150)
     plt.close(fig)
     return out
@@ -254,7 +254,7 @@ def make_imatrix_impact_chart(by_variant: dict[str, dict]) -> Path:
         color="#475569",
     )
     plt.tight_layout(rect=[0, 0.05, 1, 0.89])
-    out = RESULTS_DIR / "quantlab_v1_1_imatrix_impact.png"
+    out = RESULTS_DIR / "charts/quantlab_v1_1_imatrix_impact.png"
     fig.savefig(out, dpi=150)
     plt.close(fig)
     return out
@@ -342,7 +342,7 @@ def make_ram_and_smoke_chart(by_variant: dict[str, dict]) -> Path:
         color="#475569",
     )
     plt.tight_layout(rect=[0, 0.05, 1, 0.91])
-    out = RESULTS_DIR / "quantlab_v1_1_smoke_ram.png"
+    out = RESULTS_DIR / "charts/quantlab_v1_1_smoke_ram.png"
     fig.savefig(out, dpi=150)
     plt.close(fig)
     return out
@@ -387,7 +387,7 @@ def make_pp_vs_tg_chart(bench_rows: list[dict[str, str]]) -> Path | None:
         ax.set_xlabel("Tokens / sec")
 
     plt.tight_layout(rect=[0, 0.02, 1, 0.89])
-    out = RESULTS_DIR / "quantlab_v1_1_cpu_speed.png"
+    out = RESULTS_DIR / "charts/quantlab_v1_1_cpu_speed.png"
     fig.savefig(out, dpi=150)
     plt.close(fig)
     return out

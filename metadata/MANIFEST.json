@@ -43,7 +43,7 @@
       "quality_source": "README.md / models/v1.1_step4_log.txt",
       "bench_cpu_gen_tok_s": 1.7,
       "bench_cpu_prompt_tok_s": 21.2,
-      "bench_cpu_source": "results/benchmarks_cpu.csv",
+      "bench_cpu_source": "results/data/benchmarks_cpu.csv",
       "benchmarks": {
         "cpu_v1_0": {
           "prompt_tok_s": 21.2,
@@ -51,7 +51,7 @@
           "gen_tok_s": 1.7,
           "gen_std": 0.12,
           "flags": "-t 4 -fa off -r 3",
-          "source": "results/benchmarks_cpu.csv"
+          "source": "results/data/benchmarks_cpu.csv"
         },
         "vulkan_v1_0": {
           "prompt_tok_s": 43.01,
@@ -59,7 +59,7 @@
           "gen_tok_s": 0.84,
           "gen_std": 0.03,
           "flags": "-t 4 -fa off -r 3",
-          "source": "results/benchmarks_vulkan.csv"
+          "source": "results/data/benchmarks_vulkan.csv"
         }
       },
       "smoke_test": null,
@@ -97,7 +97,7 @@
       "same_top_p_pct": 32.745,
       "rms_delta_p_pct": 46.792,
       "worst_delta_p_pct": -99.975,
-      "quality_source": "results/kld_summary_v1_2.csv",
+      "quality_source": "results/data/kld_summary_v1_2.csv",
       "bench_cpu_gen_tok_s": null,
       "bench_cpu_prompt_tok_s": null,
       "bench_cpu_source": null,
@@ -107,7 +107,7 @@
         "strict_passed": 0,
         "total": 8,
         "avg_gen_tok_s": 5.57,
-        "source": "results/problem_solving_results.json"
+        "source": "results/data/problem_solving_results.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": null,
@@ -142,7 +142,7 @@
       "same_top_p_pct": 23.333,
       "rms_delta_p_pct": 50.861,
       "worst_delta_p_pct": -99.988,
-      "quality_source": "results/kld_summary_v1_2.csv",
+      "quality_source": "results/data/kld_summary_v1_2.csv",
       "bench_cpu_gen_tok_s": null,
       "bench_cpu_prompt_tok_s": null,
       "bench_cpu_source": null,
@@ -152,7 +152,7 @@
         "strict_passed": 0,
         "total": 8,
         "avg_gen_tok_s": 5.17,
-        "source": "results/problem_solving_results.json"
+        "source": "results/data/problem_solving_results.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": null,
@@ -187,10 +187,10 @@
       "same_top_p_pct": 73.725,
       "rms_delta_p_pct": 18.013,
       "worst_delta_p_pct": -94.145,
-      "quality_source": "results/kld_summary_v1_2.csv",
+      "quality_source": "results/data/kld_summary_v1_2.csv",
       "bench_cpu_gen_tok_s": 9.72,
       "bench_cpu_prompt_tok_s": 78.12,
-      "bench_cpu_source": "results/benchmarks_cpu_v1_2.csv",
+      "bench_cpu_source": "results/data/benchmarks_cpu_v1_2.csv",
       "benchmarks": {
         "cpu_v1_2": {
           "prompt_tok_s": 78.12,
@@ -198,7 +198,7 @@
           "gen_tok_s": 9.72,
           "gen_std": 0.09,
           "flags": "-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off",
-          "source": "results/benchmarks_cpu_v1_2.csv"
+          "source": "results/data/benchmarks_cpu_v1_2.csv"
         }
       },
       "smoke_test": null,
@@ -206,7 +206,7 @@
         "strict_passed": 1,
         "total": 8,
         "avg_gen_tok_s": 6.91,
-        "source": "results/problem_solving_results.json"
+        "source": "results/data/problem_solving_results.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": null,
@@ -241,10 +241,10 @@
       "same_top_p_pct": 64.706,
       "rms_delta_p_pct": 25.26,
       "worst_delta_p_pct": -97.565,
-      "quality_source": "results/kld_summary_v1_2.csv",
+      "quality_source": "results/data/kld_summary_v1_2.csv",
       "bench_cpu_gen_tok_s": 10.99,
       "bench_cpu_prompt_tok_s": 87.54,
-      "bench_cpu_source": "results/benchmarks_cpu_v1_2.csv",
+      "bench_cpu_source": "results/data/benchmarks_cpu_v1_2.csv",
       "benchmarks": {
         "cpu_v1_2": {
           "prompt_tok_s": 87.54,
@@ -252,7 +252,7 @@
           "gen_tok_s": 10.99,
           "gen_std": 0.09,
           "flags": "-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off",
-          "source": "results/benchmarks_cpu_v1_2.csv"
+          "source": "results/data/benchmarks_cpu_v1_2.csv"
         }
       },
       "smoke_test": null,
@@ -260,7 +260,7 @@
         "strict_passed": 0,
         "total": 8,
         "avg_gen_tok_s": 5.42,
-        "source": "results/problem_solving_results.json"
+        "source": "results/data/problem_solving_results.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": null,
@@ -295,7 +295,7 @@
       "same_top_p_pct": 65.49,
       "rms_delta_p_pct": 24.768,
       "worst_delta_p_pct": -97.326,
-      "quality_source": "results/kld_summary_v1_2.csv",
+      "quality_source": "results/data/kld_summary_v1_2.csv",
       "bench_cpu_gen_tok_s": null,
       "bench_cpu_prompt_tok_s": null,
       "bench_cpu_source": null,
@@ -305,7 +305,7 @@
         "strict_passed": 0,
         "total": 8,
         "avg_gen_tok_s": 8.39,
-        "source": "results/problem_solving_results.json"
+        "source": "results/data/problem_solving_results.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": null,
@@ -340,7 +340,7 @@
       "same_top_p_pct": 58.824,
       "rms_delta_p_pct": 29.554,
       "worst_delta_p_pct": -99.665,
-      "quality_source": "results/kld_summary_v1_2.csv",
+      "quality_source": "results/data/kld_summary_v1_2.csv",
       "bench_cpu_gen_tok_s": null,
       "bench_cpu_prompt_tok_s": null,
       "bench_cpu_source": null,
@@ -350,7 +350,7 @@
         "strict_passed": 0,
         "total": 8,
         "avg_gen_tok_s": 2.44,
-        "source": "results/problem_solving_results.json"
+        "source": "results/data/problem_solving_results.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": null,
@@ -385,10 +385,10 @@
       "same_top_p_pct": 82.745,
       "rms_delta_p_pct": 12.484,
       "worst_delta_p_pct": -94.564,
-      "quality_source": "results/kld_summary_v1_2.csv",
+      "quality_source": "results/data/kld_summary_v1_2.csv",
       "bench_cpu_gen_tok_s": 7.57,
       "bench_cpu_prompt_tok_s": 93.67,
-      "bench_cpu_source": "results/benchmarks_cpu_v1_2.csv",
+      "bench_cpu_source": "results/data/benchmarks_cpu_v1_2.csv",
       "benchmarks": {
         "cpu_v1_2": {
           "prompt_tok_s": 93.67,
@@ -396,7 +396,7 @@
           "gen_tok_s": 7.57,
           "gen_std": 0.04,
           "flags": "-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off",
-          "source": "results/benchmarks_cpu_v1_2.csv"
+          "source": "results/data/benchmarks_cpu_v1_2.csv"
         }
       },
       "smoke_test": null,
@@ -404,7 +404,7 @@
         "strict_passed": 3,
         "total": 8,
         "avg_gen_tok_s": 6.11,
-        "source": "results/problem_solving_results.json"
+        "source": "results/data/problem_solving_results.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": null,
@@ -442,7 +442,7 @@
       "quality_source": "models/v1.1_step4_log.txt",
       "bench_cpu_gen_tok_s": 7.58,
       "bench_cpu_prompt_tok_s": 85.83,
-      "bench_cpu_source": "results/v1_3_benchmarks_cpu.csv",
+      "bench_cpu_source": "results/data/v1_3_benchmarks_cpu.csv",
       "benchmarks": {
         "cpu_v1_1": {
           "prompt_tok_s": 52.42,
@@ -450,7 +450,7 @@
           "gen_tok_s": 5.78,
           "gen_std": 0.67,
           "flags": "-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off",
-          "source": "results/benchmarks_cpu_v1_1.csv"
+          "source": "results/data/benchmarks_cpu_v1_1.csv"
         },
         "cpu_v1_2": {
           "prompt_tok_s": 92.13,
@@ -458,7 +458,7 @@
           "gen_tok_s": 7.02,
           "gen_std": 0.18,
           "flags": "-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off",
-          "source": "results/benchmarks_cpu_v1_2.csv"
+          "source": "results/data/benchmarks_cpu_v1_2.csv"
         },
         "cpu_v1_3": {
           "prompt_tok_s": 85.83,
@@ -466,20 +466,20 @@
           "gen_tok_s": 7.58,
           "gen_std": 0.18,
           "flags": "-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off",
-          "source": "results/v1_3_benchmarks_cpu.csv"
+          "source": "results/data/v1_3_benchmarks_cpu.csv"
         }
       },
       "smoke_test": {
         "format_passed": 5,
         "total": 8,
         "avg_gen_tok_s": 5.88,
-        "source": "results/smoke_test_results.json"
+        "source": "results/data/smoke_test_results.json"
       },
       "problem_solving": {
         "strict_passed": 4,
         "total": 8,
         "avg_gen_tok_s": 3.24,
-        "source": "results/problem_solving_results.json"
+        "source": "results/data/problem_solving_results.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": null,
@@ -514,10 +514,10 @@
       "same_top_p_pct": 87.059,
       "rms_delta_p_pct": 10.903,
       "worst_delta_p_pct": -85.156,
-      "quality_source": "results/kld_summary_v1_2.csv",
+      "quality_source": "results/data/kld_summary_v1_2.csv",
       "bench_cpu_gen_tok_s": 7.25,
       "bench_cpu_prompt_tok_s": 81.83,
-      "bench_cpu_source": "results/benchmarks_cpu_v1_2.csv",
+      "bench_cpu_source": "results/data/benchmarks_cpu_v1_2.csv",
       "benchmarks": {
         "cpu_v1_2": {
           "prompt_tok_s": 81.83,
@@ -525,7 +525,7 @@
           "gen_tok_s": 7.25,
           "gen_std": 0.18,
           "flags": "-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off",
-          "source": "results/benchmarks_cpu_v1_2.csv"
+          "source": "results/data/benchmarks_cpu_v1_2.csv"
         }
       },
       "smoke_test": null,
@@ -533,7 +533,7 @@
         "strict_passed": 3,
         "total": 8,
         "avg_gen_tok_s": 6.37,
-        "source": "results/problem_solving_results.json"
+        "source": "results/data/problem_solving_results.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": null,
@@ -568,10 +568,10 @@
       "same_top_p_pct": 80.196,
       "rms_delta_p_pct": 14.14,
       "worst_delta_p_pct": -99.064,
-      "quality_source": "results/kld_summary_v1_2.csv",
+      "quality_source": "results/data/kld_summary_v1_2.csv",
       "bench_cpu_gen_tok_s": 7.74,
       "bench_cpu_prompt_tok_s": 91.3,
-      "bench_cpu_source": "results/benchmarks_cpu_v1_2.csv",
+      "bench_cpu_source": "results/data/benchmarks_cpu_v1_2.csv",
       "benchmarks": {
         "cpu_v1_2": {
           "prompt_tok_s": 91.3,
@@ -579,7 +579,7 @@
           "gen_tok_s": 7.74,
           "gen_std": 0.29,
           "flags": "-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off",
-          "source": "results/benchmarks_cpu_v1_2.csv"
+          "source": "results/data/benchmarks_cpu_v1_2.csv"
         }
       },
       "smoke_test": null,
@@ -587,7 +587,7 @@
         "strict_passed": 2,
         "total": 8,
         "avg_gen_tok_s": 4.34,
-        "source": "results/problem_solving_results.json"
+        "source": "results/data/problem_solving_results.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": null,
@@ -622,7 +622,7 @@
       "same_top_p_pct": 0.588,
       "rms_delta_p_pct": 60.281,
       "worst_delta_p_pct": -99.994,
-      "quality_source": "results/kld_summary_v1_2.csv",
+      "quality_source": "results/data/kld_summary_v1_2.csv",
       "bench_cpu_gen_tok_s": null,
       "bench_cpu_prompt_tok_s": null,
       "bench_cpu_source": null,
@@ -632,7 +632,7 @@
         "strict_passed": 0,
         "total": 8,
         "avg_gen_tok_s": 12.08,
-        "source": "results/problem_solving_results.json"
+        "source": "results/data/problem_solving_results.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": null,
@@ -667,7 +667,7 @@
       "same_top_p_pct": 76.078,
       "rms_delta_p_pct": 16.231,
       "worst_delta_p_pct": -99.495,
-      "quality_source": "results/kld_summary_v1_2.csv",
+      "quality_source": "results/data/kld_summary_v1_2.csv",
       "bench_cpu_gen_tok_s": null,
       "bench_cpu_prompt_tok_s": null,
       "bench_cpu_source": null,
@@ -677,7 +677,7 @@
         "strict_passed": 2,
         "total": 8,
         "avg_gen_tok_s": 5.9,
-        "source": "results/problem_solving_results.json"
+        "source": "results/data/problem_solving_results.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": null,
@@ -715,7 +715,7 @@
       "quality_source": "models/v1.1_step4_log.txt",
       "bench_cpu_gen_tok_s": 6.23,
       "bench_cpu_prompt_tok_s": 56.09,
-      "bench_cpu_source": "results/benchmarks_cpu_v1_1.csv",
+      "bench_cpu_source": "results/data/benchmarks_cpu_v1_1.csv",
       "benchmarks": {
         "cpu_v1_1": {
           "prompt_tok_s": 56.09,
@@ -723,20 +723,20 @@
           "gen_tok_s": 6.23,
           "gen_std": 1.68,
           "flags": "-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off",
-          "source": "results/benchmarks_cpu_v1_1.csv"
+          "source": "results/data/benchmarks_cpu_v1_1.csv"
         }
       },
       "smoke_test": {
         "format_passed": 5,
         "total": 8,
         "avg_gen_tok_s": 7.25,
-        "source": "results/smoke_test_results.json"
+        "source": "results/data/smoke_test_results.json"
       },
       "problem_solving": {
         "strict_passed": 4,
         "total": 8,
         "avg_gen_tok_s": 3.44,
-        "source": "results/problem_solving_results.json"
+        "source": "results/data/problem_solving_results.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": null,
@@ -774,7 +774,7 @@
       "quality_source": "README.md (v1.0 terminal run)",
       "bench_cpu_gen_tok_s": 6.23,
       "bench_cpu_prompt_tok_s": 60.42,
-      "bench_cpu_source": "results/benchmarks_cpu_v1_1.csv",
+      "bench_cpu_source": "results/data/benchmarks_cpu_v1_1.csv",
       "benchmarks": {
         "cpu_v1_0": {
           "prompt_tok_s": 76.02,
@@ -782,7 +782,7 @@
           "gen_tok_s": 7.94,
           "gen_std": 0.56,
           "flags": "-t 4 -fa off -r 3",
-          "source": "results/benchmarks_cpu.csv"
+          "source": "results/data/benchmarks_cpu.csv"
         },
         "vulkan_v1_0": {
           "prompt_tok_s": 152.1,
@@ -790,7 +790,7 @@
           "gen_tok_s": 3.78,
           "gen_std": 0.04,
           "flags": "-t 4 -fa off -r 3",
-          "source": "results/benchmarks_vulkan.csv"
+          "source": "results/data/benchmarks_vulkan.csv"
         },
         "cpu_v1_1": {
           "prompt_tok_s": 60.42,
@@ -798,14 +798,14 @@
           "gen_tok_s": 6.23,
           "gen_std": 0.7,
           "flags": "-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off",
-          "source": "results/benchmarks_cpu_v1_1.csv"
+          "source": "results/data/benchmarks_cpu_v1_1.csv"
         }
       },
       "smoke_test": {
         "format_passed": 5,
         "total": 8,
         "avg_gen_tok_s": 9.22,
-        "source": "results/smoke_test_results.json"
+        "source": "results/data/smoke_test_results.json"
       },
       "problem_solving": null,
       "usability_v1_4": null,
@@ -844,7 +844,7 @@
       "quality_source": "models/v1.1_step4_log.txt",
       "bench_cpu_gen_tok_s": 8.12,
       "bench_cpu_prompt_tok_s": 67.7,
-      "bench_cpu_source": "results/benchmarks_cpu_v1_2.csv",
+      "bench_cpu_source": "results/data/benchmarks_cpu_v1_2.csv",
       "benchmarks": {
         "cpu_v1_1": {
           "prompt_tok_s": 42.37,
@@ -852,7 +852,7 @@
           "gen_tok_s": 6.16,
           "gen_std": 2.32,
           "flags": "-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off",
-          "source": "results/benchmarks_cpu_v1_1.csv"
+          "source": "results/data/benchmarks_cpu_v1_1.csv"
         },
         "cpu_v1_2": {
           "prompt_tok_s": 67.7,
@@ -860,20 +860,20 @@
           "gen_tok_s": 8.12,
           "gen_std": 1.34,
           "flags": "-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off",
-          "source": "results/benchmarks_cpu_v1_2.csv"
+          "source": "results/data/benchmarks_cpu_v1_2.csv"
         }
       },
       "smoke_test": {
         "format_passed": 5,
         "total": 8,
         "avg_gen_tok_s": 5.71,
-        "source": "results/smoke_test_results.json"
+        "source": "results/data/smoke_test_results.json"
       },
       "problem_solving": {
         "strict_passed": 3,
         "total": 8,
         "avg_gen_tok_s": 3.9,
-        "source": "results/problem_solving_results.json"
+        "source": "results/data/problem_solving_results.json"
       },
       "usability_v1_4": {
         "peak_working_set_mib": 1328.1,
@@ -882,7 +882,7 @@
         "grammar_json_passed": true,
         "grammar_json_note": "raw_no_fence=True, values={'item_count': 3, 'total_usd': 41, 'under_fifty': True}",
         "ctx_size": 512,
-        "source": "results/v1_4_usability.json"
+        "source": "results/data/v1_4_usability.json"
       },
       "deep_eval_v1_5": {
         "passed": 15,
@@ -892,7 +892,7 @@
         "grammar_json_note": "raw_no_fence=True, values={'count': 3, 'sum_usd': 37, 'over_budget': False}",
         "avg_gen_tok_s": 6.36,
         "ctx_size": 512,
-        "source": "results/v1_5_deep_eval.json"
+        "source": "results/data/v1_5_deep_eval.json"
       },
       "usability_battery_v1_6": {
         "passed": 8,
@@ -900,7 +900,7 @@
         "peak_ram_c512_mib": 998.9,
         "peak_ram_c4096_q8_mib": 1230.6,
         "avg_gen_tok_s": 3.2,
-        "source": "results/v1_6_usability_battery.json"
+        "source": "results/data/v1_6_usability_battery.json"
       },
       "kld_4chunk_v1_7": null,
       "kld_4chunk_v1_8": null,
@@ -935,7 +935,7 @@
       "quality_source": "README.md (v1.0 terminal run)",
       "bench_cpu_gen_tok_s": 4.95,
       "bench_cpu_prompt_tok_s": 46.88,
-      "bench_cpu_source": "results/benchmarks_cpu_v1_1.csv",
+      "bench_cpu_source": "results/data/benchmarks_cpu_v1_1.csv",
       "benchmarks": {
         "cpu_v1_0": {
           "prompt_tok_s": 55.29,
@@ -943,7 +943,7 @@
           "gen_tok_s": 6.43,
           "gen_std": 0.46,
           "flags": "-t 4 -fa off -r 3",
-          "source": "results/benchmarks_cpu.csv"
+          "source": "results/data/benchmarks_cpu.csv"
         },
         "vulkan_v1_0": {
           "prompt_tok_s": 143.76,
@@ -951,7 +951,7 @@
           "gen_tok_s": 3.18,
           "gen_std": 0.34,
           "flags": "-t 4 -fa off -r 3",
-          "source": "results/benchmarks_vulkan.csv"
+          "source": "results/data/benchmarks_vulkan.csv"
         },
         "cpu_v1_1": {
           "prompt_tok_s": 46.88,
@@ -959,7 +959,7 @@
           "gen_tok_s": 4.95,
           "gen_std": 0.44,
           "flags": "-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off",
-          "source": "results/benchmarks_cpu_v1_1.csv"
+          "source": "results/data/benchmarks_cpu_v1_1.csv"
         }
       },
       "smoke_test": null,
@@ -1000,7 +1000,7 @@
       "quality_source": "models/v1.1_step4_log.txt",
       "bench_cpu_gen_tok_s": 4.8,
       "bench_cpu_prompt_tok_s": 68.75,
-      "bench_cpu_source": "results/benchmarks_cpu_v1_1.csv",
+      "bench_cpu_source": "results/data/benchmarks_cpu_v1_1.csv",
       "benchmarks": {
         "cpu_v1_1": {
           "prompt_tok_s": 68.75,
@@ -1008,20 +1008,20 @@
           "gen_tok_s": 4.8,
           "gen_std": 0.43,
           "flags": "-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off",
-          "source": "results/benchmarks_cpu_v1_1.csv"
+          "source": "results/data/benchmarks_cpu_v1_1.csv"
         }
       },
       "smoke_test": {
         "format_passed": 6,
         "total": 8,
         "avg_gen_tok_s": 5.05,
-        "source": "results/smoke_test_results.json"
+        "source": "results/data/smoke_test_results.json"
       },
       "problem_solving": {
         "strict_passed": 3,
         "total": 8,
         "avg_gen_tok_s": 2.45,
-        "source": "results/problem_solving_results.json"
+        "source": "results/data/problem_solving_results.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": null,
@@ -1059,7 +1059,7 @@
       "quality_source": "README.md (v1.0 terminal run)",
       "bench_cpu_gen_tok_s": 6.79,
       "bench_cpu_prompt_tok_s": 52.76,
-      "bench_cpu_source": "results/benchmarks_cpu_v1_1.csv",
+      "bench_cpu_source": "results/data/benchmarks_cpu_v1_1.csv",
       "benchmarks": {
         "cpu_v1_0": {
           "prompt_tok_s": 71.25,
@@ -1067,7 +1067,7 @@
           "gen_tok_s": 6.32,
           "gen_std": 0.53,
           "flags": "-t 4 -fa off -r 3",
-          "source": "results/benchmarks_cpu.csv"
+          "source": "results/data/benchmarks_cpu.csv"
         },
         "vulkan_v1_0": {
           "prompt_tok_s": 126.24,
@@ -1075,7 +1075,7 @@
           "gen_tok_s": 2.72,
           "gen_std": 0.18,
           "flags": "-t 4 -fa off -r 3",
-          "source": "results/benchmarks_vulkan.csv"
+          "source": "results/data/benchmarks_vulkan.csv"
         },
         "cpu_v1_1": {
           "prompt_tok_s": 52.76,
@@ -1083,7 +1083,7 @@
           "gen_tok_s": 6.79,
           "gen_std": 0.16,
           "flags": "-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off",
-          "source": "results/benchmarks_cpu_v1_1.csv"
+          "source": "results/data/benchmarks_cpu_v1_1.csv"
         }
       },
       "smoke_test": null,
@@ -1124,7 +1124,7 @@
       "quality_source": "README.md (v1.0 terminal run)",
       "bench_cpu_gen_tok_s": 3.75,
       "bench_cpu_prompt_tok_s": 22.68,
-      "bench_cpu_source": "results/benchmarks_cpu_v1_1.csv",
+      "bench_cpu_source": "results/data/benchmarks_cpu_v1_1.csv",
       "benchmarks": {
         "cpu_v1_0": {
           "prompt_tok_s": 36.39,
@@ -1132,7 +1132,7 @@
           "gen_tok_s": 3.88,
           "gen_std": 0.26,
           "flags": "-t 4 -fa off -r 3",
-          "source": "results/benchmarks_cpu.csv"
+          "source": "results/data/benchmarks_cpu.csv"
         },
         "vulkan_v1_0": {
           "prompt_tok_s": 104.46,
@@ -1140,7 +1140,7 @@
           "gen_tok_s": 1.67,
           "gen_std": 0.23,
           "flags": "-t 4 -fa off -r 3",
-          "source": "results/benchmarks_vulkan.csv"
+          "source": "results/data/benchmarks_vulkan.csv"
         },
         "cpu_v1_1": {
           "prompt_tok_s": 22.68,
@@ -1148,14 +1148,14 @@
           "gen_tok_s": 3.75,
           "gen_std": 0.55,
           "flags": "-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off",
-          "source": "results/benchmarks_cpu_v1_1.csv"
+          "source": "results/data/benchmarks_cpu_v1_1.csv"
         }
       },
       "smoke_test": {
         "format_passed": 5,
         "total": 8,
         "avg_gen_tok_s": 4.22,
-        "source": "results/smoke_test_results.json"
+        "source": "results/data/smoke_test_results.json"
       },
       "problem_solving": null,
       "usability_v1_4": null,
@@ -1311,10 +1311,10 @@
       "same_top_p_pct": 62.157,
       "rms_delta_p_pct": 26.194,
       "worst_delta_p_pct": -99.68,
-      "quality_source": "results/kld_summary_v1_2.csv",
+      "quality_source": "results/data/kld_summary_v1_2.csv",
       "bench_cpu_gen_tok_s": 9.49,
       "bench_cpu_prompt_tok_s": 74.65,
-      "bench_cpu_source": "results/benchmarks_cpu_v1_2.csv",
+      "bench_cpu_source": "results/data/benchmarks_cpu_v1_2.csv",
       "benchmarks": {
         "cpu_v1_2": {
           "prompt_tok_s": 74.65,
@@ -1322,7 +1322,7 @@
           "gen_tok_s": 9.49,
           "gen_std": 0.07,
           "flags": "-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off",
-          "source": "results/benchmarks_cpu_v1_2.csv"
+          "source": "results/data/benchmarks_cpu_v1_2.csv"
         }
       },
       "smoke_test": null,
@@ -1330,7 +1330,7 @@
         "strict_passed": 1,
         "total": 8,
         "avg_gen_tok_s": 7.97,
-        "source": "results/problem_solving_results.json"
+        "source": "results/data/problem_solving_results.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": null,
@@ -1365,10 +1365,10 @@
       "same_top_p_pct": 80.392,
       "rms_delta_p_pct": 12.08,
       "worst_delta_p_pct": -82.951,
-      "quality_source": "results/v1_3_kld_summary.csv",
+      "quality_source": "results/data/v1_3_kld_summary.csv",
       "bench_cpu_gen_tok_s": 8.13,
       "bench_cpu_prompt_tok_s": 93.92,
-      "bench_cpu_source": "results/v1_3_benchmarks_cpu.csv",
+      "bench_cpu_source": "results/data/v1_3_benchmarks_cpu.csv",
       "benchmarks": {
         "cpu_v1_3": {
           "prompt_tok_s": 93.92,
@@ -1376,20 +1376,20 @@
           "gen_tok_s": 8.13,
           "gen_std": 0.8,
           "flags": "-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off",
-          "source": "results/v1_3_benchmarks_cpu.csv"
+          "source": "results/data/v1_3_benchmarks_cpu.csv"
         }
       },
       "smoke_test": {
         "format_passed": 5,
         "total": 8,
         "avg_gen_tok_s": 2.2,
-        "source": "results/v1_3_smoke_test.json"
+        "source": "results/data/v1_3_smoke_test.json"
       },
       "problem_solving": {
         "strict_passed": 4,
         "total": 8,
         "avg_gen_tok_s": 5.81,
-        "source": "results/v1_3_problem_solving.json"
+        "source": "results/data/v1_3_problem_solving.json"
       },
       "usability_v1_4": {
         "peak_working_set_mib": 845.0,
@@ -1398,7 +1398,7 @@
         "grammar_json_passed": true,
         "grammar_json_note": "raw_no_fence=True, values={'item_count': 3, 'total_usd': 41, 'under_fifty': True}",
         "ctx_size": 512,
-        "source": "results/v1_4_usability.json"
+        "source": "results/data/v1_4_usability.json"
       },
       "deep_eval_v1_5": null,
       "usability_battery_v1_6": null,
@@ -1432,10 +1432,10 @@
       "same_top_p_pct": 82.157,
       "rms_delta_p_pct": 11.205,
       "worst_delta_p_pct": -89.084,
-      "quality_source": "results/v1_3_kld_summary.csv",
+      "quality_source": "results/data/v1_3_kld_summary.csv",
       "bench_cpu_gen_tok_s": 4.31,
       "bench_cpu_prompt_tok_s": 68.51,
-      "bench_cpu_source": "results/v1_4_benchmarks_cpu.csv",
+      "bench_cpu_source": "results/data/v1_4_benchmarks_cpu.csv",
       "benchmarks": {
         "cpu_v1_3": {
           "prompt_tok_s": 92.15,
@@ -1443,7 +1443,7 @@
           "gen_tok_s": 7.5,
           "gen_std": 0.08,
           "flags": "-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off",
-          "source": "results/v1_3_benchmarks_cpu.csv"
+          "source": "results/data/v1_3_benchmarks_cpu.csv"
         },
         "cpu_v1_4": {
           "prompt_tok_s": 68.51,
@@ -1451,20 +1451,20 @@
           "gen_tok_s": 4.31,
           "gen_std": 1.42,
           "flags": "-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off",
-          "source": "results/v1_4_benchmarks_cpu.csv"
+          "source": "results/data/v1_4_benchmarks_cpu.csv"
         }
       },
       "smoke_test": {
         "format_passed": 5,
         "total": 8,
         "avg_gen_tok_s": 4.64,
-        "source": "results/v1_3_smoke_test.json"
+        "source": "results/data/v1_3_smoke_test.json"
       },
       "problem_solving": {
         "strict_passed": 3,
         "total": 8,
         "avg_gen_tok_s": 5.92,
-        "source": "results/v1_3_problem_solving.json"
+        "source": "results/data/v1_3_problem_solving.json"
       },
       "usability_v1_4": {
         "peak_working_set_mib": 999.4,
@@ -1473,7 +1473,7 @@
         "grammar_json_passed": true,
         "grammar_json_note": "raw_no_fence=True, values={'item_count': 3, 'total_usd': 41, 'under_fifty': True}",
         "ctx_size": 512,
-        "source": "results/v1_4_usability.json"
+        "source": "results/data/v1_4_usability.json"
       },
       "deep_eval_v1_5": {
         "passed": 15,
@@ -1483,7 +1483,7 @@
         "grammar_json_note": "raw_no_fence=True, values={'count': 3, 'sum_usd': 37, 'over_budget': False}",
         "avg_gen_tok_s": 6.45,
         "ctx_size": 512,
-        "source": "results/v1_5_deep_eval.json"
+        "source": "results/data/v1_5_deep_eval.json"
       },
       "usability_battery_v1_6": {
         "passed": 6,
@@ -1491,7 +1491,7 @@
         "peak_ram_c512_mib": 978.8,
         "peak_ram_c4096_q8_mib": 1044.0,
         "avg_gen_tok_s": 5.03,
-        "source": "results/v1_6_usability_battery.json"
+        "source": "results/data/v1_6_usability_battery.json"
       },
       "kld_4chunk_v1_7": null,
       "kld_4chunk_v1_8": null,
@@ -1523,7 +1523,7 @@
       "same_top_p_pct": 78.431,
       "rms_delta_p_pct": 15.321,
       "worst_delta_p_pct": -94.255,
-      "quality_source": "results/v1_3_kld_summary.csv",
+      "quality_source": "results/data/v1_3_kld_summary.csv",
       "bench_cpu_gen_tok_s": null,
       "bench_cpu_prompt_tok_s": null,
       "bench_cpu_source": null,
@@ -1533,7 +1533,7 @@
         "strict_passed": 0,
         "total": 8,
         "avg_gen_tok_s": 10.56,
-        "source": "results/v1_3_problem_solving.json"
+        "source": "results/data/v1_3_problem_solving.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": null,
@@ -1568,10 +1568,10 @@
       "same_top_p_pct": 82.941,
       "rms_delta_p_pct": 12.359,
       "worst_delta_p_pct": -88.382,
-      "quality_source": "results/v1_3_kld_summary.csv",
+      "quality_source": "results/data/v1_3_kld_summary.csv",
       "bench_cpu_gen_tok_s": 9.97,
       "bench_cpu_prompt_tok_s": 105.32,
-      "bench_cpu_source": "results/v1_3_benchmarks_cpu.csv",
+      "bench_cpu_source": "results/data/v1_3_benchmarks_cpu.csv",
       "benchmarks": {
         "cpu_v1_3": {
           "prompt_tok_s": 105.32,
@@ -1579,20 +1579,20 @@
           "gen_tok_s": 9.97,
           "gen_std": 0.07,
           "flags": "-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off",
-          "source": "results/v1_3_benchmarks_cpu.csv"
+          "source": "results/data/v1_3_benchmarks_cpu.csv"
         }
       },
       "smoke_test": {
         "format_passed": 4,
         "total": 8,
         "avg_gen_tok_s": 6.1,
-        "source": "results/v1_3_smoke_test.json"
+        "source": "results/data/v1_3_smoke_test.json"
       },
       "problem_solving": {
         "strict_passed": 3,
         "total": 8,
         "avg_gen_tok_s": 6.46,
-        "source": "results/v1_3_problem_solving.json"
+        "source": "results/data/v1_3_problem_solving.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": null,
@@ -1627,10 +1627,10 @@
       "same_top_p_pct": 70.588,
       "rms_delta_p_pct": 19.47,
       "worst_delta_p_pct": -94.628,
-      "quality_source": "results/v1_3_kld_summary.csv",
+      "quality_source": "results/data/v1_3_kld_summary.csv",
       "bench_cpu_gen_tok_s": 5.4,
       "bench_cpu_prompt_tok_s": 75.1,
-      "bench_cpu_source": "results/v1_5_benchmarks_cpu.csv",
+      "bench_cpu_source": "results/data/v1_5_benchmarks_cpu.csv",
       "benchmarks": {
         "cpu_v1_3": {
           "prompt_tok_s": 110.0,
@@ -1638,7 +1638,7 @@
           "gen_tok_s": 12.29,
           "gen_std": 1.22,
           "flags": "-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off",
-          "source": "results/v1_3_benchmarks_cpu.csv"
+          "source": "results/data/v1_3_benchmarks_cpu.csv"
         },
         "cpu_v1_4": {
           "prompt_tok_s": 71.78,
@@ -1646,7 +1646,7 @@
           "gen_tok_s": 9.35,
           "gen_std": 0.3,
           "flags": "-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off",
-          "source": "results/v1_4_benchmarks_cpu.csv"
+          "source": "results/data/v1_4_benchmarks_cpu.csv"
         },
         "cpu_v1_5": {
           "prompt_tok_s": 75.1,
@@ -1654,20 +1654,20 @@
           "gen_tok_s": 5.4,
           "gen_std": 0.33,
           "flags": "-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off",
-          "source": "results/v1_5_benchmarks_cpu.csv"
+          "source": "results/data/v1_5_benchmarks_cpu.csv"
         }
       },
       "smoke_test": {
         "format_passed": 5,
         "total": 8,
         "avg_gen_tok_s": 6.41,
-        "source": "results/v1_3_smoke_test.json"
+        "source": "results/data/v1_3_smoke_test.json"
       },
       "problem_solving": {
         "strict_passed": 3,
         "total": 8,
         "avg_gen_tok_s": 13.07,
-        "source": "results/v1_3_problem_solving.json"
+        "source": "results/data/v1_3_problem_solving.json"
       },
       "usability_v1_4": {
         "peak_working_set_mib": 655.2,
@@ -1676,7 +1676,7 @@
         "grammar_json_passed": false,
         "grammar_json_note": "raw_no_fence=True, values={'item_count': 3, 'total_usd': 19, 'under_fifty': True}",
         "ctx_size": 512,
-        "source": "results/v1_4_usability.json"
+        "source": "results/data/v1_4_usability.json"
       },
       "deep_eval_v1_5": {
         "passed": 10,
@@ -1686,7 +1686,7 @@
         "grammar_json_note": "raw_no_fence=True, values={'count': 1, 'sum_usd': 87, 'over_budget': False}",
         "avg_gen_tok_s": 8.26,
         "ctx_size": 512,
-        "source": "results/v1_5_deep_eval.json"
+        "source": "results/data/v1_5_deep_eval.json"
       },
       "usability_battery_v1_6": null,
       "kld_4chunk_v1_7": null,
@@ -1719,10 +1719,10 @@
       "same_top_p_pct": 64.902,
       "rms_delta_p_pct": 23.694,
       "worst_delta_p_pct": -99.537,
-      "quality_source": "results/v1_3_kld_summary.csv",
+      "quality_source": "results/data/v1_3_kld_summary.csv",
       "bench_cpu_gen_tok_s": 10.3,
       "bench_cpu_prompt_tok_s": 94.83,
-      "bench_cpu_source": "results/v1_3_benchmarks_cpu.csv",
+      "bench_cpu_source": "results/data/v1_3_benchmarks_cpu.csv",
       "benchmarks": {
         "cpu_v1_3": {
           "prompt_tok_s": 94.83,
@@ -1730,7 +1730,7 @@
           "gen_tok_s": 10.3,
           "gen_std": 0.09,
           "flags": "-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off",
-          "source": "results/v1_3_benchmarks_cpu.csv"
+          "source": "results/data/v1_3_benchmarks_cpu.csv"
         }
       },
       "smoke_test": null,
@@ -1738,7 +1738,7 @@
         "strict_passed": 0,
         "total": 8,
         "avg_gen_tok_s": 12.56,
-        "source": "results/v1_3_problem_solving.json"
+        "source": "results/data/v1_3_problem_solving.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": null,
@@ -1773,10 +1773,10 @@
       "same_top_p_pct": 77.059,
       "rms_delta_p_pct": 15.117,
       "worst_delta_p_pct": -93.917,
-      "quality_source": "results/v1_3_kld_summary.csv",
+      "quality_source": "results/data/v1_3_kld_summary.csv",
       "bench_cpu_gen_tok_s": 11.36,
       "bench_cpu_prompt_tok_s": 113.39,
-      "bench_cpu_source": "results/v1_3_benchmarks_cpu.csv",
+      "bench_cpu_source": "results/data/v1_3_benchmarks_cpu.csv",
       "benchmarks": {
         "cpu_v1_3": {
           "prompt_tok_s": 113.39,
@@ -1784,7 +1784,7 @@
           "gen_tok_s": 11.36,
           "gen_std": 0.12,
           "flags": "-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off",
-          "source": "results/v1_3_benchmarks_cpu.csv"
+          "source": "results/data/v1_3_benchmarks_cpu.csv"
         }
       },
       "smoke_test": null,
@@ -1792,7 +1792,7 @@
         "strict_passed": 2,
         "total": 8,
         "avg_gen_tok_s": 9.12,
-        "source": "results/v1_3_problem_solving.json"
+        "source": "results/data/v1_3_problem_solving.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": null,
@@ -1827,10 +1827,10 @@
       "same_top_p_pct": 77.843,
       "rms_delta_p_pct": 12.828,
       "worst_delta_p_pct": -83.255,
-      "quality_source": "results/v1_4_kld_summary.csv",
+      "quality_source": "results/data/v1_4_kld_summary.csv",
       "bench_cpu_gen_tok_s": 3.46,
       "bench_cpu_prompt_tok_s": 67.48,
-      "bench_cpu_source": "results/v1_5_benchmarks_cpu.csv",
+      "bench_cpu_source": "results/data/v1_5_benchmarks_cpu.csv",
       "benchmarks": {
         "cpu_v1_4": {
           "prompt_tok_s": 57.96,
@@ -1838,7 +1838,7 @@
           "gen_tok_s": 5.67,
           "gen_std": 1.14,
           "flags": "-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off",
-          "source": "results/v1_4_benchmarks_cpu.csv"
+          "source": "results/data/v1_4_benchmarks_cpu.csv"
         },
         "cpu_v1_5": {
           "prompt_tok_s": 67.48,
@@ -1846,7 +1846,7 @@
           "gen_tok_s": 3.46,
           "gen_std": 0.67,
           "flags": "-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off",
-          "source": "results/v1_5_benchmarks_cpu.csv"
+          "source": "results/data/v1_5_benchmarks_cpu.csv"
         }
       },
       "smoke_test": null,
@@ -1854,7 +1854,7 @@
         "strict_passed": 2,
         "total": 8,
         "avg_gen_tok_s": 4.78,
-        "source": "results/v1_4_problem_solving.json"
+        "source": "results/data/v1_4_problem_solving.json"
       },
       "usability_v1_4": {
         "peak_working_set_mib": 834.7,
@@ -1863,7 +1863,7 @@
         "grammar_json_passed": true,
         "grammar_json_note": "raw_no_fence=True, values={'item_count': 3, 'total_usd': 41, 'under_fifty': True}",
         "ctx_size": 512,
-        "source": "results/v1_4_usability.json"
+        "source": "results/data/v1_4_usability.json"
       },
       "deep_eval_v1_5": {
         "passed": 14,
@@ -1873,7 +1873,7 @@
         "grammar_json_note": "raw_no_fence=True, values={'count': 3, 'sum_usd': 37, 'over_budget': False}",
         "avg_gen_tok_s": 5.94,
         "ctx_size": 512,
-        "source": "results/v1_5_deep_eval.json"
+        "source": "results/data/v1_5_deep_eval.json"
       },
       "usability_battery_v1_6": {
         "passed": 7,
@@ -1881,7 +1881,7 @@
         "peak_ram_c512_mib": 834.7,
         "peak_ram_c4096_q8_mib": 883.0,
         "avg_gen_tok_s": 5.45,
-        "source": "results/v1_6_usability_battery.json"
+        "source": "results/data/v1_6_usability_battery.json"
       },
       "kld_4chunk_v1_7": null,
       "kld_4chunk_v1_8": null,
@@ -1913,10 +1913,10 @@
       "same_top_p_pct": 77.843,
       "rms_delta_p_pct": 13.582,
       "worst_delta_p_pct": -74.954,
-      "quality_source": "results/v1_4_kld_summary.csv",
+      "quality_source": "results/data/v1_4_kld_summary.csv",
       "bench_cpu_gen_tok_s": 6.78,
       "bench_cpu_prompt_tok_s": 72.87,
-      "bench_cpu_source": "results/v1_4_benchmarks_cpu.csv",
+      "bench_cpu_source": "results/data/v1_4_benchmarks_cpu.csv",
       "benchmarks": {
         "cpu_v1_4": {
           "prompt_tok_s": 72.87,
@@ -1924,7 +1924,7 @@
           "gen_tok_s": 6.78,
           "gen_std": 0.83,
           "flags": "-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off",
-          "source": "results/v1_4_benchmarks_cpu.csv"
+          "source": "results/data/v1_4_benchmarks_cpu.csv"
         }
       },
       "smoke_test": null,
@@ -1932,7 +1932,7 @@
         "strict_passed": 2,
         "total": 8,
         "avg_gen_tok_s": 4.78,
-        "source": "results/v1_4_problem_solving.json"
+        "source": "results/data/v1_4_problem_solving.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": null,
@@ -1967,10 +1967,10 @@
       "same_top_p_pct": 54.118,
       "rms_delta_p_pct": 30.378,
       "worst_delta_p_pct": -99.365,
-      "quality_source": "results/v1_4_kld_summary.csv",
+      "quality_source": "results/data/v1_4_kld_summary.csv",
       "bench_cpu_gen_tok_s": 2.21,
       "bench_cpu_prompt_tok_s": 24.16,
-      "bench_cpu_source": "results/v1_4_benchmarks_cpu.csv",
+      "bench_cpu_source": "results/data/v1_4_benchmarks_cpu.csv",
       "benchmarks": {
         "cpu_v1_4": {
           "prompt_tok_s": 24.16,
@@ -1978,7 +1978,7 @@
           "gen_tok_s": 2.21,
           "gen_std": 0.4,
           "flags": "-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off",
-          "source": "results/v1_4_benchmarks_cpu.csv"
+          "source": "results/data/v1_4_benchmarks_cpu.csv"
         }
       },
       "smoke_test": null,
@@ -1986,7 +1986,7 @@
         "strict_passed": 0,
         "total": 8,
         "avg_gen_tok_s": 5.6,
-        "source": "results/v1_4_problem_solving.json"
+        "source": "results/data/v1_4_problem_solving.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": null,
@@ -2021,10 +2021,10 @@
       "same_top_p_pct": 62.353,
       "rms_delta_p_pct": 24.948,
       "worst_delta_p_pct": -97.751,
-      "quality_source": "results/v1_4_kld_summary.csv",
+      "quality_source": "results/data/v1_4_kld_summary.csv",
       "bench_cpu_gen_tok_s": 2.5,
       "bench_cpu_prompt_tok_s": 25.39,
-      "bench_cpu_source": "results/v1_4_benchmarks_cpu.csv",
+      "bench_cpu_source": "results/data/v1_4_benchmarks_cpu.csv",
       "benchmarks": {
         "cpu_v1_4": {
           "prompt_tok_s": 25.39,
@@ -2032,7 +2032,7 @@
           "gen_tok_s": 2.5,
           "gen_std": 0.4,
           "flags": "-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off",
-          "source": "results/v1_4_benchmarks_cpu.csv"
+          "source": "results/data/v1_4_benchmarks_cpu.csv"
         }
       },
       "smoke_test": null,
@@ -2040,7 +2040,7 @@
         "strict_passed": 1,
         "total": 8,
         "avg_gen_tok_s": 7.83,
-        "source": "results/v1_4_problem_solving.json"
+        "source": "results/data/v1_4_problem_solving.json"
       },
       "usability_v1_4": {
         "peak_working_set_mib": 629.4,
@@ -2049,7 +2049,7 @@
         "grammar_json_passed": false,
         "grammar_json_note": "raw_no_fence=True, values={'item_count': 3, 'total_usd': 23, 'under_fifty': True}",
         "ctx_size": 512,
-        "source": "results/v1_4_usability.json"
+        "source": "results/data/v1_4_usability.json"
       },
       "deep_eval_v1_5": null,
       "usability_battery_v1_6": null,
@@ -2083,10 +2083,10 @@
       "same_top_p_pct": 66.667,
       "rms_delta_p_pct": 22.181,
       "worst_delta_p_pct": -99.652,
-      "quality_source": "results/v1_4_kld_summary.csv",
+      "quality_source": "results/data/v1_4_kld_summary.csv",
       "bench_cpu_gen_tok_s": 2.82,
       "bench_cpu_prompt_tok_s": 89.62,
-      "bench_cpu_source": "results/v1_4_benchmarks_cpu.csv",
+      "bench_cpu_source": "results/data/v1_4_benchmarks_cpu.csv",
       "benchmarks": {
         "cpu_v1_4": {
           "prompt_tok_s": 89.62,
@@ -2094,7 +2094,7 @@
           "gen_tok_s": 2.82,
           "gen_std": 1.53,
           "flags": "-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off",
-          "source": "results/v1_4_benchmarks_cpu.csv"
+          "source": "results/data/v1_4_benchmarks_cpu.csv"
         }
       },
       "smoke_test": null,
@@ -2102,7 +2102,7 @@
         "strict_passed": 1,
         "total": 8,
         "avg_gen_tok_s": 6.86,
-        "source": "results/v1_4_problem_solving.json"
+        "source": "results/data/v1_4_problem_solving.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": null,
@@ -2137,10 +2137,10 @@
       "same_top_p_pct": 74.118,
       "rms_delta_p_pct": 16.46,
       "worst_delta_p_pct": -91.411,
-      "quality_source": "results/v1_4_kld_summary.csv",
+      "quality_source": "results/data/v1_4_kld_summary.csv",
       "bench_cpu_gen_tok_s": 4.09,
       "bench_cpu_prompt_tok_s": 70.93,
-      "bench_cpu_source": "results/v1_4_benchmarks_cpu.csv",
+      "bench_cpu_source": "results/data/v1_4_benchmarks_cpu.csv",
       "benchmarks": {
         "cpu_v1_4": {
           "prompt_tok_s": 70.93,
@@ -2148,7 +2148,7 @@
           "gen_tok_s": 4.09,
           "gen_std": 3.22,
           "flags": "-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off",
-          "source": "results/v1_4_benchmarks_cpu.csv"
+          "source": "results/data/v1_4_benchmarks_cpu.csv"
         }
       },
       "smoke_test": null,
@@ -2156,7 +2156,7 @@
         "strict_passed": 1,
         "total": 8,
         "avg_gen_tok_s": 1.43,
-        "source": "results/v1_4_problem_solving.json"
+        "source": "results/data/v1_4_problem_solving.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": null,
@@ -2191,10 +2191,10 @@
       "same_top_p_pct": 74.706,
       "rms_delta_p_pct": 14.839,
       "worst_delta_p_pct": -92.971,
-      "quality_source": "results/v1_5_kld_summary.csv",
+      "quality_source": "results/data/v1_5_kld_summary.csv",
       "bench_cpu_gen_tok_s": 3.8,
       "bench_cpu_prompt_tok_s": 64.54,
-      "bench_cpu_source": "results/v1_5_benchmarks_cpu.csv",
+      "bench_cpu_source": "results/data/v1_5_benchmarks_cpu.csv",
       "benchmarks": {
         "cpu_v1_5": {
           "prompt_tok_s": 64.54,
@@ -2202,7 +2202,7 @@
           "gen_tok_s": 3.8,
           "gen_std": 0.15,
           "flags": "-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off",
-          "source": "results/v1_5_benchmarks_cpu.csv"
+          "source": "results/data/v1_5_benchmarks_cpu.csv"
         }
       },
       "smoke_test": null,
@@ -2210,7 +2210,7 @@
         "strict_passed": 0,
         "total": 8,
         "avg_gen_tok_s": 5.97,
-        "source": "results/v1_5_problem_solving.json"
+        "source": "results/data/v1_5_problem_solving.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": null,
@@ -2245,7 +2245,7 @@
       "same_top_p_pct": 37.255,
       "rms_delta_p_pct": 41.891,
       "worst_delta_p_pct": -99.864,
-      "quality_source": "results/v1_5_kld_summary.csv",
+      "quality_source": "results/data/v1_5_kld_summary.csv",
       "bench_cpu_gen_tok_s": null,
       "bench_cpu_prompt_tok_s": null,
       "bench_cpu_source": null,
@@ -2255,7 +2255,7 @@
         "strict_passed": 0,
         "total": 8,
         "avg_gen_tok_s": 7.07,
-        "source": "results/v1_5_problem_solving.json"
+        "source": "results/data/v1_5_problem_solving.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": null,
@@ -2290,7 +2290,7 @@
       "same_top_p_pct": 0.0,
       "rms_delta_p_pct": 60.36,
       "worst_delta_p_pct": -99.994,
-      "quality_source": "results/v1_5_kld_summary.csv",
+      "quality_source": "results/data/v1_5_kld_summary.csv",
       "bench_cpu_gen_tok_s": null,
       "bench_cpu_prompt_tok_s": null,
       "bench_cpu_source": null,
@@ -2300,7 +2300,7 @@
         "strict_passed": 0,
         "total": 8,
         "avg_gen_tok_s": 6.42,
-        "source": "results/v1_5_problem_solving.json"
+        "source": "results/data/v1_5_problem_solving.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": null,
@@ -2335,7 +2335,7 @@
       "same_top_p_pct": 0.0,
       "rms_delta_p_pct": 60.359,
       "worst_delta_p_pct": -99.994,
-      "quality_source": "results/v1_5_kld_summary.csv",
+      "quality_source": "results/data/v1_5_kld_summary.csv",
       "bench_cpu_gen_tok_s": null,
       "bench_cpu_prompt_tok_s": null,
       "bench_cpu_source": null,
@@ -2345,7 +2345,7 @@
         "strict_passed": 0,
         "total": 8,
         "avg_gen_tok_s": 11.71,
-        "source": "results/v1_5_problem_solving.json"
+        "source": "results/data/v1_5_problem_solving.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": null,
@@ -2380,7 +2380,7 @@
       "same_top_p_pct": 0.0,
       "rms_delta_p_pct": 60.355,
       "worst_delta_p_pct": -99.994,
-      "quality_source": "results/v1_5_kld_summary.csv",
+      "quality_source": "results/data/v1_5_kld_summary.csv",
       "bench_cpu_gen_tok_s": null,
       "bench_cpu_prompt_tok_s": null,
       "bench_cpu_source": null,
@@ -2390,7 +2390,7 @@
         "strict_passed": 0,
         "total": 8,
         "avg_gen_tok_s": 16.94,
-        "source": "results/v1_5_problem_solving.json"
+        "source": "results/data/v1_5_problem_solving.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": null,
@@ -2425,10 +2425,10 @@
       "same_top_p_pct": 57.647,
       "rms_delta_p_pct": 29.756,
       "worst_delta_p_pct": -99.561,
-      "quality_source": "results/v1_5_kld_summary.csv",
+      "quality_source": "results/data/v1_5_kld_summary.csv",
       "bench_cpu_gen_tok_s": 4.73,
       "bench_cpu_prompt_tok_s": 61.25,
-      "bench_cpu_source": "results/v1_5_benchmarks_cpu.csv",
+      "bench_cpu_source": "results/data/v1_5_benchmarks_cpu.csv",
       "benchmarks": {
         "cpu_v1_5": {
           "prompt_tok_s": 61.25,
@@ -2436,7 +2436,7 @@
           "gen_tok_s": 4.73,
           "gen_std": 0.12,
           "flags": "-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off",
-          "source": "results/v1_5_benchmarks_cpu.csv"
+          "source": "results/data/v1_5_benchmarks_cpu.csv"
         }
       },
       "smoke_test": null,
@@ -2444,7 +2444,7 @@
         "strict_passed": 0,
         "total": 8,
         "avg_gen_tok_s": 8.38,
-        "source": "results/v1_5_problem_solving.json"
+        "source": "results/data/v1_5_problem_solving.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": null,
@@ -2454,7 +2454,7 @@
         "mean_kld": 1.183546,
         "kld_std": 0.036154,
         "same_top_p_pct": 52.745,
-        "source": "results/v1_7_gpsq_4chunk_verify.csv"
+        "source": "results/data/v1_7_gpsq_4chunk_verify.csv"
       },
       "kld_4chunk_v1_8": null,
       "kld_holdout_6chunk_v1_9": {
@@ -2462,7 +2462,7 @@
         "mean_kld": 1.454609,
         "kld_std": 0.036914,
         "same_top_p_pct": 48.497,
-        "source": "results/v1_9_holdout_6chunk.csv"
+        "source": "results/data/v1_9_holdout_6chunk.csv"
       },
       "kld_holdout_6chunk_v2_0": null,
       "notes": "Best sub-450 MiB KLD/PPL tested; 0/8 PS coherent research artifact."
@@ -2491,10 +2491,10 @@
       "same_top_p_pct": 66.275,
       "rms_delta_p_pct": 24.108,
       "worst_delta_p_pct": -97.452,
-      "quality_source": "results/v1_5_kld_summary.csv",
+      "quality_source": "results/data/v1_5_kld_summary.csv",
       "bench_cpu_gen_tok_s": 4.89,
       "bench_cpu_prompt_tok_s": 53.75,
-      "bench_cpu_source": "results/v1_5_benchmarks_cpu.csv",
+      "bench_cpu_source": "results/data/v1_5_benchmarks_cpu.csv",
       "benchmarks": {
         "cpu_v1_5": {
           "prompt_tok_s": 53.75,
@@ -2502,7 +2502,7 @@
           "gen_tok_s": 4.89,
           "gen_std": 0.06,
           "flags": "-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off",
-          "source": "results/v1_5_benchmarks_cpu.csv"
+          "source": "results/data/v1_5_benchmarks_cpu.csv"
         }
       },
       "smoke_test": null,
@@ -2510,7 +2510,7 @@
         "strict_passed": 0,
         "total": 8,
         "avg_gen_tok_s": 8.38,
-        "source": "results/v1_5_problem_solving.json"
+        "source": "results/data/v1_5_problem_solving.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": {
@@ -2521,7 +2521,7 @@
         "grammar_json_note": "raw_no_fence=True, values={'count': 3, 'sum_usd': 33, 'over_budget': False}",
         "avg_gen_tok_s": 5.95,
         "ctx_size": 512,
-        "source": "results/v1_5_deep_eval.json"
+        "source": "results/data/v1_5_deep_eval.json"
       },
       "usability_battery_v1_6": null,
       "kld_4chunk_v1_7": {
@@ -2529,7 +2529,7 @@
         "mean_kld": 0.687432,
         "kld_std": 0.025202,
         "same_top_p_pct": 64.51,
-        "source": "results/v1_7_gpsq_4chunk_verify.csv"
+        "source": "results/data/v1_7_gpsq_4chunk_verify.csv"
       },
       "kld_4chunk_v1_8": null,
       "kld_holdout_6chunk_v1_9": {
@@ -2537,7 +2537,7 @@
         "mean_kld": 0.787124,
         "kld_std": 0.0251,
         "same_top_p_pct": 60.0,
-        "source": "results/v1_9_holdout_6chunk.csv"
+        "source": "results/data/v1_9_holdout_6chunk.csv"
       },
       "kld_holdout_6chunk_v2_0": null,
       "notes": "Best sub-500 MiB KLD tested; reasoning drops sharply below 525 MiB."
@@ -2566,10 +2566,10 @@
       "same_top_p_pct": 70.0,
       "rms_delta_p_pct": 19.35,
       "worst_delta_p_pct": -98.558,
-      "quality_source": "results/v1_5_kld_summary.csv",
+      "quality_source": "results/data/v1_5_kld_summary.csv",
       "bench_cpu_gen_tok_s": 4.93,
       "bench_cpu_prompt_tok_s": 65.14,
-      "bench_cpu_source": "results/v1_6_benchmarks_cpu.csv",
+      "bench_cpu_source": "results/data/v1_6_benchmarks_cpu.csv",
       "benchmarks": {
         "cpu_v1_5": {
           "prompt_tok_s": 63.18,
@@ -2577,7 +2577,7 @@
           "gen_tok_s": 4.71,
           "gen_std": 1.15,
           "flags": "-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off",
-          "source": "results/v1_5_benchmarks_cpu.csv"
+          "source": "results/data/v1_5_benchmarks_cpu.csv"
         },
         "cpu_v1_6": {
           "prompt_tok_s": 65.14,
@@ -2585,7 +2585,7 @@
           "gen_tok_s": 4.93,
           "gen_std": 2.11,
           "flags": "-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off",
-          "source": "results/v1_6_benchmarks_cpu.csv"
+          "source": "results/data/v1_6_benchmarks_cpu.csv"
         }
       },
       "smoke_test": null,
@@ -2593,7 +2593,7 @@
         "strict_passed": 2,
         "total": 8,
         "avg_gen_tok_s": 7.27,
-        "source": "results/v1_5_problem_solving.json"
+        "source": "results/data/v1_5_problem_solving.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": {
@@ -2604,7 +2604,7 @@
         "grammar_json_note": "raw_no_fence=True, values={'count': 3, 'sum_usd': 37, 'over_budget': False}",
         "avg_gen_tok_s": 7.79,
         "ctx_size": 512,
-        "source": "results/v1_5_deep_eval.json"
+        "source": "results/data/v1_5_deep_eval.json"
       },
       "usability_battery_v1_6": {
         "passed": 6,
@@ -2612,14 +2612,14 @@
         "peak_ram_c512_mib": 653.3,
         "peak_ram_c4096_q8_mib": 701.3,
         "avg_gen_tok_s": 4.36,
-        "source": "results/v1_6_usability_battery.json"
+        "source": "results/data/v1_6_usability_battery.json"
       },
       "kld_4chunk_v1_7": {
         "ppl_q": 14.838167,
         "mean_kld": 0.499337,
         "kld_std": 0.021658,
         "same_top_p_pct": 68.922,
-        "source": "results/v1_7_gpsq_4chunk_verify.csv"
+        "source": "results/data/v1_7_gpsq_4chunk_verify.csv"
       },
       "kld_4chunk_v1_8": null,
       "kld_holdout_6chunk_v1_9": {
@@ -2627,7 +2627,7 @@
         "mean_kld": 0.520345,
         "kld_std": 0.019048,
         "same_top_p_pct": 67.647,
-        "source": "results/v1_9_holdout_6chunk.csv"
+        "source": "results/data/v1_9_holdout_6chunk.csv"
       },
       "kld_holdout_6chunk_v2_0": null,
       "notes": "Matches Q4_K_M grammar JSON values (3, 37, False); avg ffn_gate 2.17 vs ffn_up 2.71 bpw."
@@ -2656,10 +2656,10 @@
       "same_top_p_pct": 80.0,
       "rms_delta_p_pct": 13.422,
       "worst_delta_p_pct": -92.837,
-      "quality_source": "results/v1_5_kld_summary.csv",
+      "quality_source": "results/data/v1_5_kld_summary.csv",
       "bench_cpu_gen_tok_s": 3.9,
       "bench_cpu_prompt_tok_s": 70.43,
-      "bench_cpu_source": "results/v1_5_benchmarks_cpu.csv",
+      "bench_cpu_source": "results/data/v1_5_benchmarks_cpu.csv",
       "benchmarks": {
         "cpu_v1_5": {
           "prompt_tok_s": 70.43,
@@ -2667,7 +2667,7 @@
           "gen_tok_s": 3.9,
           "gen_std": 0.19,
           "flags": "-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off",
-          "source": "results/v1_5_benchmarks_cpu.csv"
+          "source": "results/data/v1_5_benchmarks_cpu.csv"
         }
       },
       "smoke_test": null,
@@ -2675,7 +2675,7 @@
         "strict_passed": 3,
         "total": 8,
         "avg_gen_tok_s": 7.95,
-        "source": "results/v1_5_problem_solving.json"
+        "source": "results/data/v1_5_problem_solving.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": {
@@ -2686,7 +2686,7 @@
         "grammar_json_note": "raw_no_fence=True, values={'count': 3, 'sum_usd': 47, 'over_budget': True}",
         "avg_gen_tok_s": 6.68,
         "ctx_size": 512,
-        "source": "results/v1_5_deep_eval.json"
+        "source": "results/data/v1_5_deep_eval.json"
       },
       "usability_battery_v1_6": null,
       "kld_4chunk_v1_7": null,
@@ -2719,10 +2719,10 @@
       "same_top_p_pct": 72.353,
       "rms_delta_p_pct": 20.189,
       "worst_delta_p_pct": -97.4,
-      "quality_source": "results/v1_5_kld_summary.csv",
+      "quality_source": "results/data/v1_5_kld_summary.csv",
       "bench_cpu_gen_tok_s": 5.48,
       "bench_cpu_prompt_tok_s": 73.16,
-      "bench_cpu_source": "results/v1_5_benchmarks_cpu.csv",
+      "bench_cpu_source": "results/data/v1_5_benchmarks_cpu.csv",
       "benchmarks": {
         "cpu_v1_5": {
           "prompt_tok_s": 73.16,
@@ -2730,7 +2730,7 @@
           "gen_tok_s": 5.48,
           "gen_std": 0.55,
           "flags": "-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off",
-          "source": "results/v1_5_benchmarks_cpu.csv"
+          "source": "results/data/v1_5_benchmarks_cpu.csv"
         }
       },
       "smoke_test": null,
@@ -2738,7 +2738,7 @@
         "strict_passed": 0,
         "total": 8,
         "avg_gen_tok_s": 9.28,
-        "source": "results/v1_5_problem_solving.json"
+        "source": "results/data/v1_5_problem_solving.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": {
@@ -2749,7 +2749,7 @@
         "grammar_json_note": "raw_no_fence=True, values={'count': 3, 'sum_usd': 41, 'over_budget': True}",
         "avg_gen_tok_s": 8.04,
         "ctx_size": 512,
-        "source": "results/v1_5_deep_eval.json"
+        "source": "results/data/v1_5_deep_eval.json"
       },
       "usability_battery_v1_6": null,
       "kld_4chunk_v1_7": null,
@@ -2782,10 +2782,10 @@
       "same_top_p_pct": 68.235,
       "rms_delta_p_pct": 24.243,
       "worst_delta_p_pct": -99.232,
-      "quality_source": "results/v1_6_kld_summary.csv",
+      "quality_source": "results/data/v1_6_kld_summary.csv",
       "bench_cpu_gen_tok_s": 4.5,
       "bench_cpu_prompt_tok_s": 59.85,
-      "bench_cpu_source": "results/v1_6_benchmarks_cpu.csv",
+      "bench_cpu_source": "results/data/v1_6_benchmarks_cpu.csv",
       "benchmarks": {
         "cpu_v1_6": {
           "prompt_tok_s": 59.85,
@@ -2793,7 +2793,7 @@
           "gen_tok_s": 4.5,
           "gen_std": 0.66,
           "flags": "-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off",
-          "source": "results/v1_6_benchmarks_cpu.csv"
+          "source": "results/data/v1_6_benchmarks_cpu.csv"
         }
       },
       "smoke_test": null,
@@ -2801,7 +2801,7 @@
         "strict_passed": 0,
         "total": 8,
         "avg_gen_tok_s": 1.4,
-        "source": "results/v1_6_problem_solving.json"
+        "source": "results/data/v1_6_problem_solving.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": {
@@ -2812,7 +2812,7 @@
         "grammar_json_note": "raw_no_fence=True, values={'count': 3, 'sum_usd': 43, 'over_budget': False}",
         "avg_gen_tok_s": 3.29,
         "ctx_size": 512,
-        "source": "results/v1_6_deep_eval.json"
+        "source": "results/data/v1_6_deep_eval.json"
       },
       "usability_battery_v1_6": {
         "passed": 4,
@@ -2820,14 +2820,14 @@
         "peak_ram_c512_mib": 613.6,
         "peak_ram_c4096_q8_mib": 661.4,
         "avg_gen_tok_s": 5.61,
-        "source": "results/v1_6_usability_battery.json"
+        "source": "results/data/v1_6_usability_battery.json"
       },
       "kld_4chunk_v1_7": {
         "ppl_q": 17.990082,
         "mean_kld": 0.668027,
         "kld_std": 0.025536,
         "same_top_p_pct": 64.608,
-        "source": "results/v1_7_gpsq_4chunk_verify.csv"
+        "source": "results/data/v1_7_gpsq_4chunk_verify.csv"
       },
       "kld_4chunk_v1_8": null,
       "kld_holdout_6chunk_v1_9": null,
@@ -2858,10 +2858,10 @@
       "same_top_p_pct": 53.922,
       "rms_delta_p_pct": 31.609,
       "worst_delta_p_pct": -99.835,
-      "quality_source": "results/v1_6_kld_summary.csv",
+      "quality_source": "results/data/v1_6_kld_summary.csv",
       "bench_cpu_gen_tok_s": 7.96,
       "bench_cpu_prompt_tok_s": 64.95,
-      "bench_cpu_source": "results/v1_6_benchmarks_cpu.csv",
+      "bench_cpu_source": "results/data/v1_6_benchmarks_cpu.csv",
       "benchmarks": {
         "cpu_v1_6": {
           "prompt_tok_s": 64.95,
@@ -2869,7 +2869,7 @@
           "gen_tok_s": 7.96,
           "gen_std": 3.17,
           "flags": "-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off",
-          "source": "results/v1_6_benchmarks_cpu.csv"
+          "source": "results/data/v1_6_benchmarks_cpu.csv"
         }
       },
       "smoke_test": null,
@@ -2877,7 +2877,7 @@
         "strict_passed": 1,
         "total": 8,
         "avg_gen_tok_s": 4.57,
-        "source": "results/v1_6_problem_solving.json"
+        "source": "results/data/v1_6_problem_solving.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": null,
@@ -2888,14 +2888,14 @@
         "mean_kld": 1.509882,
         "kld_std": 0.040964,
         "same_top_p_pct": 48.627,
-        "source": "results/v1_8_4chunk_verify.csv"
+        "source": "results/data/v1_8_4chunk_verify.csv"
       },
       "kld_holdout_6chunk_v1_9": {
         "ppl_q": 53.866359,
         "mean_kld": 1.843514,
         "kld_std": 0.042883,
         "same_top_p_pct": 42.092,
-        "source": "results/v1_9_holdout_6chunk.csv"
+        "source": "results/data/v1_9_holdout_6chunk.csv"
       },
       "kld_holdout_6chunk_v2_0": null,
       "notes": "Smallest non-soup build tested in QuantLab."
@@ -2924,10 +2924,10 @@
       "same_top_p_pct": 62.157,
       "rms_delta_p_pct": 27.514,
       "worst_delta_p_pct": -98.385,
-      "quality_source": "results/v1_6_kld_summary.csv",
+      "quality_source": "results/data/v1_6_kld_summary.csv",
       "bench_cpu_gen_tok_s": 5.25,
       "bench_cpu_prompt_tok_s": 63.89,
-      "bench_cpu_source": "results/v1_6_benchmarks_cpu.csv",
+      "bench_cpu_source": "results/data/v1_6_benchmarks_cpu.csv",
       "benchmarks": {
         "cpu_v1_6": {
           "prompt_tok_s": 63.89,
@@ -2935,7 +2935,7 @@
           "gen_tok_s": 5.25,
           "gen_std": 3.53,
           "flags": "-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off",
-          "source": "results/v1_6_benchmarks_cpu.csv"
+          "source": "results/data/v1_6_benchmarks_cpu.csv"
         }
       },
       "smoke_test": null,
@@ -2943,7 +2943,7 @@
         "strict_passed": 1,
         "total": 8,
         "avg_gen_tok_s": 2.56,
-        "source": "results/v1_6_problem_solving.json"
+        "source": "results/data/v1_6_problem_solving.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": null,
@@ -2978,10 +2978,10 @@
       "same_top_p_pct": 68.431,
       "rms_delta_p_pct": 21.214,
       "worst_delta_p_pct": -97.648,
-      "quality_source": "results/v1_6_kld_summary.csv",
+      "quality_source": "results/data/v1_6_kld_summary.csv",
       "bench_cpu_gen_tok_s": 4.39,
       "bench_cpu_prompt_tok_s": 28.05,
-      "bench_cpu_source": "results/v1_6_benchmarks_cpu.csv",
+      "bench_cpu_source": "results/data/v1_6_benchmarks_cpu.csv",
       "benchmarks": {
         "cpu_v1_6": {
           "prompt_tok_s": 28.05,
@@ -2989,7 +2989,7 @@
           "gen_tok_s": 4.39,
           "gen_std": 2.25,
           "flags": "-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off",
-          "source": "results/v1_6_benchmarks_cpu.csv"
+          "source": "results/data/v1_6_benchmarks_cpu.csv"
         }
       },
       "smoke_test": null,
@@ -2997,7 +2997,7 @@
         "strict_passed": 0,
         "total": 8,
         "avg_gen_tok_s": 3.4,
-        "source": "results/v1_6_problem_solving.json"
+        "source": "results/data/v1_6_problem_solving.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": {
@@ -3008,7 +3008,7 @@
         "grammar_json_note": "raw_no_fence=True, values={'count': 3, 'sum_usd': 36, 'over_budget': False}",
         "avg_gen_tok_s": 3.76,
         "ctx_size": 512,
-        "source": "results/v1_6_deep_eval.json"
+        "source": "results/data/v1_6_deep_eval.json"
       },
       "usability_battery_v1_6": null,
       "kld_4chunk_v1_7": null,
@@ -3041,10 +3041,10 @@
       "same_top_p_pct": 71.765,
       "rms_delta_p_pct": 19.308,
       "worst_delta_p_pct": -98.535,
-      "quality_source": "results/v1_6_kld_summary.csv",
+      "quality_source": "results/data/v1_6_kld_summary.csv",
       "bench_cpu_gen_tok_s": 5.6,
       "bench_cpu_prompt_tok_s": 29.28,
-      "bench_cpu_source": "results/v1_6_benchmarks_cpu.csv",
+      "bench_cpu_source": "results/data/v1_6_benchmarks_cpu.csv",
       "benchmarks": {
         "cpu_v1_6": {
           "prompt_tok_s": 29.28,
@@ -3052,7 +3052,7 @@
           "gen_tok_s": 5.6,
           "gen_std": 3.65,
           "flags": "-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off",
-          "source": "results/v1_6_benchmarks_cpu.csv"
+          "source": "results/data/v1_6_benchmarks_cpu.csv"
         }
       },
       "smoke_test": null,
@@ -3060,7 +3060,7 @@
         "strict_passed": 2,
         "total": 8,
         "avg_gen_tok_s": 4.0,
-        "source": "results/v1_6_problem_solving.json"
+        "source": "results/data/v1_6_problem_solving.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": {
@@ -3071,7 +3071,7 @@
         "grammar_json_note": "raw_no_fence=True, values={'count': 3, 'sum_usd': 36, 'over_budget': False}",
         "avg_gen_tok_s": 5.2,
         "ctx_size": 512,
-        "source": "results/v1_6_deep_eval.json"
+        "source": "results/data/v1_6_deep_eval.json"
       },
       "usability_battery_v1_6": {
         "passed": 6,
@@ -3079,7 +3079,7 @@
         "peak_ram_c512_mib": 651.6,
         "peak_ram_c4096_q8_mib": 701.0,
         "avg_gen_tok_s": 5.2,
-        "source": "results/v1_6_usability_battery.json"
+        "source": "results/data/v1_6_usability_battery.json"
       },
       "kld_4chunk_v1_7": null,
       "kld_4chunk_v1_8": {
@@ -3087,14 +3087,14 @@
         "mean_kld": 0.473154,
         "kld_std": 0.021036,
         "same_top_p_pct": 70.196,
-        "source": "results/v1_8_4chunk_verify.csv"
+        "source": "results/data/v1_8_4chunk_verify.csv"
       },
       "kld_holdout_6chunk_v1_9": {
         "ppl_q": 13.417351,
         "mean_kld": 0.49928,
         "kld_std": 0.018596,
         "same_top_p_pct": 67.19,
-        "source": "results/v1_9_holdout_6chunk.csv"
+        "source": "results/data/v1_9_holdout_6chunk.csv"
       },
       "kld_holdout_6chunk_v2_0": null,
       "notes": "Controlled ablation forbidding 1-bit tensors; slightly lower KLD, 1 prompt behind auto-525m on deep eval."
@@ -3123,10 +3123,10 @@
       "same_top_p_pct": 75.294,
       "rms_delta_p_pct": 18.018,
       "worst_delta_p_pct": -97.321,
-      "quality_source": "results/v1_6_kld_summary.csv",
+      "quality_source": "results/data/v1_6_kld_summary.csv",
       "bench_cpu_gen_tok_s": 4.07,
       "bench_cpu_prompt_tok_s": 44.89,
-      "bench_cpu_source": "results/v1_6_benchmarks_cpu.csv",
+      "bench_cpu_source": "results/data/v1_6_benchmarks_cpu.csv",
       "benchmarks": {
         "cpu_v1_6": {
           "prompt_tok_s": 44.89,
@@ -3134,7 +3134,7 @@
           "gen_tok_s": 4.07,
           "gen_std": 0.49,
           "flags": "-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off",
-          "source": "results/v1_6_benchmarks_cpu.csv"
+          "source": "results/data/v1_6_benchmarks_cpu.csv"
         }
       },
       "smoke_test": null,
@@ -3142,7 +3142,7 @@
         "strict_passed": 4,
         "total": 8,
         "avg_gen_tok_s": 4.8,
-        "source": "results/v1_6_problem_solving.json"
+        "source": "results/data/v1_6_problem_solving.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": {
@@ -3153,7 +3153,7 @@
         "grammar_json_note": "raw_no_fence=True, values={'count': 3, 'sum_usd': 38, 'over_budget': False}",
         "avg_gen_tok_s": 3.78,
         "ctx_size": 512,
-        "source": "results/v1_6_deep_eval.json"
+        "source": "results/data/v1_6_deep_eval.json"
       },
       "usability_battery_v1_6": {
         "passed": 6,
@@ -3161,7 +3161,7 @@
         "peak_ram_c512_mib": 688.1,
         "peak_ram_c4096_q8_mib": 735.9,
         "avg_gen_tok_s": 5.95,
-        "source": "results/v1_6_usability_battery.json"
+        "source": "results/data/v1_6_usability_battery.json"
       },
       "kld_4chunk_v1_7": null,
       "kld_4chunk_v1_8": {
@@ -3169,14 +3169,14 @@
         "mean_kld": 0.387155,
         "kld_std": 0.018739,
         "same_top_p_pct": 73.725,
-        "source": "results/v1_8_4chunk_verify.csv"
+        "source": "results/data/v1_8_4chunk_verify.csv"
       },
       "kld_holdout_6chunk_v1_9": {
         "ppl_q": 12.366607,
         "mean_kld": 0.429106,
         "kld_std": 0.017267,
         "same_top_p_pct": 69.869,
-        "source": "results/v1_9_holdout_6chunk.csv"
+        "source": "results/data/v1_9_holdout_6chunk.csv"
       },
       "kld_holdout_6chunk_v2_0": null,
       "notes": "Strong mid-500 MiB option; ties 4/8 strict PS record."
@@ -3205,10 +3205,10 @@
       "same_top_p_pct": 81.569,
       "rms_delta_p_pct": 12.236,
       "worst_delta_p_pct": -84.704,
-      "quality_source": "results/v1_6_kld_summary.csv",
+      "quality_source": "results/data/v1_6_kld_summary.csv",
       "bench_cpu_gen_tok_s": 4.31,
       "bench_cpu_prompt_tok_s": 24.62,
-      "bench_cpu_source": "results/v1_6_benchmarks_cpu.csv",
+      "bench_cpu_source": "results/data/v1_6_benchmarks_cpu.csv",
       "benchmarks": {
         "cpu_v1_6": {
           "prompt_tok_s": 24.62,
@@ -3216,7 +3216,7 @@
           "gen_tok_s": 4.31,
           "gen_std": 1.39,
           "flags": "-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off",
-          "source": "results/v1_6_benchmarks_cpu.csv"
+          "source": "results/data/v1_6_benchmarks_cpu.csv"
         }
       },
       "smoke_test": null,
@@ -3224,7 +3224,7 @@
         "strict_passed": 4,
         "total": 8,
         "avg_gen_tok_s": 2.66,
-        "source": "results/v1_6_problem_solving.json"
+        "source": "results/data/v1_6_problem_solving.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": {
@@ -3235,7 +3235,7 @@
         "grammar_json_note": "raw_no_fence=True, values={'count': 3, 'sum_usd': 50, 'over_budget': False}",
         "avg_gen_tok_s": 2.45,
         "ctx_size": 512,
-        "source": "results/v1_6_deep_eval.json"
+        "source": "results/data/v1_6_deep_eval.json"
       },
       "usability_battery_v1_6": null,
       "kld_4chunk_v1_7": null,
@@ -3244,7 +3244,7 @@
         "mean_kld": 0.195097,
         "kld_std": 0.011747,
         "same_top_p_pct": 81.765,
-        "source": "results/v1_8_4chunk_verify.csv"
+        "source": "results/data/v1_8_4chunk_verify.csv"
       },
       "kld_holdout_6chunk_v1_9": null,
       "kld_holdout_6chunk_v2_0": null,
@@ -3274,7 +3274,7 @@
       "same_top_p_pct": 62.549,
       "rms_delta_p_pct": 27.331,
       "worst_delta_p_pct": -99.411,
-      "quality_source": "results/v1_7_kld_summary.csv",
+      "quality_source": "results/data/v1_7_kld_summary.csv",
       "bench_cpu_gen_tok_s": null,
       "bench_cpu_prompt_tok_s": null,
       "bench_cpu_source": null,
@@ -3284,7 +3284,7 @@
         "strict_passed": 2,
         "total": 8,
         "avg_gen_tok_s": 2.85,
-        "source": "results/v1_7_problem_solving.json"
+        "source": "results/data/v1_7_problem_solving.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": null,
@@ -3294,7 +3294,7 @@
         "mean_kld": 0.91623,
         "kld_std": 0.031611,
         "same_top_p_pct": 60.196,
-        "source": "results/v1_7_gpsq_4chunk_verify.csv"
+        "source": "results/data/v1_7_gpsq_4chunk_verify.csv"
       },
       "kld_4chunk_v1_8": null,
       "kld_holdout_6chunk_v1_9": null,
@@ -3325,7 +3325,7 @@
       "same_top_p_pct": 62.941,
       "rms_delta_p_pct": 24.345,
       "worst_delta_p_pct": -96.565,
-      "quality_source": "results/v1_7_kld_summary.csv",
+      "quality_source": "results/data/v1_7_kld_summary.csv",
       "bench_cpu_gen_tok_s": null,
       "bench_cpu_prompt_tok_s": null,
       "bench_cpu_source": null,
@@ -3335,7 +3335,7 @@
         "strict_passed": 1,
         "total": 8,
         "avg_gen_tok_s": 4.84,
-        "source": "results/v1_7_problem_solving.json"
+        "source": "results/data/v1_7_problem_solving.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": {
@@ -3346,7 +3346,7 @@
         "grammar_json_note": "raw_no_fence=True, values={'count': 3, 'sum_usd': 50, 'over_budget': False}",
         "avg_gen_tok_s": 8.18,
         "ctx_size": 512,
-        "source": "results/v1_7_gpsq_deep.json"
+        "source": "results/data/v1_7_gpsq_deep.json"
       },
       "usability_battery_v1_6": {
         "passed": 2,
@@ -3354,14 +3354,14 @@
         "peak_ram_c512_mib": 602.5,
         "peak_ram_c4096_q8_mib": 651.6,
         "avg_gen_tok_s": 7.4,
-        "source": "results/v1_7_gpsq_battery.json"
+        "source": "results/data/v1_7_gpsq_battery.json"
       },
       "kld_4chunk_v1_7": {
         "ppl_q": 20.556763,
         "mean_kld": 0.782563,
         "kld_std": 0.028415,
         "same_top_p_pct": 62.647,
-        "source": "results/v1_7_gpsq_4chunk_verify.csv"
+        "source": "results/data/v1_7_gpsq_4chunk_verify.csv"
       },
       "kld_4chunk_v1_8": null,
       "kld_holdout_6chunk_v1_9": null,
@@ -3392,7 +3392,7 @@
       "same_top_p_pct": 67.451,
       "rms_delta_p_pct": 22.329,
       "worst_delta_p_pct": -98.276,
-      "quality_source": "results/v1_7_gpsq_kld_summary.csv",
+      "quality_source": "results/data/v1_7_gpsq_kld_summary.csv",
       "bench_cpu_gen_tok_s": null,
       "bench_cpu_prompt_tok_s": null,
       "bench_cpu_source": null,
@@ -3402,7 +3402,7 @@
         "strict_passed": 1,
         "total": 8,
         "avg_gen_tok_s": 3.54,
-        "source": "results/v1_7_gpsq_problem_solving.json"
+        "source": "results/data/v1_7_gpsq_problem_solving.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": {
@@ -3413,7 +3413,7 @@
         "grammar_json_note": "raw_no_fence=True, values={'count': 1, 'sum_usd': 59, 'over_budget': True}",
         "avg_gen_tok_s": 6.16,
         "ctx_size": 512,
-        "source": "results/v1_7_gpsq_deep.json"
+        "source": "results/data/v1_7_gpsq_deep.json"
       },
       "usability_battery_v1_6": {
         "passed": 4,
@@ -3421,14 +3421,14 @@
         "peak_ram_c512_mib": 613.9,
         "peak_ram_c4096_q8_mib": 650.9,
         "avg_gen_tok_s": 8.45,
-        "source": "results/v1_7_gpsq_battery.json"
+        "source": "results/data/v1_7_gpsq_battery.json"
       },
       "kld_4chunk_v1_7": {
         "ppl_q": 18.186505,
         "mean_kld": 0.66131,
         "kld_std": 0.0259,
         "same_top_p_pct": 65.294,
-        "source": "results/v1_7_gpsq_4chunk_verify.csv"
+        "source": "results/data/v1_7_gpsq_4chunk_verify.csv"
       },
       "kld_4chunk_v1_8": null,
       "kld_holdout_6chunk_v1_9": null,
@@ -3459,7 +3459,7 @@
       "same_top_p_pct": 56.471,
       "rms_delta_p_pct": 30.21,
       "worst_delta_p_pct": -99.63,
-      "quality_source": "results/v1_7_gpsq_kld_summary.csv",
+      "quality_source": "results/data/v1_7_gpsq_kld_summary.csv",
       "bench_cpu_gen_tok_s": null,
       "bench_cpu_prompt_tok_s": null,
       "bench_cpu_source": null,
@@ -3469,7 +3469,7 @@
         "strict_passed": 1,
         "total": 8,
         "avg_gen_tok_s": 4.74,
-        "source": "results/v1_7_gpsq_problem_solving.json"
+        "source": "results/data/v1_7_gpsq_problem_solving.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": null,
@@ -3479,7 +3479,7 @@
         "mean_kld": 1.092609,
         "kld_std": 0.033845,
         "same_top_p_pct": 53.922,
-        "source": "results/v1_7_gpsq_4chunk_verify.csv"
+        "source": "results/data/v1_7_gpsq_4chunk_verify.csv"
       },
       "kld_4chunk_v1_8": null,
       "kld_holdout_6chunk_v1_9": {
@@ -3487,7 +3487,7 @@
         "mean_kld": 1.29921,
         "kld_std": 0.033504,
         "same_top_p_pct": 52.026,
-        "source": "results/v1_9_holdout_6chunk.csv"
+        "source": "results/data/v1_9_holdout_6chunk.csv"
       },
       "kld_holdout_6chunk_v2_0": null,
       "notes": "Best 435 MiB build in QuantLab."
@@ -3516,7 +3516,7 @@
       "same_top_p_pct": 69.608,
       "rms_delta_p_pct": 22.931,
       "worst_delta_p_pct": -99.669,
-      "quality_source": "results/v1_7_gpsq_kld_summary.csv",
+      "quality_source": "results/data/v1_7_gpsq_kld_summary.csv",
       "bench_cpu_gen_tok_s": null,
       "bench_cpu_prompt_tok_s": null,
       "bench_cpu_source": null,
@@ -3526,7 +3526,7 @@
         "strict_passed": 1,
         "total": 8,
         "avg_gen_tok_s": 3.62,
-        "source": "results/v1_7_gpsq_problem_solving.json"
+        "source": "results/data/v1_7_gpsq_problem_solving.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": {
@@ -3537,7 +3537,7 @@
         "grammar_json_note": "raw_no_fence=True, values={'count': 3, 'sum_usd': 24, 'over_budget': False}",
         "avg_gen_tok_s": 5.48,
         "ctx_size": 512,
-        "source": "results/v1_7_gpsq_deep.json"
+        "source": "results/data/v1_7_gpsq_deep.json"
       },
       "usability_battery_v1_6": {
         "passed": 4,
@@ -3545,14 +3545,14 @@
         "peak_ram_c512_mib": 612.4,
         "peak_ram_c4096_q8_mib": 660.6,
         "avg_gen_tok_s": 8.3,
-        "source": "results/v1_7_gpsq_battery.json"
+        "source": "results/data/v1_7_gpsq_battery.json"
       },
       "kld_4chunk_v1_7": {
         "ppl_q": 18.205827,
         "mean_kld": 0.675348,
         "kld_std": 0.024841,
         "same_top_p_pct": 65.686,
-        "source": "results/v1_7_gpsq_4chunk_verify.csv"
+        "source": "results/data/v1_7_gpsq_4chunk_verify.csv"
       },
       "kld_4chunk_v1_8": null,
       "kld_holdout_6chunk_v1_9": {
@@ -3560,7 +3560,7 @@
         "mean_kld": 0.801681,
         "kld_std": 0.024695,
         "same_top_p_pct": 59.15,
-        "source": "results/v1_9_holdout_6chunk.csv"
+        "source": "results/data/v1_9_holdout_6chunk.csv"
       },
       "kld_holdout_6chunk_v2_0": null,
       "notes": "Passes 3-turn memory, bullets, stability (1.000), and 3-fact RAG at 660.6 MiB RAM."
@@ -3589,7 +3589,7 @@
       "same_top_p_pct": 73.725,
       "rms_delta_p_pct": 19.692,
       "worst_delta_p_pct": -98.869,
-      "quality_source": "results/v1_7_gpsq_kld_summary.csv",
+      "quality_source": "results/data/v1_7_gpsq_kld_summary.csv",
       "bench_cpu_gen_tok_s": null,
       "bench_cpu_prompt_tok_s": null,
       "bench_cpu_source": null,
@@ -3599,7 +3599,7 @@
         "strict_passed": 1,
         "total": 8,
         "avg_gen_tok_s": 3.58,
-        "source": "results/v1_7_gpsq_problem_solving.json"
+        "source": "results/data/v1_7_gpsq_problem_solving.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": {
@@ -3610,7 +3610,7 @@
         "grammar_json_note": "raw_no_fence=True, values={'count': 3, 'sum_usd': 50, 'over_budget': False}",
         "avg_gen_tok_s": 6.81,
         "ctx_size": 512,
-        "source": "results/v1_7_gpsq_deep.json"
+        "source": "results/data/v1_7_gpsq_deep.json"
       },
       "usability_battery_v1_6": {
         "passed": 5,
@@ -3618,14 +3618,14 @@
         "peak_ram_c512_mib": 653.5,
         "peak_ram_c4096_q8_mib": 699.8,
         "avg_gen_tok_s": 5.5,
-        "source": "results/v1_7_gpsq_battery.json"
+        "source": "results/data/v1_7_gpsq_battery.json"
       },
       "kld_4chunk_v1_7": {
         "ppl_q": 14.467305,
         "mean_kld": 0.475871,
         "kld_std": 0.020315,
         "same_top_p_pct": 70.49,
-        "source": "results/v1_7_gpsq_4chunk_verify.csv"
+        "source": "results/data/v1_7_gpsq_4chunk_verify.csv"
       },
       "kld_4chunk_v1_8": null,
       "kld_holdout_6chunk_v1_9": {
@@ -3633,7 +3633,7 @@
         "mean_kld": 0.570244,
         "kld_std": 0.019793,
         "same_top_p_pct": 65.752,
-        "source": "results/v1_9_holdout_6chunk.csv"
+        "source": "results/data/v1_9_holdout_6chunk.csv"
       },
       "kld_holdout_6chunk_v2_0": null,
       "notes": "Zero-byte swap beats auto-525m on all 3 4-chunk WikiText-2 metrics; trails slightly on greedy n=20."
@@ -3662,7 +3662,7 @@
       "same_top_p_pct": 69.608,
       "rms_delta_p_pct": 22.316,
       "worst_delta_p_pct": -99.523,
-      "quality_source": "results/v1_7_gpsq_kld_summary.csv",
+      "quality_source": "results/data/v1_7_gpsq_kld_summary.csv",
       "bench_cpu_gen_tok_s": null,
       "bench_cpu_prompt_tok_s": null,
       "bench_cpu_source": null,
@@ -3672,7 +3672,7 @@
         "strict_passed": 2,
         "total": 8,
         "avg_gen_tok_s": 3.73,
-        "source": "results/v1_7_gpsq_problem_solving.json"
+        "source": "results/data/v1_7_gpsq_problem_solving.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": null,
@@ -3707,7 +3707,7 @@
       "same_top_p_pct": 58.431,
       "rms_delta_p_pct": 26.97,
       "worst_delta_p_pct": -99.041,
-      "quality_source": "results/v1_7_kld_summary.csv",
+      "quality_source": "results/data/v1_7_kld_summary.csv",
       "bench_cpu_gen_tok_s": null,
       "bench_cpu_prompt_tok_s": null,
       "bench_cpu_source": null,
@@ -3717,7 +3717,7 @@
         "strict_passed": 1,
         "total": 8,
         "avg_gen_tok_s": 6.38,
-        "source": "results/v1_7_problem_solving.json"
+        "source": "results/data/v1_7_problem_solving.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": null,
@@ -3727,7 +3727,7 @@
         "mean_kld": 0.924334,
         "kld_std": 0.031656,
         "same_top_p_pct": 57.745,
-        "source": "results/v1_7_gpsq_4chunk_verify.csv"
+        "source": "results/data/v1_7_gpsq_4chunk_verify.csv"
       },
       "kld_4chunk_v1_8": null,
       "kld_holdout_6chunk_v1_9": null,
@@ -3758,7 +3758,7 @@
       "same_top_p_pct": 61.176,
       "rms_delta_p_pct": 25.492,
       "worst_delta_p_pct": -99.493,
-      "quality_source": "results/v1_7_kld_summary.csv",
+      "quality_source": "results/data/v1_7_kld_summary.csv",
       "bench_cpu_gen_tok_s": null,
       "bench_cpu_prompt_tok_s": null,
       "bench_cpu_source": null,
@@ -3768,7 +3768,7 @@
         "strict_passed": 0,
         "total": 8,
         "avg_gen_tok_s": 2.95,
-        "source": "results/v1_7_problem_solving.json"
+        "source": "results/data/v1_7_problem_solving.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": null,
@@ -3803,7 +3803,7 @@
       "same_top_p_pct": 54.706,
       "rms_delta_p_pct": 30.359,
       "worst_delta_p_pct": -99.663,
-      "quality_source": "results/v1_7_kld_summary.csv",
+      "quality_source": "results/data/v1_7_kld_summary.csv",
       "bench_cpu_gen_tok_s": null,
       "bench_cpu_prompt_tok_s": null,
       "bench_cpu_source": null,
@@ -3813,7 +3813,7 @@
         "strict_passed": 0,
         "total": 8,
         "avg_gen_tok_s": 4.75,
-        "source": "results/v1_7_problem_solving.json"
+        "source": "results/data/v1_7_problem_solving.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": null,
@@ -3848,7 +3848,7 @@
       "same_top_p_pct": 66.863,
       "rms_delta_p_pct": 22.867,
       "worst_delta_p_pct": -99.156,
-      "quality_source": "results/v1_7_kld_summary.csv",
+      "quality_source": "results/data/v1_7_kld_summary.csv",
       "bench_cpu_gen_tok_s": null,
       "bench_cpu_prompt_tok_s": null,
       "bench_cpu_source": null,
@@ -3858,7 +3858,7 @@
         "strict_passed": 2,
         "total": 8,
         "avg_gen_tok_s": 5.91,
-        "source": "results/v1_7_problem_solving.json"
+        "source": "results/data/v1_7_problem_solving.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": null,
@@ -3893,7 +3893,7 @@
       "same_top_p_pct": 10.392,
       "rms_delta_p_pct": 54.946,
       "worst_delta_p_pct": -99.966,
-      "quality_source": "results/v1_7_kld_summary.csv",
+      "quality_source": "results/data/v1_7_kld_summary.csv",
       "bench_cpu_gen_tok_s": null,
       "bench_cpu_prompt_tok_s": null,
       "bench_cpu_source": null,
@@ -3903,7 +3903,7 @@
         "strict_passed": 0,
         "total": 8,
         "avg_gen_tok_s": 6.55,
-        "source": "results/v1_7_problem_solving.json"
+        "source": "results/data/v1_7_problem_solving.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": null,
@@ -3938,7 +3938,7 @@
       "same_top_p_pct": 8.039,
       "rms_delta_p_pct": 56.567,
       "worst_delta_p_pct": -99.969,
-      "quality_source": "results/v1_7_kld_summary.csv",
+      "quality_source": "results/data/v1_7_kld_summary.csv",
       "bench_cpu_gen_tok_s": null,
       "bench_cpu_prompt_tok_s": null,
       "bench_cpu_source": null,
@@ -3948,7 +3948,7 @@
         "strict_passed": 0,
         "total": 8,
         "avg_gen_tok_s": 4.76,
-        "source": "results/v1_7_problem_solving.json"
+        "source": "results/data/v1_7_problem_solving.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": null,
@@ -3983,7 +3983,7 @@
       "same_top_p_pct": 1.569,
       "rms_delta_p_pct": 60.294,
       "worst_delta_p_pct": -99.994,
-      "quality_source": "results/v1_7_kld_summary.csv",
+      "quality_source": "results/data/v1_7_kld_summary.csv",
       "bench_cpu_gen_tok_s": null,
       "bench_cpu_prompt_tok_s": null,
       "bench_cpu_source": null,
@@ -3993,7 +3993,7 @@
         "strict_passed": 0,
         "total": 8,
         "avg_gen_tok_s": 5.77,
-        "source": "results/v1_7_problem_solving.json"
+        "source": "results/data/v1_7_problem_solving.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": null,
@@ -4038,7 +4038,7 @@
         "strict_passed": 0,
         "total": 8,
         "avg_gen_tok_s": 5.36,
-        "source": "results/v1_8_problem_solving.json"
+        "source": "results/data/v1_8_problem_solving.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": null,
@@ -4049,7 +4049,7 @@
         "mean_kld": 1.848813,
         "kld_std": 0.047037,
         "same_top_p_pct": 41.961,
-        "source": "results/v1_8_4chunk_verify.csv"
+        "source": "results/data/v1_8_4chunk_verify.csv"
       },
       "kld_holdout_6chunk_v1_9": null,
       "kld_holdout_6chunk_v2_0": null,
@@ -4089,7 +4089,7 @@
         "strict_passed": 0,
         "total": 8,
         "avg_gen_tok_s": 7.45,
-        "source": "results/v1_8_problem_solving.json"
+        "source": "results/data/v1_8_problem_solving.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": null,
@@ -4100,7 +4100,7 @@
         "mean_kld": 5.456674,
         "kld_std": 0.091735,
         "same_top_p_pct": 8.529,
-        "source": "results/v1_8_4chunk_verify.csv"
+        "source": "results/data/v1_8_4chunk_verify.csv"
       },
       "kld_holdout_6chunk_v1_9": null,
       "kld_holdout_6chunk_v2_0": null,
@@ -4140,7 +4140,7 @@
         "strict_passed": 0,
         "total": 8,
         "avg_gen_tok_s": 6.0,
-        "source": "results/v1_8_problem_solving.json"
+        "source": "results/data/v1_8_problem_solving.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": null,
@@ -4151,7 +4151,7 @@
         "mean_kld": 2.366576,
         "kld_std": 0.061632,
         "same_top_p_pct": 35.686,
-        "source": "results/v1_8_4chunk_verify.csv"
+        "source": "results/data/v1_8_4chunk_verify.csv"
       },
       "kld_holdout_6chunk_v1_9": null,
       "kld_holdout_6chunk_v2_0": null,
@@ -4191,7 +4191,7 @@
         "strict_passed": 0,
         "total": 8,
         "avg_gen_tok_s": 5.77,
-        "source": "results/v1_8_problem_solving.json"
+        "source": "results/data/v1_8_problem_solving.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": null,
@@ -4202,7 +4202,7 @@
         "mean_kld": 2.13526,
         "kld_std": 0.055665,
         "same_top_p_pct": 40.0,
-        "source": "results/v1_8_4chunk_verify.csv"
+        "source": "results/data/v1_8_4chunk_verify.csv"
       },
       "kld_holdout_6chunk_v1_9": null,
       "kld_holdout_6chunk_v2_0": null,
@@ -4242,7 +4242,7 @@
         "strict_passed": 0,
         "total": 8,
         "avg_gen_tok_s": 5.59,
-        "source": "results/v1_8_problem_solving.json"
+        "source": "results/data/v1_8_problem_solving.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": {
@@ -4253,7 +4253,7 @@
         "grammar_json_note": "raw_no_fence=True, values={'count': 3, 'sum_usd': 3, 'over_budget': True}",
         "avg_gen_tok_s": 9.8,
         "ctx_size": 512,
-        "source": "results/v1_8_deep.json"
+        "source": "results/data/v1_8_deep.json"
       },
       "usability_battery_v1_6": {
         "passed": 0,
@@ -4261,7 +4261,7 @@
         "peak_ram_c512_mib": 519.1,
         "peak_ram_c4096_q8_mib": 567.6,
         "avg_gen_tok_s": 9.02,
-        "source": "results/v1_8_battery.json"
+        "source": "results/data/v1_8_battery.json"
       },
       "kld_4chunk_v1_7": null,
       "kld_4chunk_v1_8": {
@@ -4269,7 +4269,7 @@
         "mean_kld": 1.63691,
         "kld_std": 0.044799,
         "same_top_p_pct": 44.51,
-        "source": "results/v1_8_4chunk_verify.csv"
+        "source": "results/data/v1_8_4chunk_verify.csv"
       },
       "kld_holdout_6chunk_v1_9": null,
       "kld_holdout_6chunk_v2_0": null,
@@ -4315,7 +4315,7 @@
         "mean_kld": 1.480626,
         "kld_std": 0.042537,
         "same_top_p_pct": 47.549,
-        "source": "results/v1_8_4chunk_verify.csv"
+        "source": "results/data/v1_8_4chunk_verify.csv"
       },
       "kld_holdout_6chunk_v1_9": null,
       "kld_holdout_6chunk_v2_0": null,
@@ -4361,7 +4361,7 @@
         "mean_kld": 1.134398,
         "kld_std": 0.037195,
         "same_top_p_pct": 54.314,
-        "source": "results/v1_8_4chunk_verify.csv"
+        "source": "results/data/v1_8_4chunk_verify.csv"
       },
       "kld_holdout_6chunk_v1_9": null,
       "kld_holdout_6chunk_v2_0": null,
@@ -4401,7 +4401,7 @@
         "strict_passed": 0,
         "total": 8,
         "avg_gen_tok_s": 5.45,
-        "source": "results/v1_8_problem_solving.json"
+        "source": "results/data/v1_8_problem_solving.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": {
@@ -4412,7 +4412,7 @@
         "grammar_json_note": "raw_no_fence=True, values={'count': 5, 'sum_usd': 1, 'over_budget': False}",
         "avg_gen_tok_s": 10.64,
         "ctx_size": 512,
-        "source": "results/v1_8_deep.json"
+        "source": "results/data/v1_8_deep.json"
       },
       "usability_battery_v1_6": {
         "passed": 1,
@@ -4420,7 +4420,7 @@
         "peak_ram_c512_mib": 529.6,
         "peak_ram_c4096_q8_mib": 576.9,
         "avg_gen_tok_s": 9.95,
-        "source": "results/v1_8_battery.json"
+        "source": "results/data/v1_8_battery.json"
       },
       "kld_4chunk_v1_7": null,
       "kld_4chunk_v1_8": {
@@ -4428,14 +4428,14 @@
         "mean_kld": 1.38314,
         "kld_std": 0.039901,
         "same_top_p_pct": 49.804,
-        "source": "results/v1_8_4chunk_verify.csv"
+        "source": "results/data/v1_8_4chunk_verify.csv"
       },
       "kld_holdout_6chunk_v1_9": {
         "ppl_q": 45.726771,
         "mean_kld": 1.647949,
         "kld_std": 0.037911,
         "same_top_p_pct": 43.464,
-        "source": "results/v1_9_holdout_6chunk.csv"
+        "source": "results/data/v1_9_holdout_6chunk.csv"
       },
       "kld_holdout_6chunk_v2_0": null,
       "notes": "Exact-byte swap of v1.6-auto-400m (419,427,936 B)."
@@ -4480,7 +4480,7 @@
         "mean_kld": 0.497346,
         "kld_std": 0.020773,
         "same_top_p_pct": 69.118,
-        "source": "results/v1_8_4chunk_verify.csv"
+        "source": "results/data/v1_8_4chunk_verify.csv"
       },
       "kld_holdout_6chunk_v1_9": null,
       "kld_holdout_6chunk_v2_0": null,
@@ -4526,14 +4526,14 @@
         "mean_kld": 0.4325,
         "kld_std": 0.01894,
         "same_top_p_pct": 73.529,
-        "source": "results/v1_8_4chunk_verify.csv"
+        "source": "results/data/v1_8_4chunk_verify.csv"
       },
       "kld_holdout_6chunk_v1_9": {
         "ppl_q": 13.618259,
         "mean_kld": 0.502013,
         "kld_std": 0.017681,
         "same_top_p_pct": 66.013,
-        "source": "results/v1_9_holdout_6chunk.csv"
+        "source": "results/data/v1_9_holdout_6chunk.csv"
       },
       "kld_holdout_6chunk_v2_0": null,
       "notes": "Archived in models_archive/deprecated/. Critical phase-transition evidence."
@@ -4572,7 +4572,7 @@
         "strict_passed": 2,
         "total": 8,
         "avg_gen_tok_s": 4.89,
-        "source": "results/v1_8_problem_solving.json"
+        "source": "results/data/v1_8_problem_solving.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": {
@@ -4583,7 +4583,7 @@
         "grammar_json_note": "raw_no_fence=True, values={'count': 1, 'sum_usd': 37, 'over_budget': True}",
         "avg_gen_tok_s": 6.36,
         "ctx_size": 512,
-        "source": "results/v1_8_deep.json"
+        "source": "results/data/v1_8_deep.json"
       },
       "usability_battery_v1_6": {
         "passed": 6,
@@ -4591,7 +4591,7 @@
         "peak_ram_c512_mib": 900.6,
         "peak_ram_c4096_q8_mib": 951.0,
         "avg_gen_tok_s": 8.27,
-        "source": "results/v1_8_battery.json"
+        "source": "results/data/v1_8_battery.json"
       },
       "kld_4chunk_v1_7": null,
       "kld_4chunk_v1_8": {
@@ -4599,7 +4599,7 @@
         "mean_kld": 0.188136,
         "kld_std": 0.010866,
         "same_top_p_pct": 81.961,
-        "source": "results/v1_8_4chunk_verify.csv"
+        "source": "results/data/v1_8_4chunk_verify.csv"
       },
       "kld_holdout_6chunk_v1_9": null,
       "kld_holdout_6chunk_v2_0": null,
@@ -4639,7 +4639,7 @@
         "strict_passed": 1,
         "total": 8,
         "avg_gen_tok_s": 7.08,
-        "source": "results/v1_8_problem_solving.json"
+        "source": "results/data/v1_8_problem_solving.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": {
@@ -4650,7 +4650,7 @@
         "grammar_json_note": "raw_no_fence=True, values={'count': 3, 'sum_usd': 32, 'over_budget': False}",
         "avg_gen_tok_s": 9.34,
         "ctx_size": 512,
-        "source": "results/v1_8_deep.json"
+        "source": "results/data/v1_8_deep.json"
       },
       "usability_battery_v1_6": {
         "passed": 6,
@@ -4658,7 +4658,7 @@
         "peak_ram_c512_mib": 613.0,
         "peak_ram_c4096_q8_mib": 660.1,
         "avg_gen_tok_s": 9.61,
-        "source": "results/v1_8_battery.json"
+        "source": "results/data/v1_8_battery.json"
       },
       "kld_4chunk_v1_7": null,
       "kld_4chunk_v1_8": {
@@ -4666,14 +4666,14 @@
         "mean_kld": 0.61115,
         "kld_std": 0.023014,
         "same_top_p_pct": 65.49,
-        "source": "results/v1_8_4chunk_verify.csv"
+        "source": "results/data/v1_8_4chunk_verify.csv"
       },
       "kld_holdout_6chunk_v1_9": {
         "ppl_q": 17.13865,
         "mean_kld": 0.719578,
         "kld_std": 0.023104,
         "same_top_p_pct": 61.765,
-        "source": "results/v1_9_holdout_6chunk.csv"
+        "source": "results/data/v1_9_holdout_6chunk.csv"
       },
       "kld_holdout_6chunk_v2_0": null,
       "notes": "Breakthrough flagship: exact-byte surgical rescue of only the 4 iq1_s ffn_gate layers in v1.5-auto-485m (508,552,800 B)."
@@ -4712,7 +4712,7 @@
         "strict_passed": 1,
         "total": 8,
         "avg_gen_tok_s": 4.21,
-        "source": "results/v1_8_problem_solving.json"
+        "source": "results/data/v1_8_problem_solving.json"
       },
       "usability_v1_4": null,
       "deep_eval_v1_5": {
@@ -4723,7 +4723,7 @@
         "grammar_json_note": "raw_no_fence=True, values={'count': 3, 'sum_usd': 35, 'over_budget': False}",
         "avg_gen_tok_s": 8.42,
         "ctx_size": 512,
-        "source": "results/v1_8_deep.json"
+        "source": "results/data/v1_8_deep.json"
       },
       "usability_battery_v1_6": {
         "passed": 5,
@@ -4731,7 +4731,7 @@
         "peak_ram_c512_mib": 653.5,
         "peak_ram_c4096_q8_mib": 700.9,
         "avg_gen_tok_s": 8.79,
-        "source": "results/v1_8_battery.json"
+        "source": "results/data/v1_8_battery.json"
       },
       "kld_4chunk_v1_7": null,
       "kld_4chunk_v1_8": {
@@ -4739,14 +4739,14 @@
         "mean_kld": 0.467885,
         "kld_std": 0.019559,
         "same_top_p_pct": 69.804,
-        "source": "results/v1_8_4chunk_verify.csv"
+        "source": "results/data/v1_8_4chunk_verify.csv"
       },
       "kld_holdout_6chunk_v1_9": {
         "ppl_q": 13.820081,
         "mean_kld": 0.520973,
         "kld_std": 0.019293,
         "same_top_p_pct": 66.993,
-        "source": "results/v1_9_holdout_6chunk.csv"
+        "source": "results/data/v1_9_holdout_6chunk.csv"
       },
       "kld_holdout_6chunk_v2_0": null,
       "notes": "Exact-byte surgical rescue of only the 2 iq1_s ffn_gate layers in v1.5-auto-525m (550,491,744 B)."
@@ -4791,7 +4791,7 @@
         "grammar_json_note": "raw_no_fence=True, values={'count': 3, 'sum_usd': 33, 'over_budget': False}",
         "avg_gen_tok_s": 4.24,
         "ctx_size": 512,
-        "source": "results/v1_9_deep.json"
+        "source": "results/data/v1_9_deep.json"
       },
       "usability_battery_v1_6": {
         "passed": 4,
@@ -4799,7 +4799,7 @@
         "peak_ram_c512_mib": 612.3,
         "peak_ram_c4096_q8_mib": 649.0,
         "avg_gen_tok_s": 5.32,
-        "source": "results/v1_9_battery.json"
+        "source": "results/data/v1_9_battery.json"
       },
       "kld_4chunk_v1_7": null,
       "kld_4chunk_v1_8": null,
@@ -4808,7 +4808,7 @@
         "mean_kld": 0.71393,
         "kld_std": 0.022321,
         "same_top_p_pct": 62.353,
-        "source": "results/v1_9_holdout_6chunk.csv"
+        "source": "results/data/v1_9_holdout_6chunk.csv"
       },
       "kld_holdout_6chunk_v2_0": null,
       "notes": "Global no-1-bit control at 485 MiB (508,558,944 B); impossible below ~450 MiB."
@@ -4853,7 +4853,7 @@
         "grammar_json_note": "raw_no_fence=True, values={'count': 5, 'sum_usd': 1, 'over_budget': False}",
         "avg_gen_tok_s": 5.85,
         "ctx_size": 512,
-        "source": "results/v1_9_deep.json"
+        "source": "results/data/v1_9_deep.json"
       },
       "usability_battery_v1_6": {
         "passed": 1,
@@ -4861,7 +4861,7 @@
         "peak_ram_c512_mib": 556.6,
         "peak_ram_c4096_q8_mib": 576.7,
         "avg_gen_tok_s": 6.7,
-        "source": "results/v1_9_battery.json"
+        "source": "results/data/v1_9_battery.json"
       },
       "kld_4chunk_v1_7": null,
       "kld_4chunk_v1_8": null,
@@ -4870,7 +4870,7 @@
         "mean_kld": 1.647949,
         "kld_std": 0.037911,
         "same_top_p_pct": 43.464,
-        "source": "results/v1_9_holdout_6chunk.csv"
+        "source": "results/data/v1_9_holdout_6chunk.csv"
       },
       "kld_holdout_6chunk_v2_0": null,
       "notes": "Archived in models_archive/deprecated/ as exact SHA256 verification twin of v1.8-inv-auto-400m."
@@ -4915,7 +4915,7 @@
         "grammar_json_note": "raw_no_fence=True, values={'count': 3, 'sum_usd': 50, 'over_budget': False}",
         "avg_gen_tok_s": 4.53,
         "ctx_size": 512,
-        "source": "results/v1_9_deep.json"
+        "source": "results/data/v1_9_deep.json"
       },
       "usability_battery_v1_6": {
         "passed": 1,
@@ -4923,7 +4923,7 @@
         "peak_ram_c512_mib": 545.3,
         "peak_ram_c4096_q8_mib": 615.6,
         "avg_gen_tok_s": 4.42,
-        "source": "results/v1_9_battery.json"
+        "source": "results/data/v1_9_battery.json"
       },
       "kld_4chunk_v1_7": null,
       "kld_4chunk_v1_8": null,
@@ -4932,7 +4932,7 @@
         "mean_kld": 1.293592,
         "kld_std": 0.033332,
         "same_top_p_pct": 51.176,
-        "source": "results/v1_9_holdout_6chunk.csv"
+        "source": "results/data/v1_9_holdout_6chunk.csv"
       },
       "kld_holdout_6chunk_v2_0": null,
       "notes": "Exact-byte surgical rescue of all 10 iq1_s ffn_gate layers in v1.5-auto-435m (456,126,048 B)."
@@ -4977,7 +4977,7 @@
         "grammar_json_note": "raw_no_fence=True, values={'count': 1, 'sum_usd': 5, 'over_budget': False}",
         "avg_gen_tok_s": 6.58,
         "ctx_size": 512,
-        "source": "results/v2_0_deep.json"
+        "source": "results/data/v2_0_deep.json"
       },
       "usability_battery_v1_6": {
         "passed": 1,
@@ -4985,7 +4985,7 @@
         "peak_ram_c512_mib": 548.2,
         "peak_ram_c4096_q8_mib": 518.8,
         "avg_gen_tok_s": 5.9,
-        "source": "results/v2_0_battery.json"
+        "source": "results/data/v2_0_battery.json"
       },
       "kld_4chunk_v1_7": null,
       "kld_4chunk_v1_8": null,
@@ -4995,7 +4995,7 @@
         "mean_kld": 1.674234,
         "kld_std": 0.037746,
         "same_top_p_pct": 42.418,
-        "source": "results/v2_0_onpolicy_holdout_6chunk.csv"
+        "source": "results/data/v2_0_onpolicy_holdout_6chunk.csv"
       },
       "notes": "Calibrated with qwen-1.5b-imatrix-onpolicy-v2.0.gguf; research only."
     },
@@ -5039,7 +5039,7 @@
         "grammar_json_note": "raw_no_fence=True, values={'count': 5, 'sum_usd': 13, 'over_budget': False}",
         "avg_gen_tok_s": 6.2,
         "ctx_size": 512,
-        "source": "results/v2_0_deep.json"
+        "source": "results/data/v2_0_deep.json"
       },
       "usability_battery_v1_6": {
         "passed": 2,
@@ -5047,7 +5047,7 @@
         "peak_ram_c512_mib": 567.4,
         "peak_ram_c4096_q8_mib": 615.3,
         "avg_gen_tok_s": 5.36,
-        "source": "results/v2_0_battery.json"
+        "source": "results/data/v2_0_battery.json"
       },
       "kld_4chunk_v1_7": null,
       "kld_4chunk_v1_8": null,
@@ -5057,7 +5057,7 @@
         "mean_kld": 1.294682,
         "kld_std": 0.033702,
         "same_top_p_pct": 50.85,
-        "source": "results/v2_0_onpolicy_holdout_6chunk.csv"
+        "source": "results/data/v2_0_onpolicy_holdout_6chunk.csv"
       },
       "notes": "Calibrated with qwen-1.5b-imatrix-onpolicy-v2.0.gguf; still below usable chat (loops, 1/3 RAG)."
     },
@@ -5101,7 +5101,7 @@
         "grammar_json_note": "raw_no_fence=True, values={'count': 3, 'sum_usd': 32, 'over_budget': False}",
         "avg_gen_tok_s": 6.38,
         "ctx_size": 512,
-        "source": "results/v2_0_deep.json"
+        "source": "results/data/v2_0_deep.json"
       },
       "usability_battery_v1_6": {
         "passed": 5,
@@ -5109,7 +5109,7 @@
         "peak_ram_c512_mib": 613.3,
         "peak_ram_c4096_q8_mib": 661.0,
         "avg_gen_tok_s": 7.0,
-        "source": "results/v2_0_battery.json"
+        "source": "results/data/v2_0_battery.json"
       },
       "kld_4chunk_v1_7": null,
       "kld_4chunk_v1_8": null,
@@ -5119,7 +5119,7 @@
         "mean_kld": 0.714598,
         "kld_std": 0.023223,
         "same_top_p_pct": 61.373,
-        "source": "results/v2_0_onpolicy_holdout_6chunk.csv"
+        "source": "results/data/v2_0_onpolicy_holdout_6chunk.csv"
       },
       "notes": "Calibrated with qwen-1.5b-imatrix-onpolicy-v2.0.gguf (24 Q8_0 proxy trajectories + WikiText-2 train prose)."
     }

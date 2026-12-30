@@ -69,7 +69,7 @@ $$
 
 Think of `ffn_gate` as a **faucet handle** (passed through the sharp curved `SiLU` switch) and `ffn_up` as a **water pipe** (plain linear scaling).
 
-Because both read the exact same input vector `x`, `llama-imatrix` records **identical activation statistics** for both tensors (for example, `blk.1` Kurt `321.6134`, `L2 61.0214` for both in [results/imatrix_v1_3_stats.txt](../results/imatrix_v1_3_stats.txt)). Consequently, `--target-scoring estimated` sees no reason to protect the `SiLU()` elbow and starved `ffn_gate` `0.24` to `0.60 BPW` below `ffn_up` in **`10 out of 10` auto-built models (`0` of `280` layer pairs gave `ffn_gate > ffn_up`)**.
+Because both read the exact same input vector `x`, `llama-imatrix` records **identical activation statistics** for both tensors (for example, `blk.1` Kurt `321.6134`, `L2 61.0214` for both in [results/reports/imatrix_v1_3_stats.txt](../results/reports/imatrix_v1_3_stats.txt)). Consequently, `--target-scoring estimated` sees no reason to protect the `SiLU()` elbow and starved `ffn_gate` `0.24` to `0.60 BPW` below `ffn_up` in **`10 out of 10` auto-built models (`0` of `280` layer pairs gave `ffn_gate > ffn_up`)**.
 
 ### Three Key Proofs
 
@@ -77,7 +77,7 @@ Because both read the exact same input vector `x`, `llama-imatrix` records **ide
 2. **Phase transition (`r = -0.8050`, `R^2 = 0.6480`):** above `iq1_s` (at `>= iq2_xxs`), `ffn_gate` keeps enough precision for `SiLU()`, so swapping extra pairs adds noise or regression.
 3. **Out-of-sample replication (`1,530` strictly held-out unseen tokens, `v1.9`):**
 
-![QuantLab v1.9 Out-of-Sample Proof](../results/quantlab_v1_9_holdout_proof.png)
+![QuantLab v1.9 Out-of-Sample Proof](../results/charts/quantlab_v1_9_holdout_proof.png)
 
 | Budget | `iq1_s` Gates | Default KLD | Full Swap KLD | Surgical sGPSQ (`+0` B) | Ban 1-bit (`+6 KiB`) |
 | ---: | :---: | ---: | ---: | ---: | ---: |
@@ -89,7 +89,7 @@ Because both read the exact same input vector `x`, `llama-imatrix` records **ide
 
 `*` Bit-for-bit identical SHA256 (`76B3D3F1236CD4EA...`): all 13 `gate < up` pairs in `auto-400m` are `iq1_s` pairs.
 
-![QuantLab v1.8 Surgical sGPSQ Phase Transition](../results/quantlab_v1_8_phase_transition.png)
+![QuantLab v1.8 Surgical sGPSQ Phase Transition](../results/charts/quantlab_v1_8_phase_transition.png)
 
 ---
 
@@ -97,7 +97,7 @@ Because both read the exact same input vector `x`, `llama-imatrix` records **ide
 
 We generated `24` leak-free answers using our near-lossless `qwen-1.5b-Q8_0.gguf` proxy (`KLD 0.0022`, `98.43%` top-1 vs F16, since `2.95 GiB` F16 thrashed RAM under `840 MiB` free memory), interleaved them with WikiText-2 train prose (`data/calib_onpolicy_v1_7.txt`, `46,512 B`), computed `qwen-1.5b-imatrix-onpolicy-v2.0.gguf` on F16 (`20` chunks), and re-quantized `485m`, `435m`, and `400m` at **exact zero byte difference (`bytes_diff = +0`)**.
 
-![QuantLab v2.0 Capstone](../results/quantlab_v2_0_capstone.png)
+![QuantLab v2.0 Capstone](../results/charts/quantlab_v2_0_capstone.png)
 
 | Size (MiB) | `v1.3` Multi-Domain KLD -> **`v2.0` On-Policy KLD** | Delta (z-score) | Deep `/20` (`v1.3 -> v2.0`) | Battery `/8` (`v1.3 -> v2.0`) |
 | ---: | :---: | ---: | :---: | :---: |
@@ -120,7 +120,7 @@ We generated `24` leak-free answers using our near-lossless `qwen-1.5b-Q8_0.gguf
 | RAG-only research edge (`~580 MiB` free) | `qwen-1.5b-v1.8-inv-auto-400m.gguf` | 400.00 MiB | 576.9 MiB | 2/20 | 1/8 (`3/3` RAG) |
 | Hard collapse floor (do not use for chat) | `qwen-1.5b-v1.8-floor-335m.gguf` | 335.48 MiB | n/a | n/a | `PPL 2,175` |
 
-![QuantLab v1.8 Sub-400 MiB Frontier](../results/quantlab_v1_8_sub400_frontier.png)
+![QuantLab v1.8 Sub-400 MiB Frontier](../results/charts/quantlab_v1_8_sub400_frontier.png)
 
 *RAM honesty note:* Even at `484.99 MiB` on disk, `v1.8-sel-485m` uses `613.0 MiB` peak RAM at `-c 512` (`660.1 MiB` at `-c 4096 q8_0`). That fits comfortably on a `2-4 GB` box or busy `8 GB` laptop, **not** on a machine with only `1 GB` total system RAM (use a `0.5B` base model there).
 

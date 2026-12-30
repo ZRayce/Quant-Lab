@@ -33,8 +33,8 @@ import verify_models as vm
 MODELS = ROOT / "models"
 ARCHIVE = ROOT / "models_archive"
 RESULTS = ROOT / "results"
-OUT_JSON = RESULTS / "v1_6_usability_battery.json"
-OUT_MD = RESULTS / "v1_6_usability_battery_report.md"
+OUT_JSON = RESULTS / "data/v1_6_usability_battery.json"
+OUT_MD = RESULTS / "reports/v1_6_usability_battery_report.md"
 
 
 def resolve(fn: str) -> Path:

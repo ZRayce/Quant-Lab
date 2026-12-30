@@ -990,30 +990,30 @@ def to_float(val: str | None) -> float | None:
 def main() -> None:
     METADATA_DIR.mkdir(parents=True, exist_ok=True)
 
-    bench_cpu_v1_0 = load_csv_by_key(RESULTS_DIR / "benchmarks_cpu.csv", "quant_format")
-    bench_vulkan_v1_0 = load_csv_by_key(RESULTS_DIR / "benchmarks_vulkan.csv", "quant_format")
-    bench_cpu_v1_1 = load_csv_by_key(RESULTS_DIR / "benchmarks_cpu_v1_1.csv", "quant_format")
-    bench_cpu_v1_2 = load_csv_by_key(RESULTS_DIR / "benchmarks_cpu_v1_2.csv", "quant_format")
-    bench_cpu_v1_3 = load_csv_by_key(RESULTS_DIR / "v1_3_benchmarks_cpu.csv", "quant_format")
-    bench_cpu_v1_4 = load_csv_by_key(RESULTS_DIR / "v1_4_benchmarks_cpu.csv", "quant_format")
-    bench_cpu_v1_5 = load_csv_by_key(RESULTS_DIR / "v1_5_benchmarks_cpu.csv", "quant_format")
-    bench_cpu_v1_6 = load_csv_by_key(RESULTS_DIR / "v1_6_benchmarks_cpu.csv", "quant_format")
-    kld_v1_1_raw = load_csv_by_key(RESULTS_DIR / "kld_summary_v1_1.csv", "variant")
+    bench_cpu_v1_0 = load_csv_by_key(RESULTS_DIR / "data/benchmarks_cpu.csv", "quant_format")
+    bench_vulkan_v1_0 = load_csv_by_key(RESULTS_DIR / "data/benchmarks_vulkan.csv", "quant_format")
+    bench_cpu_v1_1 = load_csv_by_key(RESULTS_DIR / "data/benchmarks_cpu_v1_1.csv", "quant_format")
+    bench_cpu_v1_2 = load_csv_by_key(RESULTS_DIR / "data/benchmarks_cpu_v1_2.csv", "quant_format")
+    bench_cpu_v1_3 = load_csv_by_key(RESULTS_DIR / "data/v1_3_benchmarks_cpu.csv", "quant_format")
+    bench_cpu_v1_4 = load_csv_by_key(RESULTS_DIR / "data/v1_4_benchmarks_cpu.csv", "quant_format")
+    bench_cpu_v1_5 = load_csv_by_key(RESULTS_DIR / "data/v1_5_benchmarks_cpu.csv", "quant_format")
+    bench_cpu_v1_6 = load_csv_by_key(RESULTS_DIR / "data/v1_6_benchmarks_cpu.csv", "quant_format")
+    kld_v1_1_raw = load_csv_by_key(RESULTS_DIR / "data/kld_summary_v1_1.csv", "variant")
     kld_v1_1 = {KLD_LABEL_MAP.get(k, k): v for k, v in kld_v1_1_raw.items()}
-    kld_v1_2 = load_csv_by_key(RESULTS_DIR / "kld_summary_v1_2.csv", "variant")
-    kld_v1_3 = load_csv_by_key(RESULTS_DIR / "v1_3_kld_summary.csv", "variant")
-    kld_v1_4 = load_csv_by_key(RESULTS_DIR / "v1_4_kld_summary.csv", "variant")
-    kld_v1_5 = load_csv_by_key(RESULTS_DIR / "v1_5_kld_summary.csv", "variant")
-    kld_v1_6 = load_csv_by_key(RESULTS_DIR / "v1_6_kld_summary.csv", "variant")
-    kld_v1_7 = load_csv_by_key(RESULTS_DIR / "v1_7_kld_summary.csv", "variant")
-    kld_v1_7_gpsq = load_csv_by_key(RESULTS_DIR / "v1_7_gpsq_kld_summary.csv", "variant")
-    kld_v1_7_4c = load_csv_by_key(RESULTS_DIR / "v1_7_gpsq_4chunk_verify.csv", "variant")
-    kld_v1_8_4c = load_csv_by_key(RESULTS_DIR / "v1_8_4chunk_verify.csv", "variant")
-    kld_v1_9_holdout = load_csv_by_key(RESULTS_DIR / "v1_9_holdout_6chunk.csv", "variant")
-    kld_v2_0_holdout = load_csv_by_key(RESULTS_DIR / "v2_0_onpolicy_holdout_6chunk.csv", "variant")
+    kld_v1_2 = load_csv_by_key(RESULTS_DIR / "data/kld_summary_v1_2.csv", "variant")
+    kld_v1_3 = load_csv_by_key(RESULTS_DIR / "data/v1_3_kld_summary.csv", "variant")
+    kld_v1_4 = load_csv_by_key(RESULTS_DIR / "data/v1_4_kld_summary.csv", "variant")
+    kld_v1_5 = load_csv_by_key(RESULTS_DIR / "data/v1_5_kld_summary.csv", "variant")
+    kld_v1_6 = load_csv_by_key(RESULTS_DIR / "data/v1_6_kld_summary.csv", "variant")
+    kld_v1_7 = load_csv_by_key(RESULTS_DIR / "data/v1_7_kld_summary.csv", "variant")
+    kld_v1_7_gpsq = load_csv_by_key(RESULTS_DIR / "data/v1_7_gpsq_kld_summary.csv", "variant")
+    kld_v1_7_4c = load_csv_by_key(RESULTS_DIR / "data/v1_7_gpsq_4chunk_verify.csv", "variant")
+    kld_v1_8_4c = load_csv_by_key(RESULTS_DIR / "data/v1_8_4chunk_verify.csv", "variant")
+    kld_v1_9_holdout = load_csv_by_key(RESULTS_DIR / "data/v1_9_holdout_6chunk.csv", "variant")
+    kld_v2_0_holdout = load_csv_by_key(RESULTS_DIR / "data/v2_0_onpolicy_holdout_6chunk.csv", "variant")
 
     ps_summary: dict[str, dict] = {}
-    for ps_fn in ("problem_solving_results.json", "v1_3_problem_solving.json", "v1_4_problem_solving.json", "v1_5_problem_solving.json", "v1_6_problem_solving.json", "v1_7_problem_solving.json", "v1_7_gpsq_problem_solving.json", "v1_8_problem_solving.json"):
+    for ps_fn in ("data/problem_solving_results.json", "data/v1_3_problem_solving.json", "data/v1_4_problem_solving.json", "data/v1_5_problem_solving.json", "data/v1_6_problem_solving.json", "data/v1_7_problem_solving.json", "data/v1_7_gpsq_problem_solving.json", "data/v1_8_problem_solving.json"):
         ps_path = RESULTS_DIR / ps_fn
         if ps_path.exists():
             ps_data = json.loads(ps_path.read_text(encoding="utf-8"))
@@ -1026,7 +1026,7 @@ def main() -> None:
                 }
 
     smoke_summary: dict[str, dict] = {}
-    for sm_fn in ("smoke_test_results.json", "v1_3_smoke_test.json"):
+    for sm_fn in ("data/smoke_test_results.json", "data/v1_3_smoke_test.json"):
         smoke_path = RESULTS_DIR / sm_fn
         if smoke_path.exists():
             smoke_data = json.loads(smoke_path.read_text(encoding="utf-8"))
@@ -1039,7 +1039,7 @@ def main() -> None:
                 }
 
     usability_summary: dict[str, dict] = {}
-    usab_path = RESULTS_DIR / "v1_4_usability.json"
+    usab_path = RESULTS_DIR / "data/v1_4_usability.json"
     if usab_path.exists():
         usab_data = json.loads(usab_path.read_text(encoding="utf-8"))
         for entry in usab_data.get("models", []):
@@ -1050,11 +1050,11 @@ def main() -> None:
                 "grammar_json_passed": entry.get("grammar_json_passed"),
                 "grammar_json_note": entry.get("grammar_json_note"),
                 "ctx_size": usab_data.get("ctx_size"),
-                "source": "results/v1_4_usability.json",
+                "source": "results/data/v1_4_usability.json",
             }
 
     deep_summary: dict[str, dict] = {}
-    for deep_fn in ("v1_5_deep_eval.json", "v1_6_deep_eval.json", "v1_7_gpsq_deep.json", "v1_8_deep.json", "v1_9_deep.json", "v2_0_deep.json"):
+    for deep_fn in ("data/v1_5_deep_eval.json", "data/v1_6_deep_eval.json", "data/v1_7_gpsq_deep.json", "data/v1_8_deep.json", "data/v1_9_deep.json", "data/v2_0_deep.json"):
         deep_path = RESULTS_DIR / deep_fn
         if deep_path.exists():
             deep_data = json.loads(deep_path.read_text(encoding="utf-8"))
@@ -1071,7 +1071,7 @@ def main() -> None:
                 }
 
     battery_summary: dict[str, dict] = {}
-    for bat_fn in ("v1_6_usability_battery.json", "v1_7_gpsq_battery.json", "v1_8_battery.json", "v1_9_battery.json", "v2_0_battery.json"):
+    for bat_fn in ("data/v1_6_usability_battery.json", "data/v1_7_gpsq_battery.json", "data/v1_8_battery.json", "data/v1_9_battery.json", "data/v2_0_battery.json"):
         bat_path = RESULTS_DIR / bat_fn
         if bat_path.exists():
             bat_data = json.loads(bat_path.read_text(encoding="utf-8"))
@@ -1153,7 +1153,7 @@ def main() -> None:
             same_top_p = to_float(row.get("same_top_p_pct"))
             rms_delta_p = to_float(row.get("rms_delta_p_pct"))
             worst_delta_p = to_float(row.get("worst_delta_p_pct"))
-            quality_source = "results/v1_7_gpsq_kld_summary.csv"
+            quality_source = "results/data/v1_7_gpsq_kld_summary.csv"
         elif variant in kld_v1_7:
             row = kld_v1_7[variant]
             ppl_measured = to_float(row.get("ppl_q"))
@@ -1164,7 +1164,7 @@ def main() -> None:
             same_top_p = to_float(row.get("same_top_p_pct"))
             rms_delta_p = to_float(row.get("rms_delta_p_pct"))
             worst_delta_p = to_float(row.get("worst_delta_p_pct"))
-            quality_source = "results/v1_7_kld_summary.csv"
+            quality_source = "results/data/v1_7_kld_summary.csv"
         elif variant in kld_v1_6:
             row = kld_v1_6[variant]
             ppl_measured = to_float(row.get("ppl_q"))
@@ -1175,7 +1175,7 @@ def main() -> None:
             same_top_p = to_float(row.get("same_top_p_pct"))
             rms_delta_p = to_float(row.get("rms_delta_p_pct"))
             worst_delta_p = to_float(row.get("worst_delta_p_pct"))
-            quality_source = "results/v1_6_kld_summary.csv"
+            quality_source = "results/data/v1_6_kld_summary.csv"
         elif variant in kld_v1_5:
             row = kld_v1_5[variant]
             ppl_measured = to_float(row.get("ppl_q"))
@@ -1186,7 +1186,7 @@ def main() -> None:
             same_top_p = to_float(row.get("same_top_p_pct"))
             rms_delta_p = to_float(row.get("rms_delta_p_pct"))
             worst_delta_p = to_float(row.get("worst_delta_p_pct"))
-            quality_source = "results/v1_5_kld_summary.csv"
+            quality_source = "results/data/v1_5_kld_summary.csv"
         elif variant in kld_v1_4:
             row = kld_v1_4[variant]
             ppl_measured = to_float(row.get("ppl_q"))
@@ -1197,7 +1197,7 @@ def main() -> None:
             same_top_p = to_float(row.get("same_top_p_pct"))
             rms_delta_p = to_float(row.get("rms_delta_p_pct"))
             worst_delta_p = to_float(row.get("worst_delta_p_pct"))
-            quality_source = "results/v1_4_kld_summary.csv"
+            quality_source = "results/data/v1_4_kld_summary.csv"
         elif variant in kld_v1_3:
             row = kld_v1_3[variant]
             ppl_measured = to_float(row.get("ppl_q"))
@@ -1208,7 +1208,7 @@ def main() -> None:
             same_top_p = to_float(row.get("same_top_p_pct"))
             rms_delta_p = to_float(row.get("rms_delta_p_pct"))
             worst_delta_p = to_float(row.get("worst_delta_p_pct"))
-            quality_source = "results/v1_3_kld_summary.csv"
+            quality_source = "results/data/v1_3_kld_summary.csv"
         elif variant in kld_v1_2:
             row = kld_v1_2[variant]
             ppl_measured = to_float(row.get("ppl_q"))
@@ -1219,7 +1219,7 @@ def main() -> None:
             same_top_p = to_float(row.get("same_top_p_pct"))
             rms_delta_p = to_float(row.get("rms_delta_p_pct"))
             worst_delta_p = to_float(row.get("worst_delta_p_pct"))
-            quality_source = "results/kld_summary_v1_2.csv"
+            quality_source = "results/data/kld_summary_v1_2.csv"
         elif variant in V1_0_QUALITY_FROM_README:
             q = V1_0_QUALITY_FROM_README[variant]
             ppl_measured = q.get("ppl_standalone", q.get("ppl_q"))
@@ -1241,7 +1241,7 @@ def main() -> None:
                 "gen_tok_s": to_float(r.get("gen_tok_s")),
                 "gen_std": to_float(r.get("gen_std")),
                 "flags": r.get("notes"),
-                "source": "results/benchmarks_cpu.csv",
+                "source": "results/data/benchmarks_cpu.csv",
             }
         if variant in bench_vulkan_v1_0:
             r = bench_vulkan_v1_0[variant]
@@ -1251,7 +1251,7 @@ def main() -> None:
                 "gen_tok_s": to_float(r.get("gen_tok_s")),
                 "gen_std": to_float(r.get("gen_std")),
                 "flags": r.get("notes"),
-                "source": "results/benchmarks_vulkan.csv",
+                "source": "results/data/benchmarks_vulkan.csv",
             }
         if variant in bench_cpu_v1_1:
             r = bench_cpu_v1_1[variant]
@@ -1261,7 +1261,7 @@ def main() -> None:
                 "gen_tok_s": to_float(r.get("gen_tok_s")),
                 "gen_std": to_float(r.get("gen_std")),
                 "flags": r.get("notes"),
-                "source": "results/benchmarks_cpu_v1_1.csv",
+                "source": "results/data/benchmarks_cpu_v1_1.csv",
             }
         if variant in bench_cpu_v1_2:
             r = bench_cpu_v1_2[variant]
@@ -1271,7 +1271,7 @@ def main() -> None:
                 "gen_tok_s": to_float(r.get("gen_tok_s")),
                 "gen_std": to_float(r.get("gen_std")),
                 "flags": r.get("notes"),
-                "source": "results/benchmarks_cpu_v1_2.csv",
+                "source": "results/data/benchmarks_cpu_v1_2.csv",
             }
 
         if variant in bench_cpu_v1_3:
@@ -1282,7 +1282,7 @@ def main() -> None:
                 "gen_tok_s": to_float(r.get("gen_tok_s")),
                 "gen_std": to_float(r.get("gen_std")),
                 "flags": r.get("notes"),
-                "source": "results/v1_3_benchmarks_cpu.csv",
+                "source": "results/data/v1_3_benchmarks_cpu.csv",
             }
 
         if variant in bench_cpu_v1_4:
@@ -1293,7 +1293,7 @@ def main() -> None:
                 "gen_tok_s": to_float(r.get("gen_tok_s")),
                 "gen_std": to_float(r.get("gen_std")),
                 "flags": r.get("notes"),
-                "source": "results/v1_4_benchmarks_cpu.csv",
+                "source": "results/data/v1_4_benchmarks_cpu.csv",
             }
 
         if variant in bench_cpu_v1_5:
@@ -1304,7 +1304,7 @@ def main() -> None:
                 "gen_tok_s": to_float(r.get("gen_tok_s")),
                 "gen_std": to_float(r.get("gen_std")),
                 "flags": r.get("notes"),
-                "source": "results/v1_5_benchmarks_cpu.csv",
+                "source": "results/data/v1_5_benchmarks_cpu.csv",
             }
 
         if variant in bench_cpu_v1_6:
@@ -1315,7 +1315,7 @@ def main() -> None:
                 "gen_tok_s": to_float(r.get("gen_tok_s")),
                 "gen_std": to_float(r.get("gen_std")),
                 "flags": r.get("notes"),
-                "source": "results/v1_6_benchmarks_cpu.csv",
+                "source": "results/data/v1_6_benchmarks_cpu.csv",
             }
 
         preferred_cpu = bench_sessions.get("cpu_v1_6") or bench_sessions.get("cpu_v1_5") or bench_sessions.get("cpu_v1_4") or bench_sessions.get("cpu_v1_3") or bench_sessions.get("cpu_v1_2") or bench_sessions.get("cpu_v1_1") or bench_sessions.get("cpu_v1_0")
@@ -1360,7 +1360,7 @@ def main() -> None:
                     "mean_kld": to_float(kld_v1_7_4c[variant].get("mean_kld")),
                     "kld_std": to_float(kld_v1_7_4c[variant].get("kld_std")),
                     "same_top_p_pct": to_float(kld_v1_7_4c[variant].get("same_top_p_pct")),
-                    "source": "results/v1_7_gpsq_4chunk_verify.csv",
+                    "source": "results/data/v1_7_gpsq_4chunk_verify.csv",
                 }
                 if variant in kld_v1_7_4c else None
             ),
@@ -1370,7 +1370,7 @@ def main() -> None:
                     "mean_kld": to_float(kld_v1_8_4c[variant].get("mean_kld")),
                     "kld_std": to_float(kld_v1_8_4c[variant].get("kld_std")),
                     "same_top_p_pct": to_float(kld_v1_8_4c[variant].get("same_top_p_pct")),
-                    "source": "results/v1_8_4chunk_verify.csv",
+                    "source": "results/data/v1_8_4chunk_verify.csv",
                 }
                 if variant in kld_v1_8_4c else None
             ),
@@ -1380,7 +1380,7 @@ def main() -> None:
                     "mean_kld": to_float(kld_v1_9_holdout[variant].get("mean_kld")),
                     "kld_std": to_float(kld_v1_9_holdout[variant].get("kld_std")),
                     "same_top_p_pct": to_float(kld_v1_9_holdout[variant].get("same_top_p_pct")),
-                    "source": "results/v1_9_holdout_6chunk.csv",
+                    "source": "results/data/v1_9_holdout_6chunk.csv",
                 }
                 if variant in kld_v1_9_holdout else None
             ),
@@ -1390,7 +1390,7 @@ def main() -> None:
                     "mean_kld": to_float(kld_v2_0_holdout[variant].get("mean_kld")),
                     "kld_std": to_float(kld_v2_0_holdout[variant].get("kld_std")),
                     "same_top_p_pct": to_float(kld_v2_0_holdout[variant].get("same_top_p_pct")),
-                    "source": "results/v2_0_onpolicy_holdout_6chunk.csv",
+                    "source": "results/data/v2_0_onpolicy_holdout_6chunk.csv",
                 }
                 if variant in kld_v2_0_holdout else None
             ),

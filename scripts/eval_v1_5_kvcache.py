@@ -25,8 +25,8 @@ import verify_models as vm
 MODELS = ROOT / "models"
 ARCHIVE = ROOT / "models_archive"
 RESULTS = ROOT / "results"
-OUT_JSON = RESULTS / "v1_5_kvcache.json"
-OUT_MD = RESULTS / "v1_5_kvcache_report.md"
+OUT_JSON = RESULTS / "data/v1_5_kvcache.json"
+OUT_MD = RESULTS / "reports/v1_5_kvcache_report.md"
 
 NEEDLE = "ORCHARD-4729"
 

@@ -44,17 +44,17 @@ IM_V13 = MODELS / "qwen-1.5b-imatrix-v1.3.gguf"
 EVAL_CORPUS = DATA / "eval_corpus.txt"
 BASE_KLD = RESULTS / "f16_base.kld"
 
-KLD_CSV = RESULTS / "v1_7_gpsq_kld_summary.csv"
-PS_JSON = RESULTS / "v1_7_gpsq_problem_solving.json"
-PS_MD = RESULTS / "v1_7_gpsq_problem_solving_report.md"
+KLD_CSV = RESULTS / "data/v1_7_gpsq_kld_summary.csv"
+PS_JSON = RESULTS / "data/v1_7_gpsq_problem_solving.json"
+PS_MD = RESULTS / "reports/v1_7_gpsq_problem_solving_report.md"
 
 # (variant, filename, config_txt, twin_csv, twin_variant)
 JOBS = [
-    ("v1.7-inv-u1s-g3x-d3x", "qwen-1.5b-v1.7-inv-u1s-g3x-d3x.gguf", "v1_7_inv_u1s_g3x_d3x.txt", "v1_7_kld_summary.csv", "v1.7-switch-g1s-up3x-d3x"),
-    ("v1.7-inv-auto-525m", "qwen-1.5b-v1.7-inv-auto-525m.gguf", "v1_7_inv_auto_525m.txt", "v1_5_kld_summary.csv", "v1.5-auto-525m"),
-    ("v1.7-inv-asym-495m", "qwen-1.5b-v1.7-inv-asym-495m.gguf", "v1_7_inv_asym_495m.txt", "v1_6_kld_summary.csv", "v1.6-asym-495m"),
-    ("v1.7-inv-auto-485m", "qwen-1.5b-v1.7-inv-auto-485m.gguf", "v1_7_inv_auto_485m.txt", "v1_5_kld_summary.csv", "v1.5-auto-485m"),
-    ("v1.7-inv-auto-435m", "qwen-1.5b-v1.7-inv-auto-435m.gguf", "v1_7_inv_auto_435m.txt", "v1_5_kld_summary.csv", "v1.5-auto-435m"),
+    ("v1.7-inv-u1s-g3x-d3x", "qwen-1.5b-v1.7-inv-u1s-g3x-d3x.gguf", "v1_7_inv_u1s_g3x_d3x.txt", "data/v1_7_kld_summary.csv", "v1.7-switch-g1s-up3x-d3x"),
+    ("v1.7-inv-auto-525m", "qwen-1.5b-v1.7-inv-auto-525m.gguf", "v1_7_inv_auto_525m.txt", "data/v1_5_kld_summary.csv", "v1.5-auto-525m"),
+    ("v1.7-inv-asym-495m", "qwen-1.5b-v1.7-inv-asym-495m.gguf", "v1_7_inv_asym_495m.txt", "data/v1_6_kld_summary.csv", "v1.6-asym-495m"),
+    ("v1.7-inv-auto-485m", "qwen-1.5b-v1.7-inv-auto-485m.gguf", "v1_7_inv_auto_485m.txt", "data/v1_5_kld_summary.csv", "v1.5-auto-485m"),
+    ("v1.7-inv-auto-435m", "qwen-1.5b-v1.7-inv-auto-435m.gguf", "v1_7_inv_auto_435m.txt", "data/v1_5_kld_summary.csv", "v1.5-auto-435m"),
 ]
 
 

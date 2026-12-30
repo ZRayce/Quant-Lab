@@ -9,7 +9,7 @@
    WikiText-2 slice (data/eval_holdout_wikitext_v1_9.txt, starting at byte >250,000, zero
    overlap with chunks 0..3 used in v1.0-v1.8).
 3) Evaluates 15 models across 559.99, 524.99, 484.99, 435.00, and 400.00 MiB on the held-out
-   6-chunk benchmark, writing results/v1_9_holdout_6chunk.csv incrementally.
+   6-chunk benchmark, writing results/data/v1_9_holdout_6chunk.csv incrementally.
 4) Runs 20-prompt deep eval + 8-check usability battery (-c 4096 q8_0 KV) on the 3 new models.
 """
 
@@ -42,7 +42,7 @@ IM_V13 = MODELS / "qwen-1.5b-imatrix-v1.3.gguf"
 STATE_FILE = DATA / "v1_5_target_state.bin"
 HOLDOUT_TXT = DATA / "eval_holdout_wikitext_v1_9.txt"
 HOLDOUT_KLD = DATA / "f16_holdout_c6.kld"
-OUT_CSV = RESULTS / "v1_9_holdout_6chunk.csv"
+OUT_CSV = RESULTS / "data/v1_9_holdout_6chunk.csv"
 
 BUILD_JOBS = [
     (

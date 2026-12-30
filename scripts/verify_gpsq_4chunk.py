@@ -1,6 +1,6 @@
 """Independent 4-chunk (1,020-token) WikiText-2 verification of GPSQ (ffn_gate > ffn_up).
 
-Saves results/v1_7_gpsq_4chunk_verify.csv (uses a temporary F16 4-chunk logit cache
+Saves results/data/v1_7_gpsq_4chunk_verify.csv (uses a temporary F16 4-chunk logit cache
 data/f16_base_c4.kld which is gitignored and deleted only if requested; wait: keep clean
 and gitignored in data/).
 """
@@ -26,7 +26,7 @@ RESULTS = ROOT / "results"
 BASE = MODELS / "Qwen2.5-1.5B-Instruct-f16.gguf"
 EVAL_CORPUS = DATA / "eval_corpus.txt"
 BASE_C4 = DATA / "f16_base_c4.kld"
-OUT_CSV = RESULTS / "v1_7_gpsq_4chunk_verify.csv"
+OUT_CSV = RESULTS / "data/v1_7_gpsq_4chunk_verify.csv"
 
 PAIRS = [
     ("v1.7-switch-g1s-up2s-d2s", "qwen-1.5b-v1.7-switch-g1s-up2s-d2s.gguf"),

@@ -131,7 +131,7 @@ def main() -> None:
 
     # Merge into quantize_v1_2_log.csv
     if qlog_rows:
-        ql_csv = ROOT / "results" / "quantize_v1_2_log.csv"
+        ql_csv = ROOT / "results" / "data/quantize_v1_2_log.csv"
         with ql_csv.open("r", encoding="utf-8", newline="") as f:
             existing_ql = list(csv.reader(f))
         seen = {row[0] for row in existing_ql[1:]}
@@ -142,7 +142,7 @@ def main() -> None:
                     w.writerow(row)
 
     # Merge into kld_summary_v1_2.csv
-    kld_csv = ROOT / "results" / "kld_summary_v1_2.csv"
+    kld_csv = ROOT / "results" / "data/kld_summary_v1_2.csv"
     with kld_csv.open("r", encoding="utf-8", newline="") as f:
         reader = csv.DictReader(f)
         fields = reader.fieldnames
@@ -153,7 +153,7 @@ def main() -> None:
         w.writerows(existing + kld_rows)
 
     # Merge into problem_solving_results.json and report
-    ps_json = ROOT / "results" / "problem_solving_results.json"
+    ps_json = ROOT / "results" / "data/problem_solving_results.json"
     ps_data = json.loads(ps_json.read_text(encoding="utf-8"))
     new_vars = {x["variant"] for x in ps_results}
     merged = [x for x in ps_data["models"] if x["variant"] not in new_vars] + ps_results

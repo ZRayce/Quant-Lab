@@ -15,7 +15,7 @@ Note: `llama-imatrix --dkl-probe` was intentionally skipped because probing 196 
 
 ## 2. Headline Results (Zero Data Leakage)
 
-![QuantLab v1.3 Breakthrough](../results/quantlab_v1_3_breakthrough.png)
+![QuantLab v1.3 Breakthrough](../results/charts/quantlab_v1_3_breakthrough.png)
 
 | Model | Size (MiB) | Shrink vs F16 | PPL | Mean KLD vs F16 | Same Top Token | Paired v1.3 CPU `tg128` | PS (/8) | Smoke (/8) | Status |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
@@ -28,7 +28,7 @@ Note: `llama-imatrix --dkl-probe` was intentionally skipped because probing 196 
 | **`v1.3-surg-swiglu-d2s-g2xs`** | **527.36** | **82.1% (5.59x)** | **14.14** | **0.4406** | **70.59%** | **12.29 +/- 1.22** | **3/8** | **5/8** | **Ultra-tiny breakthrough** |
 | `v1.3-surg-swiglu-d2s-g2xxs` | 510.63 | 82.7% | 16.44 | 0.6283 | 64.90% | 10.30 +/- 0.09 | 0/8 | not run | Deprecated (saved) |
 
-![QuantLab v1.3 Speed vs Capability](../results/quantlab_v1_3_speed_vs_capability.png)
+![QuantLab v1.3 Speed vs Capability](../results/charts/quantlab_v1_3_speed_vs_capability.png)
 
 ## 3. Matched-Size Wins vs v1.2
 
@@ -45,7 +45,7 @@ Note: `llama-imatrix --dkl-probe` was intentionally skipped because probing 196 
 
 ## 4. Honest Limitations and Where Quality Still Drops
 
-Read the raw replies in [v1_3_problem_solving_report.md](../results/v1_3_problem_solving_report.md) and [v1_3_smoke_test_report.md](../results/v1_3_smoke_test_report.md):
+Read the raw replies in [v1_3_problem_solving_report.md](../results/reports/v1_3_problem_solving_report.md) and [v1_3_smoke_test_report.md](../results/reports/v1_3_smoke_test_report.md):
 - **Sub-683 MiB JSON arithmetic:** `v1.3-IQ3_M-embq4` (`683.31 MiB`) is still the smallest model that computed `leftover: 7` exactly. `v1.3-IQ3_M-embq3` (`653.75 MiB`) and `v1.3-surg-iq3xxs-attnQ4` (`644.86 MiB`) got `leftover: 8`, and the 511-605 MiB models got `leftover: 1`.
 - **Nuance on `v1.3-surg-swiglu-d2s-g2xs` (`527.36 MiB`):** Despite scoring `5/8` on the smoke test, it got `bug_explanation`'s fix right (`range(len(items))`) with a confused rationale ("not a function in Python"), copied the summarization sentence verbatim, and hit the 128-token cap just before printing `17` on `arithmetic_logic`. It is an exciting ultra-tiny research breakthrough, not a replacement for `Q4_K_M-imatrix` or `v1.3-IQ3_M-embq4` when strict accuracy matters.
 - **Nuance on `v1.3-surg-iq3xxs-attnQ4` (`644.86 MiB`):** Hallucinated "`len(items)` returns a float" on the smoke test bug prompt.

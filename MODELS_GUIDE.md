@@ -60,7 +60,7 @@ All sizes are measured directly from disk in binary MiB (`bytes / 1,048,576`).
 
 ## Paired v1.1 CPU Speed and Smoke Test Results
 
-Run on AC power (`High` scheme) with `903.0 MiB` free RAM (Discord, Brave, ProtonVPN, Antigravity, WebView2 active). Because background load shared CPU and RAM, expect wide run-to-run variance on `llama-bench` (`-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off`). Full outputs are in [benchmarks_cpu_v1_1.csv](results/benchmarks_cpu_v1_1.csv) and [smoke_test_report.md](results/smoke_test_report.md).
+Run on AC power (`High` scheme) with `903.0 MiB` free RAM (Discord, Brave, ProtonVPN, Antigravity, WebView2 active). Because background load shared CPU and RAM, expect wide run-to-run variance on `llama-bench` (`-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off`). Full outputs are in [benchmarks_cpu_v1_1.csv](results/data/benchmarks_cpu_v1_1.csv) and [smoke_test_report.md](results/reports/smoke_test_report.md).
 
 | Variant | Paired `pp128` (tok/s) | Paired `tg128` (tok/s) | 8-Prompt Smoke Check (`-c 512`) | Smoke Avg Gen (tok/s) |
 | --- | ---: | ---: | ---: | ---: |
@@ -77,7 +77,7 @@ Key takeaway from inspecting raw replies: every tested model ran cleanly at `-c 
 
 ## v2.0 On-Policy Self-Calibration Check (`Q8_0` Proxy, `+0` B)
 
-See [results/v2_0_onpolicy_holdout_6chunk.csv](results/v2_0_onpolicy_holdout_6chunk.csv) (`1,530` held-out tokens). Statistically tied `v1.3` multi-domain `imatrix` (`|z| <= 0.49`).
+See [results/data/v2_0_onpolicy_holdout_6chunk.csv](results/data/v2_0_onpolicy_holdout_6chunk.csv) (`1,530` held-out tokens). Statistically tied `v1.3` multi-domain `imatrix` (`|z| <= 0.49`).
 
 | File | Size (MiB) | RAM @ 4K `q8_0` | Held-Out 6c KLD | Deep (/20) | Battery (/8) | Verdict |
 | --- | ---: | ---: | ---: | :---: | :---: | --- |
@@ -87,7 +87,7 @@ See [results/v2_0_onpolicy_holdout_6chunk.csv](results/v2_0_onpolicy_holdout_6ch
 
 ## v1.9 Held-Out Replication (`1,530` Unseen Tokens) & Global No-1-Bit Check
 
-See [BREAKTHROUGH.md](BREAKTHROUGH.md) and [results/v1_9_holdout_6chunk.csv](results/v1_9_holdout_6chunk.csv).
+See [BREAKTHROUGH.md](BREAKTHROUGH.md) and [results/data/v1_9_holdout_6chunk.csv](results/data/v1_9_holdout_6chunk.csv).
 
 | File | Size (MiB) | RAM @ 4K `q8_0` | Held-Out 6c PPL | Held-Out 6c KLD | Top-1 | Deep (/20) | Battery (/8) | Verdict |
 | --- | ---: | ---: | ---: | ---: | ---: | :---: | :---: | --- |
@@ -98,7 +98,7 @@ See [BREAKTHROUGH.md](BREAKTHROUGH.md) and [results/v1_9_holdout_6chunk.csv](res
 
 ## v1.8 Surgical sGPSQ (`--gate-types iq1_s`) & Sub-400 MiB Frontier
 
-See [BREAKTHROUGH.md](BREAKTHROUGH.md) and [results/v1_8_4chunk_verify.csv](results/v1_8_4chunk_verify.csv) (`1,020` scored tokens).
+See [BREAKTHROUGH.md](BREAKTHROUGH.md) and [results/data/v1_8_4chunk_verify.csv](results/data/v1_8_4chunk_verify.csv) (`1,020` scored tokens).
 
 | File | Size (MiB) | RAM @ 4K `q8_0` | 4c PPL | 4c KLD | Top-1 | Deep (/20) | Battery (/8) | Verdict |
 | --- | ---: | ---: | ---: | ---: | ---: | :---: | :---: | --- |
@@ -111,7 +111,7 @@ See [BREAKTHROUGH.md](BREAKTHROUGH.md) and [results/v1_8_4chunk_verify.csv](resu
 
 ## v1.7 Gate-Priority SwiGLU Quantization (GPSQ, Zero Extra Bytes)
 
-See [docs/V1_7_GPSQ_BREAKTHROUGH.md](docs/V1_7_GPSQ_BREAKTHROUGH.md) and reusable CLI [scripts/gpsq_swap.py](scripts/gpsq_swap.py). All numbers below are from the independent **4-chunk (`1,020` scored tokens)** check in [results/v1_7_gpsq_4chunk_verify.csv](results/v1_7_gpsq_4chunk_verify.csv).
+See [docs/V1_7_GPSQ_BREAKTHROUGH.md](docs/V1_7_GPSQ_BREAKTHROUGH.md) and reusable CLI [scripts/gpsq_swap.py](scripts/gpsq_swap.py). All numbers below are from the independent **4-chunk (`1,020` scored tokens)** check in [results/data/v1_7_gpsq_4chunk_verify.csv](results/data/v1_7_gpsq_4chunk_verify.csv).
 
 | File | Size (MiB) | RAM @ 4K `q8_0` | 4c PPL | 4c KLD | 4c Top-1 | Deep (/20) | Battery (/8) | Status / Note |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
@@ -123,7 +123,7 @@ See [docs/V1_7_GPSQ_BREAKTHROUGH.md](docs/V1_7_GPSQ_BREAKTHROUGH.md) and reusabl
 
 ## v1.6 Asymmetric SwiGLU, 400 MiB Record & Real-World Usability Battery
 
-See [docs/V1_6_USABILITY_REPORT.md](docs/V1_6_USABILITY_REPORT.md), [results/v1_6_deep_eval_report.md](results/v1_6_deep_eval_report.md), and [results/v1_6_usability_battery_report.md](results/v1_6_usability_battery_report.md).
+See [docs/V1_6_USABILITY_REPORT.md](docs/V1_6_USABILITY_REPORT.md), [results/reports/v1_6_deep_eval_report.md](results/reports/v1_6_deep_eval_report.md), and [results/reports/v1_6_usability_battery_report.md](results/reports/v1_6_usability_battery_report.md).
 
 | File | Size (MiB) | RAM @ 4K `q8_0` | PPL | Mean KLD | Deep (/20) | Battery (/8) | Status / Best For |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
@@ -139,7 +139,7 @@ See [docs/V1_6_USABILITY_REPORT.md](docs/V1_6_USABILITY_REPORT.md), [results/v1_
 
 ## v1.5 Auto-Pareto, Deep 20-Prompt Eval & 4K KV-Cache Results
 
-See [docs/V1_5_BREAKTHROUGH_REPORT.md](docs/V1_5_BREAKTHROUGH_REPORT.md), [results/v1_5_deep_eval_report.md](results/v1_5_deep_eval_report.md), and [results/v1_5_kvcache_report.md](results/v1_5_kvcache_report.md).
+See [docs/V1_5_BREAKTHROUGH_REPORT.md](docs/V1_5_BREAKTHROUGH_REPORT.md), [results/reports/v1_5_deep_eval_report.md](results/reports/v1_5_deep_eval_report.md), and [results/reports/v1_5_kvcache_report.md](results/reports/v1_5_kvcache_report.md).
 
 | File | Size (MiB) | Deep Eval Peak RAM (MiB) | PPL | Mean KLD | Deep Eval (/20) | Status / Best For |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
@@ -155,7 +155,7 @@ See [docs/V1_5_BREAKTHROUGH_REPORT.md](docs/V1_5_BREAKTHROUGH_REPORT.md), [resul
 
 ## v1.4 X-Ray Super-Weight, Pruning & Measured Peak RAM Results
 
-See [docs/V1_4_XRAY_REPORT.md](docs/V1_4_XRAY_REPORT.md) for the full write-up, `llama-imatrix --show-statistics` outlier profile, negative ablations at `527-581 MiB`, and [results/v1_4_usability_report.md](results/v1_4_usability_report.md) for raw held-out replies. Peak RAM is actual Windows `PeakWorkingSet64` at `-c 512 -b 128 -ub 64 -np 1 -lm mmap --no-warmup`.
+See [docs/V1_4_XRAY_REPORT.md](docs/V1_4_XRAY_REPORT.md) for the full write-up, `llama-imatrix --show-statistics` outlier profile, negative ablations at `527-581 MiB`, and [results/reports/v1_4_usability_report.md](results/reports/v1_4_usability_report.md) for raw held-out replies. Peak RAM is actual Windows `PeakWorkingSet64` at `-c 512 -b 128 -ub 64 -np 1 -lm mmap --no-warmup`.
 
 | File | Size (MiB) | Peak RAM (MiB) | PPL | Mean KLD | Held-Out (/8) | Grammar JSON | Status / Best For |
 | --- | ---: | ---: | ---: | ---: | ---: | :---: | --- |
@@ -183,7 +183,7 @@ See [docs/V1_3_BREAKTHROUGH_REPORT.md](docs/V1_3_BREAKTHROUGH_REPORT.md) for the
 
 ## v1.2 Ultra-Low-Bit Compression Floor Results (698 MiB Down to 365 MiB)
 
-In v1.2, we tested 12 additional `imatrix` builds spanning `697.81 MiB` down to `364.52 MiB` (`Q1_0`, 8.09x smaller than F16) on WikiText-2 KLD/PPL, paired CPU speed (`results/benchmarks_cpu_v1_2.csv`), and an 8-task problem-solving suite (`results/problem_solving_report.md`).
+In v1.2, we tested 12 additional `imatrix` builds spanning `697.81 MiB` down to `364.52 MiB` (`Q1_0`, 8.09x smaller than F16) on WikiText-2 KLD/PPL, paired CPU speed (`results/data/benchmarks_cpu_v1_2.csv`), and an 8-task problem-solving suite (`results/reports/problem_solving_report.md`).
 
 Key discovery: `Qwen2.5-1.5B-Instruct` uses tied embeddings (`[1536, 151936]`, `445.12 MiB` in F16). Standard `IQ3_M` and `IQ1_S` leave `token_embd.weight` at high precision (~153+ MiB). Trimming only `--token-embedding-type q4_K` while keeping `IQ3_M`'s transformer layers intact (`qwen-1.5b-IQ3_M-embq4-imatrix.gguf`, **683.31 MiB**) beat uncalibrated `Q3_K_M` (`786.00 MiB`) on PPL, KLD, speed, and JSON math while saving **102.69 MiB**.
 

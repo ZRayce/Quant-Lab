@@ -3,7 +3,7 @@
 2) JSON grammar mode test (`response_format: json_object`) proving 0 markdown fences.
 3) Actual measured `llama-server` working-set RAM (PeakWorkingSet64 via PowerShell / .NET).
 
-Saves results/v1_4_usability.json and results/v1_4_usability_report.md.
+Saves results/data/v1_4_usability.json and results/v1_4_usability_report.md.
 """
 
 from __future__ import annotations
@@ -28,8 +28,8 @@ import verify_models as vm
 MODELS = ROOT / "models"
 ARCHIVE = ROOT / "models_archive"
 RESULTS = ROOT / "results"
-OUT_JSON = RESULTS / "v1_4_usability.json"
-OUT_MD = RESULTS / "v1_4_usability_report.md"
+OUT_JSON = RESULTS / "data/v1_4_usability.json"
+OUT_MD = RESULTS / "reports/v1_4_usability_report.md"
 
 
 def resolve(fn: str) -> Path:

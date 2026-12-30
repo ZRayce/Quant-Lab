@@ -21,11 +21,11 @@
 5. **1-bit exclusion ablation (`v1.6-auto-525m-no1b`, `525.00 MiB`):**
    - Forbidding `iq1_s,iq1_m,q1_0` slightly lowered KLD (`0.4640 -> 0.4589`, **-1.11%**) and lifted top-token match (`70.000% -> 71.765%`), tying `v1.5-auto-525m` on the usability battery (`6/8`, `701.0` vs `701.3 MiB` RAM @ 4K) while scoring `11/20` vs `12/20` on the 20-prompt deep eval.
 
-![QuantLab v1.6 Extreme Curve and 13-Model 20-Prompt Eval](../results/quantlab_v1_6_extreme_curve.png)
+![QuantLab v1.6 Extreme Curve and 13-Model 20-Prompt Eval](../results/charts/quantlab_v1_6_extreme_curve.png)
 
 ## 2. All 7 v1.6 Models: Quality, Problem Solving & Paired CPU Speed
 
-Raw data: [v1_6_kld_summary.csv](../results/v1_6_kld_summary.csv), [v1_6_problem_solving_report.md](../results/v1_6_problem_solving_report.md), [v1_6_deep_eval_report.md](../results/v1_6_deep_eval_report.md), [v1_6_benchmarks_cpu.csv](../results/v1_6_benchmarks_cpu.csv). Paired `Mean PPL(base)` = `9.048500 +/- 1.165730`.
+Raw data: [v1_6_kld_summary.csv](../results/data/v1_6_kld_summary.csv), [v1_6_problem_solving_report.md](../results/reports/v1_6_problem_solving_report.md), [v1_6_deep_eval_report.md](../results/reports/v1_6_deep_eval_report.md), [v1_6_benchmarks_cpu.csv](../results/data/v1_6_benchmarks_cpu.csv). Paired `Mean PPL(base)` = `9.048500 +/- 1.165730`.
 
 | Model | Size (MiB) | Shrink vs F16 | BPW | PPL | Mean KLD | Same Top | PS (/8) | Deep (/20) | Paired v1.6 `tg128` | Status |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
@@ -41,9 +41,9 @@ Note on `v1.6-auto-650m`: it scored `4/8` on the small 8-task suite (proving why
 
 Note on background load variance: wide `llama-bench` error bars (`+/- 3.17` to `3.65 tok/s` on `400m`, `460m`, `525m-no1b`) reflect active Windows background memory pressure during the run (`761.0 MiB` free RAM at session start).
 
-## 3. Real-World Usability Battery (`results/v1_6_usability_battery_report.md`)
+## 3. Real-World Usability Battery (`results/reports/v1_6_usability_battery_report.md`)
 
-![QuantLab v1.6 Real-World Usability Battery](../results/quantlab_v1_6_usability_battery.png)
+![QuantLab v1.6 Real-World Usability Battery](../results/charts/quantlab_v1_6_usability_battery.png)
 
 | Model | Size (MiB) | Peak RAM `-c 512` | Peak RAM `-c 4096 q8_0` | Battery (/8) | Exec Python (/3) |
 | --- | ---: | ---: | ---: | ---: | :---: |

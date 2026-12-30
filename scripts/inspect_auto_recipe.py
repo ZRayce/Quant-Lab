@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 LOGS = ROOT / "results" / "v1_5_build_logs"
-OUT_MD = ROOT / "results" / "v1_5_auto_recipes.md"
+OUT_MD = ROOT / "results" / "reports/v1_5_auto_recipes.md"
 
 LINE_RE = re.compile(
     r"target_bpw_type:\s+(\S+)\s+[^\t]*\t\s*(\S+),\s+([\d.]+)\s+bpw,\s*error:\s*([\d.]+)"

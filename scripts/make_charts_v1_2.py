@@ -1,7 +1,7 @@
 """Generate QuantLab v1.2 compression-cliff and problem-solving charts (matplotlib).
 
-Reads strictly from results/kld_summary_v1_1.csv, results/kld_summary_v1_2.csv,
-results/problem_solving_results.json, results/benchmarks_cpu_v1_2.csv, and
+Reads strictly from results/data/kld_summary_v1_1.csv, results/data/kld_summary_v1_2.csv,
+results/data/problem_solving_results.json, results/data/benchmarks_cpu_v1_2.csv, and
 metadata/MANIFEST.json.
 """
 
@@ -184,14 +184,14 @@ def make_cliff_chart(rows: list[dict]) -> Path:
         color=C_SLATE,
     )
     plt.tight_layout(rect=[0, 0.04, 1, 0.89])
-    out = RESULTS / "quantlab_v1_2_compression_cliff.png"
+    out = RESULTS / "charts/quantlab_v1_2_compression_cliff.png"
     fig.savefig(out, dpi=150)
     plt.close(fig)
     return out
 
 
 def make_ps_and_speed_chart() -> Path:
-    ps_data = json.loads((RESULTS / "problem_solving_results.json").read_text(encoding="utf-8"))
+    ps_data = json.loads((RESULTS / "data/problem_solving_results.json").read_text(encoding="utf-8"))
     models = ps_data["models"]
     probs = [
         ("word_problem_rates", "Rates $20"),
@@ -266,7 +266,7 @@ def make_ps_and_speed_chart() -> Path:
 
     # Right: Paired v1.2 CPU speed (tg128)
     ax = axes[1]
-    bench_csv = RESULTS / "benchmarks_cpu_v1_2.csv"
+    bench_csv = RESULTS / "data/benchmarks_cpu_v1_2.csv"
     with bench_csv.open("r", encoding="utf-8", newline="") as f:
         brows = list(csv.DictReader(f))
     labels = [f"{r['quant_format']}\n({float(r['file_size_mib']):.0f} MiB)" for r in brows]
@@ -299,7 +299,7 @@ def make_ps_and_speed_chart() -> Path:
     )
 
     plt.tight_layout(rect=[0, 0.08, 1, 0.91])
-    out = RESULTS / "quantlab_v1_2_problem_solving.png"
+    out = RESULTS / "charts/quantlab_v1_2_problem_solving.png"
     fig.savefig(out, dpi=150)
     plt.close(fig)
     return out

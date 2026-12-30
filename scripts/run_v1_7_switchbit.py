@@ -41,9 +41,9 @@ IM_V13 = MODELS / "qwen-1.5b-imatrix-v1.3.gguf"
 EVAL_CORPUS = DATA / "eval_corpus.txt"
 BASE_KLD = RESULTS / "f16_base.kld"
 
-KLD_CSV = RESULTS / "v1_7_kld_summary.csv"
-PS_JSON = RESULTS / "v1_7_problem_solving.json"
-PS_MD = RESULTS / "v1_7_problem_solving_report.md"
+KLD_CSV = RESULTS / "data/v1_7_kld_summary.csv"
+PS_JSON = RESULTS / "data/v1_7_problem_solving.json"
+PS_MD = RESULTS / "reports/v1_7_problem_solving_report.md"
 
 
 def find_bin(name: str) -> str:

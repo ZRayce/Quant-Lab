@@ -42,8 +42,8 @@ ONPOLICY_TXT = DATA / "calib_onpolicy_v1_7.txt"
 ONPOLICY_IM = MODELS / "qwen-1.5b-imatrix-onpolicy-v2.0.gguf"
 HOLDOUT_TXT = DATA / "eval_holdout_wikitext_v1_9.txt"
 HOLDOUT_KLD = DATA / "f16_holdout_c6.kld"
-V19_CSV = RESULTS / "v1_9_holdout_6chunk.csv"
-OUT_CSV = RESULTS / "v2_0_onpolicy_holdout_6chunk.csv"
+V19_CSV = RESULTS / "data/v1_9_holdout_6chunk.csv"
+OUT_CSV = RESULTS / "data/v2_0_onpolicy_holdout_6chunk.csv"
 
 JOBS = [
     ("v2.0-onpolicy-sel-485m", "qwen-1.5b-v2.0-onpolicy-sel-485m.gguf", "v1_8_sel_485m.txt", "v1.8-sel-485m"),

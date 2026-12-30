@@ -26,7 +26,7 @@ $$
 h = \operatorname{SiLU}(W_{\text{gate}} x) \odot (W_{\text{up}} x), \qquad y = W_{\text{down}} h
 $$
 
-- `ffn_gate` and `ffn_up` read the **exact same input vector `x`**, so `llama-imatrix` records **identical activation statistics** for both tensors (verified in [results/imatrix_v1_3_stats.txt](results/imatrix_v1_3_stats.txt): `blk.1` Kurt `321.6134`, `L2 61.0214` for both; `blk.9` Kurt `167.3638`, `L2 2.0880` for both).
+- `ffn_gate` and `ffn_up` read the **exact same input vector `x`**, so `llama-imatrix` records **identical activation statistics** for both tensors (verified in [results/reports/imatrix_v1_3_stats.txt](results/reports/imatrix_v1_3_stats.txt): `blk.1` Kurt `321.6134`, `L2 61.0214` for both; `blk.9` Kurt `167.3638`, `L2 2.0880` for both).
 - Across **10 out of 10** `llama-quantize --target-size` builds from `400 MiB` to `650 MiB` (`280` SwiGLU layer pairs), **`0` layers gave `ffn_gate > ffn_up`**. Every build starved `ffn_gate` roughly `0.24` to `0.60` BPW below `ffn_up`.
 - At `>= iq2_xxs` (2.06 BPW+), `ffn_gate` retains enough resolution to preserve `SiLU()` gating decisions, so swapping `ffn_gate <-> ffn_up` becomes mixed or even **worse** (`+5.11%` at `525m-no1b`, `+11.71%` at `560m`).
 - Once `ffn_gate` drops to **`iq1_s` (1.56 BPW)**, coarse rounding near zero flips the nonlinear `SiLU()` gate on/off across channels. Swapping `iq1_s` onto `ffn_up` keeps the error strictly linear, where `SiLU(W_gate x) ≈ 0` masks it.
@@ -35,9 +35,9 @@ $$
 
 ## 3. Flagship Proof: Surgical sGPSQ Beats BOTH Default AND Full Swap (`+0` B)
 
-![QuantLab v1.8 Surgical GPSQ Phase Transition](results/quantlab_v1_8_phase_transition.png)
+![QuantLab v1.8 Surgical GPSQ Phase Transition](results/charts/quantlab_v1_8_phase_transition.png)
 
-Independent 4-chunk WikiText-2 verification (`1,020` scored tokens, paired F16 base PPL `9.193442`). Raw CSVs: [results/v1_7_gpsq_4chunk_verify.csv](results/v1_7_gpsq_4chunk_verify.csv) and [results/v1_8_4chunk_verify.csv](results/v1_8_4chunk_verify.csv).
+Independent 4-chunk WikiText-2 verification (`1,020` scored tokens, paired F16 base PPL `9.193442`). Raw CSVs: [results/data/v1_7_gpsq_4chunk_verify.csv](results/data/v1_7_gpsq_4chunk_verify.csv) and [results/data/v1_8_4chunk_verify.csv](results/data/v1_8_4chunk_verify.csv).
 
 ### A) 484.99 MiB (`508,552,800` B, `83.6%` shrink / `6.08x` smaller, `bytes_diff = +0`)
 
@@ -47,7 +47,7 @@ Independent 4-chunk WikiText-2 verification (`1,020` scored tokens, paired F16 b
 | `v1.7-inv-auto-485m` (full swap) | 28 / 28 | 18.21 | 0.6753 +/- 0.0248 (-1.76%) | 65.686% | 1/8 | 7/20 | 4/8 | 660.6 MiB |
 | **`v1.8-sel-485m` (surgical `iq1_s`)** | **4 / 28** | **16.59 (-10.79%)** | **0.6112 +/- 0.0230 (-11.10%, z = -2.24)** | **65.490%** | **1/8** | **9/20 (2.25x)** | **6/8** | **660.1 MiB** |
 
-`v1.8-sel-485m` beat even the full 28-pair swap by **`-9.51%` KLD (`z = -1.90`)** and **`-8.88%` PPL**, and passed **6/8** real-world usability checks ([results/v1_8_battery_report.md](results/v1_8_battery_report.md)): `multiturn_memory`, `tool_call_schema`, `sys_prompt_bullets`, **`exec_code_dedupe` (3/3 AST unit tests)**, `stability_no_loops` (`uniq_4gram = 1.000`, `133` words), and `long_ctx_3fact_rag` (`3/3` hits: `Osaka, 7, Elena` at `1,554` prompt tokens). It matched `v1.8-inv-auto-650m` (`6/8`, `951.0 MiB` RAM) while being **`165.01 MiB` smaller on disk and `290.9 MiB` lighter in RAM**.
+`v1.8-sel-485m` beat even the full 28-pair swap by **`-9.51%` KLD (`z = -1.90`)** and **`-8.88%` PPL**, and passed **6/8** real-world usability checks ([results/reports/v1_8_battery_report.md](results/reports/v1_8_battery_report.md)): `multiturn_memory`, `tool_call_schema`, `sys_prompt_bullets`, **`exec_code_dedupe` (3/3 AST unit tests)**, `stability_no_loops` (`uniq_4gram = 1.000`, `133` words), and `long_ctx_3fact_rag` (`3/3` hits: `Osaka, 7, Elena` at `1,554` prompt tokens). It matched `v1.8-inv-auto-650m` (`6/8`, `951.0 MiB` RAM) while being **`165.01 MiB` smaller on disk and `290.9 MiB` lighter in RAM**.
 
 ### B) 524.99 MiB (`550,491,744` B, `bytes_diff = +0`)
 
@@ -87,9 +87,9 @@ Also verified in the 3-way exact-byte control at `498,445,920 B` (`475.36 MiB`):
 
 ## 5. Out-of-Sample Held-Out Replication (v1.9, 1,530 Unseen Tokens)
 
-To rule out overfitting to WikiText-2 `chunks 0..3`, QuantLab v1.9 tested **16 models** on a **strictly disjoint held-out slice** ([data/eval_holdout_wikitext_v1_9.txt](data/eval_holdout_wikitext_v1_9.txt), bytes `250,249..370,533` of `eval_corpus.txt`, verified zero overlap with `chunks 0..3` and `calib_wiki_train.txt`, paired F16 base PPL `8.3423`, CSV: [results/v1_9_holdout_6chunk.csv](results/v1_9_holdout_6chunk.csv)).
+To rule out overfitting to WikiText-2 `chunks 0..3`, QuantLab v1.9 tested **16 models** on a **strictly disjoint held-out slice** ([data/eval_holdout_wikitext_v1_9.txt](data/eval_holdout_wikitext_v1_9.txt), bytes `250,249..370,533` of `eval_corpus.txt`, verified zero overlap with `chunks 0..3` and `calib_wiki_train.txt`, paired F16 base PPL `8.3423`, CSV: [results/data/v1_9_holdout_6chunk.csv](results/data/v1_9_holdout_6chunk.csv)).
 
-![QuantLab v1.9 Out-of-Sample Proof](results/quantlab_v1_9_holdout_proof.png)
+![QuantLab v1.9 Out-of-Sample Proof](results/charts/quantlab_v1_9_holdout_proof.png)
 
 | Budget | `iq1_s` on `ffn_gate` | Default KLD | Full Swap KLD (vs Default) | Surgical sGPSQ KLD (vs Default) | Ban 1-bit (`+6 KiB`) KLD |
 | ---: | :---: | ---: | ---: | ---: | ---: |
@@ -111,7 +111,7 @@ To rule out overfitting to WikiText-2 `chunks 0..3`, QuantLab v1.9 tested **16 m
 
 ## 6. How Low & How Well: The True Capability Floor (`650 MiB -> 335 MiB`)
 
-![QuantLab v1.8 Sub-400 MiB Frontier](results/quantlab_v1_8_sub400_frontier.png)
+![QuantLab v1.8 Sub-400 MiB Frontier](results/charts/quantlab_v1_8_sub400_frontier.png)
 
 | Model | Size (MiB) | Shrink vs F16 | 4c PPL | 4c KLD | Top-1 | RAM @ 4K `q8_0` | Deep (`/20`) | Battery (`/8`) | Real-World Verdict |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | :---: | :---: | --- |
@@ -147,9 +147,9 @@ llama-quantize.exe --imatrix models\qwen-1.5b-imatrix-v1.3.gguf --tensor-type-fi
 
 ## 8. Capstone v2.0 Check: On-Policy Self-Calibration & Final Status
 
-QuantLab v2.0 tested whether replacing our leak-free `v1.3` multi-domain `imatrix` with `qwen-1.5b-imatrix-onpolicy-v2.0.gguf` (`24` disjoint `Q8_0` proxy responses + WikiText-2 train prose, `20` chunks on F16) improves surgical sGPSQ at exact zero byte difference (`bytes_diff = +0`, `1,530` held-out tokens; CSV: [results/v2_0_onpolicy_holdout_6chunk.csv](results/v2_0_onpolicy_holdout_6chunk.csv)):
+QuantLab v2.0 tested whether replacing our leak-free `v1.3` multi-domain `imatrix` with `qwen-1.5b-imatrix-onpolicy-v2.0.gguf` (`24` disjoint `Q8_0` proxy responses + WikiText-2 train prose, `20` chunks on F16) improves surgical sGPSQ at exact zero byte difference (`bytes_diff = +0`, `1,530` held-out tokens; CSV: [results/data/v2_0_onpolicy_holdout_6chunk.csv](results/data/v2_0_onpolicy_holdout_6chunk.csv)):
 
-![QuantLab v2.0 Capstone](results/quantlab_v2_0_capstone.png)
+![QuantLab v2.0 Capstone](results/charts/quantlab_v2_0_capstone.png)
 
 - `484.99 MiB`: KLD `0.7196 -> 0.7146` (`-0.69%`, `z = -0.15`), deep `9/20 -> 7/20`, battery `6/8 -> 5/8` (`clamp` 4/4, `3/3` RAG).
 - `435.00 MiB`: KLD `1.2936 -> 1.2947` (`+0.08%`, `z = +0.02`), deep `4/20 -> 6/20`, battery `1/8 -> 2/8`.

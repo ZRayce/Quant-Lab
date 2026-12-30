@@ -60,8 +60,8 @@ def main() -> None:
         "threads": 4, "ctx_size": 512, "max_tokens": 128,
         "models": evaluated,
     }
-    out_json = ROOT / "results" / "v1_3_smoke_test.json"
-    out_md = ROOT / "results" / "v1_3_smoke_test_report.md"
+    out_json = ROOT / "results" / "data/v1_3_smoke_test.json"
+    out_md = ROOT / "results" / "reports/v1_3_smoke_test_report.md"
     out_json.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
     lines = [

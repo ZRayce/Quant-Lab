@@ -18,7 +18,7 @@ MODELS_DIR = ROOT / "models"
 RESULTS_DIR = ROOT / "results"
 BASE = MODELS_DIR / "Qwen2.5-1.5B-Instruct-f16.gguf"
 IMATRIX = MODELS_DIR / "qwen-1.5b-imatrix.gguf"
-OUT_CSV = RESULTS_DIR / "quantize_v1_2_log.csv"
+OUT_CSV = RESULTS_DIR / "data/quantize_v1_2_log.csv"
 
 
 def find_quantize() -> str:
