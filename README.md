@@ -196,5 +196,24 @@ powershell -ExecutionPolicy Bypass -File scripts/publish_hf.ps1
 - `results/`: Raw CSV/JSON/Markdown reports and all `23` tracked PNG charts (`.kld` logits excluded via `.gitignore`).
 - `models/`, `models_archive/`, and `data/`: Local-only weights, archive copies, and calibration/eval datasets (gitignored).
 
+## Conclusion (`v1.0` to `v2.0`, Explained Simply)
+
+Imagine a giant **`2,950`-page storybook** that teaches your laptop how to chat, do math, and fix code. On a normal 8 GB laptop, that giant book is way too heavy to carry around with a browser open.
+
+So across **10 rounds (`v1.0` to `v2.0`)** and **87 saved book copies**, we tried shrinking that book smaller and smaller without losing the story. Here is what we actually learned:
+
+1. **You can shrink it a lot, if you shrink the smart way.** Just squeezing every page equally makes the story blurry fast. Studying which pages matter most first (`imatrix`) and protecting the important pages kept almost all the smarts at **`643 MiB` (`7/8` real-world checks, `14/20` exam)** instead of `2,950 MiB`.
+2. **One tiny mistake was hurting small books for free.** Inside the model's thinking blocks, a faucet handle (`ffn_gate`) turns information on or off, and a straight pipe (`ffn_up`) just carries it. Because both see the same input, `llama.cpp`'s auto-tuner starved the handle down to tiny `1.56-bit` (`iq1_s`) pieces. **Moving just those tiny `iq1_s` handles onto the pipe (zero extra bytes!)** kept our **`485 MiB` book (`6x` smaller!)** smart enough to pass **`6/8` real-world checks and `9/20` exam questions** (`2.25x` better than default `4/20`).
+3. **Do not overdo a good trick.** Flipping *every* handle and pipe pair hurt bigger books (`+17%` worse at `560 MiB`, `+9.6%` worse at `525 MiB`) when we checked on brand-new unseen text (`1,530` tokens). Only fix the tiny `iq1_s` handles.
+4. **There is a real floor, and we found it.**
+   - **`940 MiB` (`Q4_K_M-imatrix`):** gets almost everything right (`8/8` checks).
+   - **`643 MiB` (`v1.4-IQ3_M-embiq3xxs`):** best everyday tiny helper (`7/8` checks, `< 900 MiB` RAM).
+   - **`485 MiB` (`v1.8-sel-485m`):** smallest book you should actually chat with (`6/8` checks, `660 MiB` RAM).
+   - **`400 MiB` (`v1.8-inv-auto-400m`):** still remembers facts hidden in long notes, but stumbles on math and code.
+   - **`335 MiB` (`v1.8-floor-335m`):** completely garbled (`PPL 2,175`). That is the bottom of the cliff.
+5. **Knowing when to stop matters too.** In `v2.0`, teaching the model from its own `Q8_0` answers tied our `v1.3` study guide on unseen text, telling us we had already hit the practical ceiling for this `1.5B` model on this laptop.
+
+**The big lesson in one sentence:** Making AI smaller is not about chopping pages blindly. It is about saving your sharpness for the parts that actually flip decisions, checking real answers instead of trusting one number, keeping your mistakes honest, and knowing exactly where the floor is.
+
 ## License
 Code, scripts, and documentation are released under the [MIT License](LICENSE). Quantized `Qwen2.5-1.5B-Instruct` GGUF weights inherit the upstream Apache 2.0 License from `Qwen/Qwen2.5-1.5B-Instruct`.
