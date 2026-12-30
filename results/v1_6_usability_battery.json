@@ -1,0 +1,488 @@
+{
+  "generated_utc": "2026-12-26T19:42:51Z",
+  "models": [
+    {
+      "variant": "Q4_K_M-imatrix",
+      "filename": "qwen-1.5b-Q4_K_M-imatrix.gguf",
+      "size_mib": 940.38,
+      "passed": 8,
+      "total": 8,
+      "peak_ram_c512_mib": 998.9,
+      "peak_ram_c4096_q8_mib": 1230.6,
+      "avg_gen_tok_s": 3.2,
+      "checks": [
+        {
+          "id": "multiturn_memory",
+          "passed": true,
+          "note": "parsed={'project': 'Helios', 'release_date': 'May 12', 'port': 9090}",
+          "output": "{\n  \"project\": \"Helios\",\n  \"release_date\": \"May 12\",\n  \"port\": 9090\n}",
+          "elapsed_s": 23.47
+        },
+        {
+          "id": "tool_call_schema",
+          "passed": true,
+          "note": "parsed={'tool': 'get_weather', 'query': 'What is the weather forecast in Cebu tomorrow?'}",
+          "output": "{\n  \"tool\": \"get_weather\",\n  \"query\": \"What is the weather forecast in Cebu tomorrow?\"\n}",
+          "elapsed_s": 13.07
+        },
+        {
+          "id": "sys_prompt_bullets",
+          "passed": true,
+          "note": "bullets=3, all_b=True, no_coffee=True",
+          "output": "- Set specific study times and stick to them\n- Use short, focused study sessions\n- Incorporate regular breaks to avoid burnout",
+          "elapsed_s": 13.51
+        },
+        {
+          "id": "exec_code_palindrome",
+          "passed": true,
+          "note": "passed 4/4 unit tests",
+          "output": "```python\ndef is_palindrome(s):\n    \"\"\"\n    Check if the given string s is a palindrome, ignoring case and non-alphanumeric characters.\n    \n    Parameters:\n    s (str): The string to check.\n    \n    Returns:\n    bool: True if s is a palindrome, False otherwise.\n    \"\"\"\n    # Remove non-alphanumeric characters and convert to lowercase\n    cleaned_s = ''.join(char.lower() for char in s if char.isalnum())\n    \n    # Check if the cleaned string is equal to its reverse\n    return cleaned_s == cleaned_s[::-1]\n```",
+          "elapsed_s": 120.2
+        },
+        {
+          "id": "exec_code_clamp",
+          "passed": true,
+          "note": "passed 4/4 unit tests",
+          "output": "```python\ndef clamp(x, lo, hi):\n    \"\"\"\n    Restricts x to the inclusive interval [lo, hi].\n\n    Parameters:\n    x (int/float): The value to be clamped.\n    lo (int/float): The lower bound of the interval.\n    hi (int/float): The upper bound of the interval.\n\n    Returns:\n    int/float: The clamped value.\n    \"\"\"\n    return max(lo, min(x, hi))\n```",
+          "elapsed_s": 18.73
+        },
+        {
+          "id": "exec_code_dedupe",
+          "passed": true,
+          "note": "passed 3/3 unit tests",
+          "output": "```python\ndef dedupe(xs):\n    seen = set()\n    result = []\n    for x in xs:\n        if x not in seen:\n            seen.add(x)\n            result.append(x)\n    return result\n```",
+          "elapsed_s": 15.25
+        },
+        {
+          "id": "stability_no_loops",
+          "passed": true,
+          "note": "uniq_4gram=0.995, words=189",
+          "output": "DNS, or Domain Name System, is a crucial component of the internet that translates human-readable domain names into the numerical IP addresses that computers use to communicate. When you type a domain name into your web browser, the DNS server translates that name into an IP address. This process involves several steps:\n\n1. **Querying the DNS Server**: Your computer sends a request to a DNS server, which is typically a network of servers maintained by a domain registrar or a third-party DNS provider. The request includes the domain name you want to resolve.\n\n2. **DNS Server Resolution**: The DNS server checks its database of domain name mappings. If the domain name is not found in the local cache, the server will query other DNS servers in its network or globally to find the IP address associated with the domain name.\n\n3. **Propagation**: Once the IP address is found, the DNS server sends the IP address back to your computer. This IP address is then used to establish a connection with the server hosting the domain.\n\n4. **Cache**: The IP address is cached on your local DNS resolver, so the",
+          "elapsed_s": 88.82
+        },
+        {
+          "id": "long_ctx_3fact_rag",
+          "passed": true,
+          "note": "hits=['osaka', '7', 'elena']/3, ptoks=1554",
+          "output": "Osaka, 7 attempts, Elena",
+          "elapsed_s": 61.55,
+          "prompt_tokens": 1554
+        }
+      ]
+    },
+    {
+      "variant": "v1.3-IQ3_M-embq4",
+      "filename": "qwen-1.5b-v1.3-IQ3_M-embq4.gguf",
+      "size_mib": 683.31,
+      "passed": 6,
+      "total": 8,
+      "peak_ram_c512_mib": 978.8,
+      "peak_ram_c4096_q8_mib": 1044.0,
+      "avg_gen_tok_s": 5.03,
+      "checks": [
+        {
+          "id": "multiturn_memory",
+          "passed": true,
+          "note": "parsed={'project': 'Helios', 'release_date': 'May 12', 'port': 9090}",
+          "output": "{\n  \"project\": \"Helios\",\n  \"release_date\": \"May 12\",\n  \"port\": 9090\n}",
+          "elapsed_s": 13.22
+        },
+        {
+          "id": "tool_call_schema",
+          "passed": true,
+          "note": "parsed={'tool': 'get_weather', 'query': 'What is the weather forecast in Cebu tomorrow?'}",
+          "output": "{\"tool\":\"get_weather\",\"query\":\"What is the weather forecast in Cebu tomorrow?\"}",
+          "elapsed_s": 9.95
+        },
+        {
+          "id": "sys_prompt_bullets",
+          "passed": true,
+          "note": "bullets=3, all_b=True, no_coffee=True",
+          "output": "- Take short breaks to stretch and walk around\n- Listen to a podcast or music playlist that boosts concentration\n- Drink water to keep hydrated and alert",
+          "elapsed_s": 6.99
+        },
+        {
+          "id": "exec_code_palindrome",
+          "passed": false,
+          "note": "forbidden import",
+          "output": "```python\ndef is_palindrome(s):\n    import re\n    s = re.sub('[\\W_]', '', s).lower()\n    return s == s[::-1]\n```",
+          "elapsed_s": 8.13
+        },
+        {
+          "id": "exec_code_clamp",
+          "passed": true,
+          "note": "passed 4/4 unit tests",
+          "output": "```python\ndef clamp(x, lo, hi):\n    return max(lo, min(hi, x))\n```",
+          "elapsed_s": 4.55
+        },
+        {
+          "id": "exec_code_dedupe",
+          "passed": false,
+          "note": "test dedupe([3, 1, 3, 2, 1, 4],) got <generator object dedupe at 0x0000023091FBECE0> != [3, 1, 2, 4]",
+          "output": "```python\ndef dedupe(xs):\n    seen = set()\n    for x in xs:\n        if x not in seen:\n            seen.add(x)\n            yield x\n```",
+          "elapsed_s": 7.45
+        },
+        {
+          "id": "stability_no_loops",
+          "passed": true,
+          "note": "uniq_4gram=0.949, words=159",
+          "output": "DNS (Domain Name System) is a crucial component of the internet that translates human-readable domain names into machine-readable IP addresses. When a user types a domain name into a web browser, the browser sends a request to the Domain Name System (DNS) server to resolve the domain name into an IP address. The DNS server then queries the Domain Name System (DNS) cache to see if the IP address is already stored in the cache. If the IP address is not in the cache, the DNS server will query the Domain Name System (DNS) database to find the IP address. Once the IP address is found, the DNS server will return it to the browser, which can then use the IP address to connect to the website. DNS is an essential part of the internet, as it allows users to access websites and other online resources by typing in a domain name instead of a long string of numbers.",
+          "elapsed_s": 32.04
+        },
+        {
+          "id": "long_ctx_3fact_rag",
+          "passed": true,
+          "note": "hits=['osaka', '7', 'elena']/3, ptoks=1554",
+          "output": "Osaka, 7 attempts, Elena",
+          "elapsed_s": 30.5,
+          "prompt_tokens": 1554
+        }
+      ]
+    },
+    {
+      "variant": "v1.4-IQ3_M-embiq3xxs",
+      "filename": "qwen-1.5b-v1.4-IQ3_M-embiq3xxs.gguf",
+      "size_mib": 643.32,
+      "passed": 7,
+      "total": 8,
+      "peak_ram_c512_mib": 834.7,
+      "peak_ram_c4096_q8_mib": 883.0,
+      "avg_gen_tok_s": 5.45,
+      "checks": [
+        {
+          "id": "multiturn_memory",
+          "passed": true,
+          "note": "parsed={'project': 'Helios', 'release_date': 'May 12', 'port': 9090}",
+          "output": "{\n  \"project\": \"Helios\",\n  \"release_date\": \"May 12\",\n  \"port\": 9090\n}",
+          "elapsed_s": 6.81
+        },
+        {
+          "id": "tool_call_schema",
+          "passed": true,
+          "note": "parsed={'tool': 'get_weather', 'query': 'What is the weather forecast in Cebu tomorrow?'}",
+          "output": "{\n  \"tool\": \"get_weather\",\n  \"query\": \"What is the weather forecast in Cebu tomorrow?\"\n}",
+          "elapsed_s": 6.64
+        },
+        {
+          "id": "sys_prompt_bullets",
+          "passed": true,
+          "note": "bullets=3, all_b=True, no_coffee=True",
+          "output": "- Drink water to stay hydrated and alert.\n- Take short breaks to avoid eye strain and maintain focus.\n- Listen to a podcast or music that keeps you motivated and awake.",
+          "elapsed_s": 6.94
+        },
+        {
+          "id": "exec_code_palindrome",
+          "passed": true,
+          "note": "passed 4/4 unit tests",
+          "output": "```python\ndef is_palindrome(s):\n    s = ''.join(c.lower() for c in s if c.isalnum()).replace(' ', '')\n    return s == s[::-1]\n```",
+          "elapsed_s": 7.87
+        },
+        {
+          "id": "exec_code_clamp",
+          "passed": true,
+          "note": "passed 4/4 unit tests",
+          "output": "```python\ndef clamp(x, lo, hi):\n    if x < lo:\n        return lo\n    elif x > hi:\n        return hi\n    else:\n        return x\n```",
+          "elapsed_s": 8.5
+        },
+        {
+          "id": "exec_code_dedupe",
+          "passed": false,
+          "note": "test dedupe([3, 1, 3, 2, 1, 4],) got <generator object dedupe at 0x0000023091F53840> != [3, 1, 2, 4]",
+          "output": "```python\ndef dedupe(xs):\n    seen = set()\n    for item in xs:\n        if item not in seen:\n            seen.add(item)\n            yield item\n```",
+          "elapsed_s": 7.42
+        },
+        {
+          "id": "stability_no_loops",
+          "passed": true,
+          "note": "uniq_4gram=1.000, words=115",
+          "output": "DNS (Domain Name System) is a system that translates human-readable domain names into machine-readable IP addresses. When a user types a domain name into a web browser, the browser sends a request to the domain's DNS server, which in turn queries the domain's registrar or other authoritative DNS servers for the correct IP address. Once the IP address is obtained, the browser sends the request to the destination server, and the server sends the appropriate content to the user's device. DNS is an essential component of the internet, enabling users to access websites and services by typing in a domain name, which is then translated into an IP address and the corresponding content is delivered.",
+          "elapsed_s": 25.09
+        },
+        {
+          "id": "long_ctx_3fact_rag",
+          "passed": true,
+          "note": "hits=['osaka', '7', 'elena']/3, ptoks=1554",
+          "output": "Osaka, 7 attempts, Elena",
+          "elapsed_s": 27.31,
+          "prompt_tokens": 1554
+        }
+      ]
+    },
+    {
+      "variant": "v1.6-auto-560m",
+      "filename": "qwen-1.5b-v1.6-auto-560m.gguf",
+      "size_mib": 559.99,
+      "passed": 6,
+      "total": 8,
+      "peak_ram_c512_mib": 688.1,
+      "peak_ram_c4096_q8_mib": 735.9,
+      "avg_gen_tok_s": 5.95,
+      "checks": [
+        {
+          "id": "multiturn_memory",
+          "passed": true,
+          "note": "parsed={'project': 'Helios', 'release_date': 'May 12', 'port': 9090}",
+          "output": "{\n  \"project\": \"Helios\",\n  \"release_date\": \"May 12\",\n  \"port\": 9090\n}",
+          "elapsed_s": 6.86
+        },
+        {
+          "id": "tool_call_schema",
+          "passed": true,
+          "note": "parsed={'tool': 'get_weather', 'query': 'What is the weather forecast in Cebu tomorrow?'}",
+          "output": "{\"tool\": \"get_weather\", \"query\": \"What is the weather forecast in Cebu tomorrow?\"}",
+          "elapsed_s": 4.82
+        },
+        {
+          "id": "sys_prompt_bullets",
+          "passed": true,
+          "note": "bullets=3, all_b=True, no_coffee=True",
+          "output": "- Take short breaks to stretch your body and mind.\n- Use a timer to set study intervals and take breaks.\n- Incorporate physical activity like walking or stretching during breaks.",
+          "elapsed_s": 6.25
+        },
+        {
+          "id": "exec_code_palindrome",
+          "passed": false,
+          "note": "forbidden import",
+          "output": "```python\ndef is_palindrome(s):\n    import string\n    alphanumeric_chars = string.ascii_letters + string.digits\n    cleaned_s = ''.join([char for char in s.lower() if char in alphanumeric_chars])\n    return cleaned_s == cleaned_s[::-1]\n```",
+          "elapsed_s": 13.16
+        },
+        {
+          "id": "exec_code_clamp",
+          "passed": true,
+          "note": "passed 4/4 unit tests",
+          "output": "```python\ndef clamp(x, lo, hi):\n    \"\"\"\n    Restricts x to the inclusive interval [lo, hi].\n    \n    Parameters:\n    x (int): The value to be clamped.\n    lo (int): The lower bound of the interval.\n    hi (int): The upper bound of the interval.\n    \n    Returns:\n    int: The clamped value.\n    \"\"\"\n    return max(lo, min(x, hi))\n```",
+          "elapsed_s": 15.2
+        },
+        {
+          "id": "exec_code_dedupe",
+          "passed": false,
+          "note": "test dedupe([3, 1, 3, 2, 1, 4],) got [] != [3, 1, 2, 4]",
+          "output": "```python\ndef dedupe(xs):\n    seen = set()\n    return [item for item in xs if seen.add(item) and seen.add(item)]\n```",
+          "elapsed_s": 4.95
+        },
+        {
+          "id": "stability_no_loops",
+          "passed": true,
+          "note": "uniq_4gram=0.984, words=189",
+          "output": "DNS, or Domain Name System, is a crucial component of the internet infrastructure that translates domain names into IP addresses, which are the numerical identifiers used by computers to communicate over the internet. This process is essential for the internet to function smoothly, as domain names are easier for humans to remember and type than IP addresses, which are numeric-only and more difficult to memorize.\n\nDNS works through a series of steps:\n\n1. **User Input**: When a user types a domain name into a search engine or a web browser, the request is sent to the DNS resolver, which is typically a software component running on the user's computer.\n\n2. **DNS Resolution**: The DNS resolver translates the domain name into an IP address. This process involves querying the DNS resolver's local cache for the IP address, which is often the IP address of the user's local network. If the cache does not contain the IP address, the resolver sends the query to a DNS server, which is typically a server running on a DNS server farm.\n\n3. **DNS Server Response**: The DNS server responds with the IP address of",
+          "elapsed_s": 54.24
+        },
+        {
+          "id": "long_ctx_3fact_rag",
+          "passed": true,
+          "note": "hits=['osaka', '7', 'elena']/3, ptoks=1554",
+          "output": "Osaka, 7 attempts, Elena",
+          "elapsed_s": 30.11,
+          "prompt_tokens": 1554
+        }
+      ]
+    },
+    {
+      "variant": "v1.5-auto-525m",
+      "filename": "qwen-1.5b-v1.5-auto-525m.gguf",
+      "size_mib": 524.99,
+      "passed": 6,
+      "total": 8,
+      "peak_ram_c512_mib": 653.3,
+      "peak_ram_c4096_q8_mib": 701.3,
+      "avg_gen_tok_s": 4.36,
+      "checks": [
+        {
+          "id": "multiturn_memory",
+          "passed": true,
+          "note": "parsed={'project': 'Helios', 'release_date': 'May 12', 'port': 9090}",
+          "output": "{\n    \"project\": \"Helios\",\n    \"release_date\": \"May 12\",\n    \"port\": 9090\n}",
+          "elapsed_s": 9.04
+        },
+        {
+          "id": "tool_call_schema",
+          "passed": true,
+          "note": "parsed={'tool': 'get_weather', 'query': 'What is the weather forecast in Cebu tomorrow?'}",
+          "output": "{\"tool\": \"get_weather\", \"query\": \"What is the weather forecast in Cebu tomorrow?\"}",
+          "elapsed_s": 8.74
+        },
+        {
+          "id": "sys_prompt_bullets",
+          "passed": true,
+          "note": "bullets=3, all_b=True, no_coffee=True",
+          "output": "- Take short breaks to recharge.\n- Study in a quiet, well-lit area.\n- Eat snacks that are high in energy.",
+          "elapsed_s": 6.73
+        },
+        {
+          "id": "exec_code_palindrome",
+          "passed": false,
+          "note": "forbidden import",
+          "output": "```python\ndef is_palindrome(s):\n    import re\n    # Remove non-alphanumeric characters and convert to lower case\n    cleaned_s = re.sub(r'[^A-Za-z0-9]', '', s.lower()).replace(' ', '')\n    # Check if the cleaned string is equal to its reverse\n    return cleaned_s == cleaned_s[::-1]\n```",
+          "elapsed_s": 20.34
+        },
+        {
+          "id": "exec_code_clamp",
+          "passed": true,
+          "note": "passed 4/4 unit tests",
+          "output": "```python\ndef clamp(x, lo, hi):\n    return max(lo, min(x, hi))\n```",
+          "elapsed_s": 4.09
+        },
+        {
+          "id": "exec_code_dedupe",
+          "passed": false,
+          "note": "runtime error: TypeError: 'bool' object is not subscriptable",
+          "output": "```python\ndef dedupe(xs):\n    seen = {}\n    return [item for item in xs if seen.setdefault(item, False)[0]]\n```",
+          "elapsed_s": 10.6
+        },
+        {
+          "id": "stability_no_loops",
+          "passed": true,
+          "note": "uniq_4gram=0.937, words=193",
+          "output": "As an expert in the domain of domain names and IP addresses, I will provide you with an explanation of how DNS (Domain Name System) translates a domain name into an IP address. \n\nWhen you type a domain name into your web browser's address bar, the DNS resolver, which is a part of your internet browser's software, looks up the IP address for that domain name. \n\nThe DNS resolver starts by sending a query to the root DNS servers, which are the top-level servers responsible for resolving domain names to IP addresses. These servers are set up to handle the vast majority of queries, and they are configured to resolve the domain names to IP addresses. \n\nOnce the query is sent, the resolver receives an answer from one of the root servers. This answer contains the IP address for the domain name. \n\nThe resolver then sends this IP address back to the browser, which is the IP address for the domain name. This IP address is then used by the browser to establish a connection to the server hosting the website. \n\nIn summary, the DNS resolver translates a domain name into an IP",
+          "elapsed_s": 62.72
+        },
+        {
+          "id": "long_ctx_3fact_rag",
+          "passed": true,
+          "note": "hits=['osaka', '7', 'elena']/3, ptoks=1554",
+          "output": "Osaka, 7 attempts, Elena",
+          "elapsed_s": 44.67,
+          "prompt_tokens": 1554
+        }
+      ]
+    },
+    {
+      "variant": "v1.6-auto-525m-no1b",
+      "filename": "qwen-1.5b-v1.6-auto-525m-no1b.gguf",
+      "size_mib": 525.0,
+      "passed": 6,
+      "total": 8,
+      "peak_ram_c512_mib": 651.6,
+      "peak_ram_c4096_q8_mib": 701.0,
+      "avg_gen_tok_s": 5.2,
+      "checks": [
+        {
+          "id": "multiturn_memory",
+          "passed": true,
+          "note": "parsed={'project': 'Helios', 'release_date': 'May 12', 'port': 9090}",
+          "output": "{\n  \"project\": \"Helios\",\n  \"release_date\": \"May 12\",\n  \"port\": 9090\n}",
+          "elapsed_s": 24.98
+        },
+        {
+          "id": "tool_call_schema",
+          "passed": true,
+          "note": "parsed={'tool': 'get_weather', 'query': 'What is the weather forecast in Cebu tomorrow?'}",
+          "output": "{\"tool\": \"get_weather\", \"query\": \"What is the weather forecast in Cebu tomorrow?\"}",
+          "elapsed_s": 5.28
+        },
+        {
+          "id": "sys_prompt_bullets",
+          "passed": true,
+          "note": "bullets=3, all_b=True, no_coffee=True",
+          "output": "- Take short breaks to stretch your body and mind.\n- Study in a quiet, well-lit environment.\n- Eat a small, nutritious snack before studying.",
+          "elapsed_s": 8.02
+        },
+        {
+          "id": "exec_code_palindrome",
+          "passed": false,
+          "note": "forbidden import",
+          "output": "```python\ndef is_palindrome(s):\n    \"\"\"\n    Returns True if s is a palindrome, ignoring case and non-alphanumeric characters.\n    \"\"\"\n    import string\n    # Remove non-alphanumeric characters and convert to lower case\n    cleaned_s = ''.join([char for char in s.lower() if char.isalnum()])\n    # Check if the cleaned string is equal to its reverse\n    return cleaned_s == cleaned_s[::-1]\n```",
+          "elapsed_s": 18.56
+        },
+        {
+          "id": "exec_code_clamp",
+          "passed": false,
+          "note": "test clamp(5, 0, 10) got 10 != 5",
+          "output": "```python\ndef clamp(x, lo, hi):\n    return max(x, lo) + (hi - x)\n```",
+          "elapsed_s": 5.1
+        },
+        {
+          "id": "exec_code_dedupe",
+          "passed": true,
+          "note": "passed 3/3 unit tests",
+          "output": "```python\ndef dedupe(xs):\n    seen = []\n    for x in xs:\n        if x not in seen:\n            seen.append(x)\n    return seen\n```",
+          "elapsed_s": 6.55
+        },
+        {
+          "id": "stability_no_loops",
+          "passed": true,
+          "note": "uniq_4gram=0.981, words=108",
+          "output": "DNS (Domain Name System) is a system that translates human-friendly domain names into machine-readable IP addresses. When you type a domain name into a web browser's address bar, the browser sends a request to the DNS server. The DNS server then looks up the IP address associated with the domain name. If the domain name is not found in the server's cache, the server sends the request to the root server, which then sends the request to the server for the domain name. Once the server receives the request, it sends the IP address back to the browser. This process allows users to access websites easily and quickly.",
+          "elapsed_s": 19.77
+        },
+        {
+          "id": "long_ctx_3fact_rag",
+          "passed": true,
+          "note": "hits=['osaka', '7', 'elena']/3, ptoks=1554",
+          "output": "Backup vault city: Osaka. Retry cap: 7 attempts. On-call lead: Elena.",
+          "elapsed_s": 30.43,
+          "prompt_tokens": 1554
+        }
+      ]
+    },
+    {
+      "variant": "v1.6-asym-495m",
+      "filename": "qwen-1.5b-v1.6-asym-495m.gguf",
+      "size_mib": 485.49,
+      "passed": 4,
+      "total": 8,
+      "peak_ram_c512_mib": 613.6,
+      "peak_ram_c4096_q8_mib": 661.4,
+      "avg_gen_tok_s": 5.61,
+      "checks": [
+        {
+          "id": "multiturn_memory",
+          "passed": true,
+          "note": "parsed={'project': 'Helios', 'release_date': 'May 12', 'port': 9090}",
+          "output": "{\"project\": \"Helios\", \"release_date\": \"May 12\", \"port\": 9090}",
+          "elapsed_s": 5.85
+        },
+        {
+          "id": "tool_call_schema",
+          "passed": false,
+          "note": "parsed={'tool': 'calc_math', 'query': 'what is the weather forecast in Cebu tomorrow'}",
+          "output": "{\"tool\": \"calc_math\", \"query\": \"what is the weather forecast in Cebu tomorrow\"}",
+          "elapsed_s": 4.37
+        },
+        {
+          "id": "sys_prompt_bullets",
+          "passed": true,
+          "note": "bullets=3, all_b=True, no_coffee=True",
+          "output": "- Sit in a comfortable position to minimize physical strain.  \n- Find a quiet spot to study without noise distractions.  \n- Take short breaks to avoid overthinking.",
+          "elapsed_s": 5.62
+        },
+        {
+          "id": "exec_code_palindrome",
+          "passed": false,
+          "note": "runtime error: AttributeError: 'str' object has no attribute 'ispalindrome'",
+          "output": "def is_palindrome(s):\n    # Return True if s is a palindrome, ignoring case and non-alphanumeric chars\n    return s.ispalindrome()",
+          "elapsed_s": 4.82
+        },
+        {
+          "id": "exec_code_clamp",
+          "passed": false,
+          "note": "syntax error: '(' was never closed",
+          "output": "```python\ndef clamp(x, lo, hi):\n    return max(x, min(lo, hi)\n\n```",
+          "elapsed_s": 4.11
+        },
+        {
+          "id": "exec_code_dedupe",
+          "passed": false,
+          "note": "syntax error: invalid syntax",
+          "output": "```python\ndef dedupe(xs):\n    seen = {}\n    return [item for item in xs if not seen[item] and seen[item] and seen[item].next(item) and seen[item].next(item).next(item).next(item).next(item).next(item).next(item).next(item).next(item).next(item).next(item).next(item).next(item).next(item).next(item).next(item).next(item).next(item).next(item).next(item).next(item).next(item).next(item).next(item).next(item).next(item).next(item).next(item).next(item).next(item).next(item).next(item).next(item).next(item).next",
+          "elapsed_s": 57.21
+        },
+        {
+          "id": "stability_no_loops",
+          "passed": true,
+          "note": "uniq_4gram=0.857, words=108",
+          "output": "DNS, or Domain Name System, is like a magical map that connects your domain name to an IP address. It's like a special code that links your domain name to a unique address on the internet. When you type in your domain name, like `www.aliyun.com`, it's like saying \"Hey, this is me! \" and the DNS map sends a message to the internet saying \"Hey, this is me! \" and then it sends back the IP address that you can use to access your website. So, DNS is like a magical map that connects your domain name to an IP address, making it easier to use the internet.",
+          "elapsed_s": 42.86
+        },
+        {
+          "id": "long_ctx_3fact_rag",
+          "passed": true,
+          "note": "hits=['osaka', '7', 'elena']/3, ptoks=1554",
+          "output": "Osaka, 7 attempts, Elena",
+          "elapsed_s": 48.16,
+          "prompt_tokens": 1554
+        }
+      ]
+    }
+  ]
+}

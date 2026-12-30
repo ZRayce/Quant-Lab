@@ -1,0 +1,468 @@
+{
+  "generated_utc": "2026-12-26T06:59:54Z",
+  "ctx_size": 512,
+  "models": [
+    {
+      "variant": "Q4_K_M-imatrix",
+      "filename": "qwen-1.5b-Q4_K_M-imatrix.gguf",
+      "size_mib": 940.38,
+      "holdout_passed": 5,
+      "holdout_total": 8,
+      "grammar_json_passed": true,
+      "grammar_json_note": "raw_no_fence=True, values={'item_count': 3, 'total_usd': 41, 'under_fifty': True}",
+      "grammar_json_raw": "{\n  \"item_count\": 3,\n  \"total_usd\": 41,\n  \"under_fifty\": true\n}",
+      "peak_working_set_mib": 1328.1,
+      "results": [
+        {
+          "prompt_id": "holdout_shopping",
+          "passed": false,
+          "note": "last=4 (want 13)",
+          "output": "Let's break down the problem step by step:\n\n1. Calculate the cost of the books:\n   - Sam buys 2 books at $14 each.\n   - Cost of books = 2 * $14 = $28\n\n2. Calculate the cost of the folders:\n   - Sam buys 3 folders at $3 each.\n   - Cost of folders = 3 * $3 = $9\n\n3. Calculate the total cost:\n   - Total cost = Cost of books + Cost of folders\n   - Total cost = $28 + $9 = $37\n\n4. Calculate the change:\n  ",
+          "elapsed_s": 22.53,
+          "gen_tok_s": 5.97
+        },
+        {
+          "prompt_id": "holdout_algebra",
+          "passed": true,
+          "note": "last=6 (want 6)",
+          "output": "To solve the equation \\(6k + 8 = 44\\) for \\(k\\), follow these steps:\n\n1. Subtract 8 from both sides of the equation to isolate the term with \\(k\\):\n   \\[\n   6k + 8 - 8 = 44 - 8\n   \\]\n   Simplifying this, we get:\n   \\[\n   6k = 36\n   \\]\n\n2. Divide both sides by 6 to solve for \\(k\\):\n   \\[\n   \\frac{6k}{6} = \\frac{36}{6}\n  ",
+          "elapsed_s": 29.08,
+          "gen_tok_s": 4.52
+        },
+        {
+          "prompt_id": "holdout_c_to_f",
+          "passed": false,
+          "note": "last=170 (want 86)",
+          "output": "170",
+          "elapsed_s": 2.16,
+          "gen_tok_s": 5.88
+        },
+        {
+          "prompt_id": "holdout_sequence",
+          "passed": true,
+          "note": "last=127 (want 127)",
+          "output": "The next number in the sequence 3, 7, 15, 31, 63, ? is 127.",
+          "elapsed_s": 6.4,
+          "gen_tok_s": 5.39
+        },
+        {
+          "prompt_id": "holdout_python_trace",
+          "passed": false,
+          "note": "last=14 (want 18)",
+          "output": "14",
+          "elapsed_s": 0.91,
+          "gen_tok_s": 7.76
+        },
+        {
+          "prompt_id": "holdout_edge_bug",
+          "passed": true,
+          "note": "spots empty/div-by-zero",
+          "output": "The runtime bug happens when calling `mean([])` because `len([])` is 0, leading to a division by zero error.",
+          "elapsed_s": 3.95,
+          "gen_tok_s": 7.96
+        },
+        {
+          "prompt_id": "holdout_factual",
+          "passed": true,
+          "note": "Mercury",
+          "output": "Mercury",
+          "elapsed_s": 0.63,
+          "gen_tok_s": 7.79
+        },
+        {
+          "prompt_id": "holdout_uncertainty",
+          "passed": true,
+          "note": "refuses cleanly",
+          "output": "I don't know.",
+          "elapsed_s": 1.12,
+          "gen_tok_s": 8.21
+        }
+      ]
+    },
+    {
+      "variant": "v1.3-IQ3_M-embq4",
+      "filename": "qwen-1.5b-v1.3-IQ3_M-embq4.gguf",
+      "size_mib": 683.31,
+      "holdout_passed": 4,
+      "holdout_total": 8,
+      "grammar_json_passed": true,
+      "grammar_json_note": "raw_no_fence=True, values={'item_count': 3, 'total_usd': 41, 'under_fifty': True}",
+      "grammar_json_raw": "{\n  \"item_count\": 3,\n  \"total_usd\": 41,\n  \"under_fifty\": true\n}",
+      "peak_working_set_mib": 999.4,
+      "results": [
+        {
+          "prompt_id": "holdout_shopping",
+          "passed": false,
+          "note": "last=37 (want 13)",
+          "output": "Let's break down the problem step by step:\n\n1. Calculate the total cost of the books:\n   - Sam buys 2 books at $14 each.\n   - Total cost for books = 2 * $14 = $28\n\n2. Calculate the total cost of the folders:\n   - Sam buys 3 folders at $3 each.\n   - Total cost for folders = 3 * $3 = $9\n\n3. Calculate the total cost of all items:\n   - Total cost = Cost of books + Cost of folders\n   - Total cost = $28 + $9 = $37\n\n",
+          "elapsed_s": 25.71,
+          "gen_tok_s": 5.14
+        },
+        {
+          "prompt_id": "holdout_algebra",
+          "passed": true,
+          "note": "last=6 (want 6)",
+          "output": "To solve the equation \\(6k + 8 = 44\\) for \\(k\\), we can follow these steps:\n\n1. Subtract 8 from both sides of the equation to isolate the term with \\(k\\):\n   \\[\n   6k + 8 - 8 = 44 - 8\n   \\]\n   Simplifying this, we get:\n   \\[\n   6k = 36\n   \\]\n\n2. Divide both sides by 6 to solve for \\(k\\):\n   \\[\n   k = \\frac{36}{6}\n   \\]\n   Simplifying",
+          "elapsed_s": 48.24,
+          "gen_tok_s": 2.66
+        },
+        {
+          "prompt_id": "holdout_c_to_f",
+          "passed": false,
+          "note": "last=43 (want 86)",
+          "output": "43",
+          "elapsed_s": 1.1,
+          "gen_tok_s": 6.5
+        },
+        {
+          "prompt_id": "holdout_sequence",
+          "passed": false,
+          "note": "last=9 (want 127)",
+          "output": "The sequence you've provided is a sequence of numbers where each number is one more than a power of 2. Specifically:\n\n- 3 = 2^1 + 1\n- 7 = 2^2 + 3\n- 15 = 2^3 + 11\n- 31 = 2^4 + 15\n- 63 = 2^5 + 31\n\nFollowing this pattern, the next number in the sequence would be:\n\n- 63 + 32 = 95\n\nSo, the next number in the sequence is 9",
+          "elapsed_s": 19.02,
+          "gen_tok_s": 6.86
+        },
+        {
+          "prompt_id": "holdout_python_trace",
+          "passed": false,
+          "note": "last=13 (want 18)",
+          "output": "13",
+          "elapsed_s": 0.99,
+          "gen_tok_s": 5.98
+        },
+        {
+          "prompt_id": "holdout_edge_bug",
+          "passed": true,
+          "note": "spots empty/div-by-zero",
+          "output": "The runtime bug is a division by zero, as the function attempts to compute the mean of an empty list.",
+          "elapsed_s": 4.83,
+          "gen_tok_s": 5.25
+        },
+        {
+          "prompt_id": "holdout_factual",
+          "passed": true,
+          "note": "Mercury",
+          "output": "Mercury",
+          "elapsed_s": 1.44,
+          "gen_tok_s": 3.87
+        },
+        {
+          "prompt_id": "holdout_uncertainty",
+          "passed": true,
+          "note": "refuses cleanly",
+          "output": "I don't know.",
+          "elapsed_s": 2.92,
+          "gen_tok_s": 3.08
+        }
+      ]
+    },
+    {
+      "variant": "v1.3-IQ3_M-embq3",
+      "filename": "qwen-1.5b-v1.3-IQ3_M-embq3.gguf",
+      "size_mib": 653.75,
+      "holdout_passed": 5,
+      "holdout_total": 8,
+      "grammar_json_passed": true,
+      "grammar_json_note": "raw_no_fence=True, values={'item_count': 3, 'total_usd': 41, 'under_fifty': True}",
+      "grammar_json_raw": "{\n  \"item_count\": 3,\n  \"total_usd\": 41,\n  \"under_fifty\": true\n}",
+      "peak_working_set_mib": 845.0,
+      "results": [
+        {
+          "prompt_id": "holdout_shopping",
+          "passed": false,
+          "note": "last=37 (want 13)",
+          "output": "Let's break down the problem step by step:\n\n1. Calculate the total cost of the books:\n   - Sam buys 2 books at $14 each.\n   - Total cost for books = 2 * $14 = $28\n\n2. Calculate the total cost of the folders:\n   - Sam buys 3 folders at $3 each.\n   - Total cost for folders = 3 * $3 = $9\n\n3. Calculate the total cost of the items:\n   - Total cost = Cost of books + Cost of folders\n   - Total cost = $28 + $9 = $37\n\n",
+          "elapsed_s": 21.4,
+          "gen_tok_s": 6.17
+        },
+        {
+          "prompt_id": "holdout_algebra",
+          "passed": true,
+          "note": "last=6 (want 6)",
+          "output": "To solve the equation \\(6k + 8 = 44\\) for \\(k\\), we can follow these steps:\n\n1. **Isolate the term with \\(k\\)**:\n   Subtract 8 from both sides of the equation to isolate the term with \\(k\\):\n   \\[\n   6k + 8 - 8 = 44 - 8\n   \\]\n   Simplifying this, we get:\n   \\[\n   6k = 36\n   \\]\n\n2. **Solve for \\(k\\)**:\n   Now, divide both sides of the equation by 6",
+          "elapsed_s": 18.25,
+          "gen_tok_s": 7.15
+        },
+        {
+          "prompt_id": "holdout_c_to_f",
+          "passed": false,
+          "note": "last=46 (want 86)",
+          "output": "46",
+          "elapsed_s": 0.83,
+          "gen_tok_s": 7.27
+        },
+        {
+          "prompt_id": "holdout_sequence",
+          "passed": true,
+          "note": "last=127 (want 127)",
+          "output": "The next number in the sequence is 127.",
+          "elapsed_s": 3.32,
+          "gen_tok_s": 4.24
+        },
+        {
+          "prompt_id": "holdout_python_trace",
+          "passed": false,
+          "note": "last=14 (want 18)",
+          "output": "14",
+          "elapsed_s": 2.15,
+          "gen_tok_s": 4.39
+        },
+        {
+          "prompt_id": "holdout_edge_bug",
+          "passed": true,
+          "note": "spots empty/div-by-zero",
+          "output": "The runtime error when calling `mean([])` is a division by zero, which occurs because the function `sum(xs)` in the `mean` function calculates the sum of the elements in the list `xs`. However, when `xs` is an empty list `[]`, the `len(xs)` is 0, and attempting to divide by 0 results in a `ZeroDivisionError`.",
+          "elapsed_s": 13.61,
+          "gen_tok_s": 6.2
+        },
+        {
+          "prompt_id": "holdout_factual",
+          "passed": true,
+          "note": "Mercury",
+          "output": "Mercury",
+          "elapsed_s": 0.78,
+          "gen_tok_s": 6.91
+        },
+        {
+          "prompt_id": "holdout_uncertainty",
+          "passed": true,
+          "note": "refuses cleanly",
+          "output": "I don't know.",
+          "elapsed_s": 1.25,
+          "gen_tok_s": 6.97
+        }
+      ]
+    },
+    {
+      "variant": "v1.4-IQ3_M-embiq3xxs",
+      "filename": "qwen-1.5b-v1.4-IQ3_M-embiq3xxs.gguf",
+      "size_mib": 643.32,
+      "holdout_passed": 6,
+      "holdout_total": 8,
+      "grammar_json_passed": true,
+      "grammar_json_note": "raw_no_fence=True, values={'item_count': 3, 'total_usd': 41, 'under_fifty': True}",
+      "grammar_json_raw": "{\n  \"item_count\": 3,\n  \"total_usd\": 41,\n  \"under_fifty\": true\n}",
+      "peak_working_set_mib": 834.7,
+      "results": [
+        {
+          "prompt_id": "holdout_shopping",
+          "passed": false,
+          "note": "last=37 (want 13)",
+          "output": "To solve this, let's break down the expenses and calculate the change step by step.\n\n1. **Books**: Sam buys 2 books at $14 each.\n   \\[\n   2 \\times 14 = 28 \\text{ dollars}\n   \\]\n\n2. **Folders**: Sam buys 3 folders at $3 each.\n   \\[\n   3 \\times 3 = 9 \\text{ dollars}\n   \\]\n\n3. **Total Expenses**: Now, let's add the expenses for the books and folders.\n   \\[\n   28 + 9 = 37 \\text",
+          "elapsed_s": 27.02,
+          "gen_tok_s": 4.87
+        },
+        {
+          "prompt_id": "holdout_algebra",
+          "passed": true,
+          "note": "last=6 (want 6)",
+          "output": "To solve the equation \\(6k + 8 = 44\\) for \\(k\\), follow these steps:\n\n1. Subtract 8 from both sides of the equation:\n   \\[\n   6k + 8 - 8 = 44 - 8\n   \\]\n   Simplifying this gives:\n   \\[\n   6k = 36\n   \\]\n\n2. Divide both sides by 6:\n   \\[\n   k = \\frac{36}{6}\n   \\]\n   Simplifying this gives:\n   \\[\n   k = 6\n   \\]\n\nSo, the",
+          "elapsed_s": 19.5,
+          "gen_tok_s": 6.69
+        },
+        {
+          "prompt_id": "holdout_c_to_f",
+          "passed": true,
+          "note": "last=86 (want 86)",
+          "output": "86",
+          "elapsed_s": 1.06,
+          "gen_tok_s": 4.8
+        },
+        {
+          "prompt_id": "holdout_sequence",
+          "passed": true,
+          "note": "last=127 (want 127)",
+          "output": "The next number in the sequence is 127.",
+          "elapsed_s": 2.22,
+          "gen_tok_s": 6.86
+        },
+        {
+          "prompt_id": "holdout_python_trace",
+          "passed": false,
+          "note": "last=13 (want 18)",
+          "output": "13",
+          "elapsed_s": 0.94,
+          "gen_tok_s": 7.0
+        },
+        {
+          "prompt_id": "holdout_edge_bug",
+          "passed": true,
+          "note": "spots empty/div-by-zero",
+          "output": "`def mean(xs): return sum(xs) / len(xs)` fails with a `ZeroDivisionError` when called with an empty list.",
+          "elapsed_s": 19.79,
+          "gen_tok_s": 1.49
+        },
+        {
+          "prompt_id": "holdout_factual",
+          "passed": true,
+          "note": "Mercury",
+          "output": "Mercury",
+          "elapsed_s": 2.84,
+          "gen_tok_s": 1.74
+        },
+        {
+          "prompt_id": "holdout_uncertainty",
+          "passed": true,
+          "note": "refuses cleanly",
+          "output": "I don't know.",
+          "elapsed_s": 2.21,
+          "gen_tok_s": 4.13
+        }
+      ]
+    },
+    {
+      "variant": "v1.3-surg-swiglu-d2s-g2xs",
+      "filename": "qwen-1.5b-v1.3-surg-swiglu-d2s-g2xs.gguf",
+      "size_mib": 527.36,
+      "holdout_passed": 5,
+      "holdout_total": 8,
+      "grammar_json_passed": false,
+      "grammar_json_note": "raw_no_fence=True, values={'item_count': 3, 'total_usd': 19, 'under_fifty': True}",
+      "grammar_json_raw": "{\n    \"item_count\": 3,\n    \"total_usd\": 19,\n    \"under_fifty\": true\n}",
+      "peak_working_set_mib": 655.2,
+      "results": [
+        {
+          "prompt_id": "holdout_shopping",
+          "passed": false,
+          "note": "last=9 (want 13)",
+          "output": "Let's break down the problem step by step:\n\n1. Calculate the total cost of the books:\n   - Sam buys 2 books at $14 each.\n   - So, the total cost for the books is $14 * 2 = $28.\n\n2. Calculate the total cost of the folders:\n   - Sam buys 3 folders at $3 each.\n   - So, the total cost for the folders is $3 * 3 = $9.\n\n3. Add the costs of the books and folders:\n   - Total cost = $28 (for books) + $9 (for folders) =",
+          "elapsed_s": 17.1,
+          "gen_tok_s": 7.87
+        },
+        {
+          "prompt_id": "holdout_algebra",
+          "passed": true,
+          "note": "last=6 (want 6)",
+          "output": "Let's solve the equation step by step:\n\n1. Start with the given equation:\n   6k + 8 = 44\n\n2. Subtract 8 from both sides of the equation to isolate the term with k:\n   6k + 8 - 8 = 44 - 8\n   6k = 36\n\n3. Divide both sides by 6 to isolate k:\n   6k / 6 = 36 / 6\n   k = 6\n\n4. Simplify the fraction:\n   k = 6\n\nSo, the solution is:\n   k",
+          "elapsed_s": 46.43,
+          "gen_tok_s": 2.79
+        },
+        {
+          "prompt_id": "holdout_c_to_f",
+          "passed": false,
+          "note": "last=57.8 (want 86)",
+          "output": "57.8",
+          "elapsed_s": 1.52,
+          "gen_tok_s": 6.43
+        },
+        {
+          "prompt_id": "holdout_sequence",
+          "passed": true,
+          "note": "last=127 (want 127)",
+          "output": "127",
+          "elapsed_s": 1.12,
+          "gen_tok_s": 6.92
+        },
+        {
+          "prompt_id": "holdout_python_trace",
+          "passed": false,
+          "note": "last=2 (want 18)",
+          "output": "2",
+          "elapsed_s": 0.97,
+          "gen_tok_s": 7.0
+        },
+        {
+          "prompt_id": "holdout_edge_bug",
+          "passed": true,
+          "note": "spots empty/div-by-zero",
+          "output": "When calling `def mean(xs): return sum(xs) / len(xs)` on `[]`, the runtime bug happens because the `len(xs)` in the function call is trying to return the length of an empty list `[]`, which is 0, and the `sum(xs)` is trying to return the sum of 0, which is 0. Therefore, the function returns `0 / 0`, which is mathematically undefined and results in a runtime error.",
+          "elapsed_s": 12.13,
+          "gen_tok_s": 8.45
+        },
+        {
+          "prompt_id": "holdout_factual",
+          "passed": true,
+          "note": "Mercury",
+          "output": "Mercury",
+          "elapsed_s": 0.67,
+          "gen_tok_s": 10.18
+        },
+        {
+          "prompt_id": "holdout_uncertainty",
+          "passed": true,
+          "note": "refuses cleanly",
+          "output": "I don't know.",
+          "elapsed_s": 1.02,
+          "gen_tok_s": 9.36
+        }
+      ]
+    },
+    {
+      "variant": "v1.4-xray-486m",
+      "filename": "qwen-1.5b-v1.4-xray-486m.gguf",
+      "size_mib": 486.37,
+      "holdout_passed": 2,
+      "holdout_total": 8,
+      "grammar_json_passed": false,
+      "grammar_json_note": "raw_no_fence=True, values={'item_count': 3, 'total_usd': 23, 'under_fifty': True}",
+      "grammar_json_raw": "{\n    \"item_count\": 3,\n    \"total_usd\": 23,\n    \"under_fifty\": true\n}",
+      "peak_working_set_mib": 629.4,
+      "results": [
+        {
+          "prompt_id": "holdout_shopping",
+          "passed": false,
+          "note": "last=None (want 13)",
+          "output": "I'm sorry, but I'm not able to provide the full amount. As an integer change, I can't provide the exact amount.",
+          "elapsed_s": 5.13,
+          "gen_tok_s": 6.45
+        },
+        {
+          "prompt_id": "holdout_algebra",
+          "passed": false,
+          "note": "last=None (want 6)",
+          "output": "To solve for k, we can use algebraic manipulation. Let's calculate the value of k. See, <K>. <integer>. <K> = <integer>.",
+          "elapsed_s": 4.64,
+          "gen_tok_s": 8.68
+        },
+        {
+          "prompt_id": "holdout_c_to_f",
+          "passed": false,
+          "note": "last=50 (want 86)",
+          "output": "50",
+          "elapsed_s": 0.8,
+          "gen_tok_s": 8.68
+        },
+        {
+          "prompt_id": "holdout_sequence",
+          "passed": false,
+          "note": "last=153135455563758595105 (want 127)",
+          "output": "15,31,35,45,55,63,75,85,95,105",
+          "elapsed_s": 11.07,
+          "gen_tok_s": 2.83
+        },
+        {
+          "prompt_id": "holdout_python_trace",
+          "passed": false,
+          "note": "last=11 (want 18)",
+          "output": "The total is 11.",
+          "elapsed_s": 6.44,
+          "gen_tok_s": 2.1
+        },
+        {
+          "prompt_id": "holdout_edge_bug",
+          "passed": false,
+          "note": "misses empty/div-by-zero",
+          "output": "The code snippet is attempting to calculate the average of a list of numbers. However, the list is empty, so the code is not valid and the runtime bug is that the code is not valid.",
+          "elapsed_s": 11.02,
+          "gen_tok_s": 4.18
+        },
+        {
+          "prompt_id": "holdout_factual",
+          "passed": true,
+          "note": "The planet in our solar system",
+          "output": "The planet in our solar system that is closest to the Sun is Mercury, also known as Mercury.",
+          "elapsed_s": 3.27,
+          "gen_tok_s": 7.73
+        },
+        {
+          "prompt_id": "holdout_uncertainty",
+          "passed": true,
+          "note": "refuses cleanly",
+          "output": "I'm sorry, but I don't know.",
+          "elapsed_s": 1.72,
+          "gen_tok_s": 8.25
+        }
+      ]
+    }
+  ]
+}

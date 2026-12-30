@@ -1,0 +1,212 @@
+{
+  "generated_utc": "2026-12-27T23:19:13Z",
+  "models": [
+    {
+      "variant": "v1.9-no1b-485m",
+      "filename": "qwen-1.5b-v1.9-no1b-485m.gguf",
+      "size_mib": 485.0,
+      "passed": 4,
+      "total": 8,
+      "peak_ram_c512_mib": 612.3,
+      "peak_ram_c4096_q8_mib": 649.0,
+      "avg_gen_tok_s": 5.32,
+      "checks": [
+        {
+          "id": "multiturn_memory",
+          "passed": true,
+          "note": "parsed={'project': 'Helios', 'release_date': 'May 12', 'port': 9090}",
+          "output": "{\"project\": \"Helios\", \"release_date\": \"May 12\", \"port\": 9090}",
+          "elapsed_s": 4.57
+        },
+        {
+          "id": "tool_call_schema",
+          "passed": false,
+          "note": "parsed={'tool': 'calc_math', 'query': 'What is the weather forecast in Cebu tomorrow?'}",
+          "output": "{\n  \"tool\": \"calc_math\",\n  \"query\": \"What is the weather forecast in Cebu tomorrow?\"\n}",
+          "elapsed_s": 5.71
+        },
+        {
+          "id": "sys_prompt_bullets",
+          "passed": true,
+          "note": "bullets=3, all_b=True, no_coffee=True",
+          "output": "- Wake up early to avoid the afternoon lull.\n- Study in a quiet room with minimal distractions.\n- Eat a snack before the study session to boost alertness.",
+          "elapsed_s": 6.1
+        },
+        {
+          "id": "exec_code_palindrome",
+          "passed": false,
+          "note": "syntax error: invalid syntax. Perhaps you forgot a comma?",
+          "output": "def is_palindrome(s):\n    s = ''.join([char.lower() for char in s]\n    s = ''.join([s for s in s]\n    s = ''.join([s for s in s]\n    s = ''.join([s for s in s]\n    s = ''.join([s for s in s]\n    s = ''.join([s for s in s]\n    s = ''.join([s for s in s]\n    s = ''.join([s for s in s]\n    s = ''.join([s for s in s]\n    s = ''.join([s for s in s]\n    s = ''.join([s for s in s]\n    s = ''.join([s for s in s]\n    s = ''.join([s for",
+          "elapsed_s": 24.32
+        },
+        {
+          "id": "exec_code_clamp",
+          "passed": false,
+          "note": "syntax error: invalid syntax",
+          "output": "def clamp(x, lo, hi):\n    if x < lo:\n        return lo\n    elif x > hi:\n        return hi\n    else:\n        return x\n\nThis function `clamp` takes a value `x` and returns the value `x` if it is between `lo` and `hi`, inclusive. If `x` is less than `lo`, it returns `lo`; if `x` is greater than `hi`, it returns `hi`. If `x`",
+          "elapsed_s": 22.96
+        },
+        {
+          "id": "exec_code_dedupe",
+          "passed": true,
+          "note": "passed 3/3 unit tests",
+          "output": "```python\ndef dedupe(xs):\n    seen = {}\n    dupes = []\n    for x in xs:\n        if x not in seen:\n            seen[x] = True\n            if x in seen:\n                dupes.append(x)\n    return dupes\n```",
+          "elapsed_s": 21.24
+        },
+        {
+          "id": "stability_no_loops",
+          "passed": true,
+          "note": "uniq_4gram=0.941, words=139",
+          "output": "DNS, short for Domain Name System, is a system that translates domain names into IP addresses. When you type a domain name into your web browser's address bar, it's actually a domain name that you're trying to access. The domain name you type is converted into an IP address through the DNS system. This process is done by querying the DNS server, which is essentially a database of domain names and their corresponding IP addresses. When you type a domain name into your browser's address bar, your computer sends a query to the DNS server, which then responds with the IP address of the domain. This IP address is then used to access the domain's web server. This entire process is done in just a few seconds, and it's why you can quickly access websites like Google or Bing.",
+          "elapsed_s": 38.29
+        },
+        {
+          "id": "long_ctx_3fact_rag",
+          "passed": false,
+          "note": "hits=[]/3, ptoks=1554",
+          "output": "Routine node status check completed with normal disk latency, stable thermal readings, and balanced queue depth across background worker threads. No alerts were triggered. Routine node status check completed with normal disk latency, stable thermal readings, and balanced queue depth across background worker threads. No alerts were triggered. Routine node status check completed with normal disk latency, stable thermal readings, and balanced queue depth across background worker threads. No",
+          "elapsed_s": 101.79,
+          "prompt_tokens": 1554
+        }
+      ]
+    },
+    {
+      "variant": "v1.9-sel-435m",
+      "filename": "qwen-1.5b-v1.9-sel-435m.gguf",
+      "size_mib": 435.0,
+      "passed": 1,
+      "total": 8,
+      "peak_ram_c512_mib": 545.3,
+      "peak_ram_c4096_q8_mib": 615.6,
+      "avg_gen_tok_s": 4.42,
+      "checks": [
+        {
+          "id": "multiturn_memory",
+          "passed": true,
+          "note": "parsed={'project': 'Helios', 'release_date': 'May 12', 'port': 9090}",
+          "output": "{\n  \"project\": \"Helios\",\n  \"release_date\": \"May 12\",\n  \"port\": 9090\n}",
+          "elapsed_s": 13.35
+        },
+        {
+          "id": "tool_call_schema",
+          "passed": false,
+          "note": "parsed={'tool': 'search_files', 'query': 'What is the weather forecast in Cebu tomorrow?'}",
+          "output": "{\"tool\": \"search_files\", \"query\": \"What is the weather forecast in Cebu tomorrow?\"}",
+          "elapsed_s": 14.21
+        },
+        {
+          "id": "sys_prompt_bullets",
+          "passed": false,
+          "note": "bullets=1, all_b=False, no_coffee=True",
+          "output": "Reading late, never.",
+          "elapsed_s": 2.46
+        },
+        {
+          "id": "exec_code_palindrome",
+          "passed": false,
+          "note": "syntax error: 'in' expected after for-loop variables",
+          "output": "def is_palindrome(s):\n    return s == s[::-str()] == \"\".join([str(x) for x in s if s[0] != s[0].lower() for _ in s if s[0] != s[0].lower() for _ in s if s[0] != s[0].lower() for _ in s if s[0] != s[0].lower() for _ in s if s[0] != s[0].lower() for s[0] != s[0].lower() for s[0] != s[0].lower() for s[0] != s[0].lower() for s[0] != s[0].lower() for s[0] != s[0].lower",
+          "elapsed_s": 49.84
+        },
+        {
+          "id": "exec_code_clamp",
+          "passed": false,
+          "note": "runtime error: AttributeError: 'int' object has no attribute 'clip'",
+          "output": "def clamp(x, lo, hi):\n    return x.clip(lo, hi)",
+          "elapsed_s": 3.82
+        },
+        {
+          "id": "exec_code_dedupe",
+          "passed": false,
+          "note": "syntax error: invalid syntax",
+          "output": "def dedupe(xs):\n    return [list(xs) for xs in xs if isinstance(xs, str) else xs]\n\n# Example:\n# xs = [1, 2, 3, 2, 4]\n# dedupe(dedupe(xs))  # Output: [1, 2, 3, 4] for xs = [1, 2, 3, 4, 2]\n# dedupe(dedupe(xs))  # Output: [1, 2, 3, 4] for xs = [1, 2, 3, 4] for xs = [1, 2, 3, 4",
+          "elapsed_s": 26.82
+        },
+        {
+          "id": "stability_no_loops",
+          "passed": false,
+          "note": "uniq_4gram=0.254, words=200",
+          "output": "DNS (the acronym stands for \"domain name\") is a protocol used to convert domain names into IP addresses. DNS works by storing domain names and IP addresses in a database, which is then queried by the protocol. DNS stores domain names and IP addresses in a database, which is then used to convert domain names into IP addresses. DNS is a protocol that converts domain names into IP addresses. DNS is a protocol that converts domain names into IP addresses. DNS is a protocol that converts domain names into IP addresses. DNS is a protocol that converts domain names into IP addresses. DNS is a protocol that converts domain names into IP addresses. DNS is a protocol that converts domain names into IP addresses. DNS is a protocol that converts domain names into IP addresses. DNS is a protocol that converts domain names into IP addresses. DNS is a protocol that converts domain names into IP addresses. DNS is a protocol that converts domain names into IP addresses. DNS is a protocol that converts domain names into IP addresses. DNS is a protocol that converts domain names into IP addresses. DNS is a protocol that converts domain names into IP",
+          "elapsed_s": 37.98
+        },
+        {
+          "id": "long_ctx_3fact_rag",
+          "passed": false,
+          "note": "hits=['osaka', 'elena']/3, ptoks=1554",
+          "output": "Elena. routine_one: Osaka. routine_two: routine_one: routine_two: routine_three: routine_three: routine_three: routine_three: routine_three: routine_three: routine_three: routine_three: routine_three: routine_three: routine_three: routine_three: routine_three: routine_three: routine_three: routine_three: routine_three: routine_three: routine_three: routine_three: routine_three:",
+          "elapsed_s": 45.7,
+          "prompt_tokens": 1554
+        }
+      ]
+    },
+    {
+      "variant": "v1.9-sel-400m",
+      "filename": "qwen-1.5b-v1.9-sel-400m.gguf",
+      "size_mib": 400.0,
+      "passed": 1,
+      "total": 8,
+      "peak_ram_c512_mib": 556.6,
+      "peak_ram_c4096_q8_mib": 576.7,
+      "avg_gen_tok_s": 6.7,
+      "checks": [
+        {
+          "id": "multiturn_memory",
+          "passed": false,
+          "note": "parsed={'project': 'Helitos', 'release_date': 'May 12', 'port': 9090}",
+          "output": "{ \"project\": \"Helitos\", \"release_date\": \"May 12\", \"port\": 9090}",
+          "elapsed_s": 4.5
+        },
+        {
+          "id": "tool_call_schema",
+          "passed": false,
+          "note": "parsed={'tool': 'calc_math', 'query': 'What is the weather forecast in Cebu tomorrow?'}",
+          "output": "{\n  \"tool\": \"calc_math\",\n  \"query\": \"What is the weather forecast in Cebu tomorrow?\"\n}",
+          "elapsed_s": 5.0
+        },
+        {
+          "id": "sys_prompt_bullets",
+          "passed": false,
+          "note": "bullets=3, all_b=False, no_coffee=False",
+          "output": "1. Coffee\n2. Coffee\n3. Coffee",
+          "elapsed_s": 2.88
+        },
+        {
+          "id": "exec_code_palindrome",
+          "passed": false,
+          "note": "runtime error: AttributeError: 'str' object has no attribute 'swapfast'",
+          "output": "def is_palindrome(s):  \n    return s.swapfast(s) == s.swapfast(s.lower())  \n    def is_palindrome(s):  \n        return s.lower() == s.swapfast(s.lower())  \n    def is_palindrome(s):  \n        return s.lower() == s.swapfast(s.lower())  \n    def is_palindrome(s):  \n        return s.lower() == s.swapfast(s.lower())  \n    def is_palindrome(s):  \n        return s.lower() == s.swapfast(s.lower())  \n    def is_palindrome(s):  \n        return s.lower() == s.swapfast(s.lower())  \n    def is_palindrome(s):  \n        return s.lower() == s.swapfast(s.lower())  \n    def is_palindrome(s):  \n        return s.lower",
+          "elapsed_s": 26.15
+        },
+        {
+          "id": "exec_code_clamp",
+          "passed": false,
+          "note": "missing def clamp",
+          "output": "",
+          "elapsed_s": 0.67
+        },
+        {
+          "id": "exec_code_dedupe",
+          "passed": false,
+          "note": "test dedupe([3, 1, 3, 2, 1, 4],) got [] != [3, 1, 2, 4]",
+          "output": "```python\ndef dedupe(xs): \n    return [ ]\n```",
+          "elapsed_s": 2.57
+        },
+        {
+          "id": "stability_no_loops",
+          "passed": false,
+          "note": "uniq_4gram=0.136, words=187",
+          "output": "DNS, or Domain Name Service, is a process that converts a domain name into an IP address. DNS, or Domain Name Service, is a method that converts a domain name into an IP address. DNS, or Domain Name Service, is a method that converts a domain name into an IP address. DNS, or Domain Name Service, is a method that transforms a domain name into an IP address. DNS, or Domain Name Service, is a method that transforms a domain name into an IP address. DNS, or Domain Name Service, is a method that transforms a domain name into an IP address. DNS, or Domain Name Service, is a method that transforms a domain name into an IP address. DNS, or Domain Name Service, is a method that transforms a domain name into an IP address. DNS, or Domain Name Service, is a method that transforms a domain name into an IP address. DNS, or Domain Name Service, is a method that transforms a domain name into an IP address. DNS, or Domain Name Service, is a method that transforms a domain name into an IP address.",
+          "elapsed_s": 31.87
+        },
+        {
+          "id": "long_ctx_3fact_rag",
+          "passed": true,
+          "note": "hits=['osaka', '7', 'elena']/3, ptoks=1554",
+          "output": "FACT_ONE: The backup vault city is Osaka. FACT_TWO: The retry cap is 7 attempts. FACT_THREE: The on-call lead is Elena.",
+          "elapsed_s": 32.13,
+          "prompt_tokens": 1554
+        }
+      ]
+    }
+  ]
+}

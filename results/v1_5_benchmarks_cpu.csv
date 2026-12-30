@@ -1,0 +1,9 @@
+model,backend,quant_format,file_size_mib,prompt_tok_s,prompt_std,gen_tok_s,gen_std,internal_label,session_utc,notes
+Qwen2.5-1.5B-Instruct,cpu,v1.4-IQ3_M-embiq3xxs,643.32,67.48,23.54,3.46,0.67,qwen2 1.5B IQ3_S mix - 3.66 bpw,2026-12-26T10:52:50Z,-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off
+Qwen2.5-1.5B-Instruct,cpu,v1.5-IQ3_M-embiq2s,629.41,64.54,16.21,3.8,0.15,qwen2 1.5B IQ3_S mix - 3.66 bpw,2026-12-26T10:52:50Z,-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off
+Qwen2.5-1.5B-Instruct,cpu,v1.5-auto-600m,600.0,70.43,17.84,3.9,0.19,qwen2 1.5B F16,2026-12-26T10:52:50Z,-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off
+Qwen2.5-1.5B-Instruct,cpu,v1.3-surg-swiglu-d2s-g2xs,527.36,75.1,5.15,5.4,0.33,qwen2 1.5B IQ2_S - 2.5 bpw,2026-12-26T10:52:50Z,-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off
+Qwen2.5-1.5B-Instruct,cpu,v1.5-auto-525m,524.99,63.18,18.42,4.71,1.15,qwen2 1.5B F16,2026-12-26T10:52:50Z,-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off
+Qwen2.5-1.5B-Instruct,cpu,v1.5-swiglu-517m,513.85,73.16,4.42,5.48,0.55,qwen2 1.5B IQ2_S - 2.5 bpw,2026-12-26T10:52:50Z,-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off
+Qwen2.5-1.5B-Instruct,cpu,v1.5-auto-485m,484.99,53.75,19.92,4.89,0.06,qwen2 1.5B F16,2026-12-26T10:52:50Z,-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off
+Qwen2.5-1.5B-Instruct,cpu,v1.5-auto-435m,435.0,61.25,3.88,4.73,0.12,qwen2 1.5B F16,2026-12-26T10:52:50Z,-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off

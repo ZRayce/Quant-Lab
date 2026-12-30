@@ -1,0 +1,212 @@
+{
+  "generated_utc": "2026-12-30T13:25:13Z",
+  "models": [
+    {
+      "variant": "v2.0-onpolicy-sel-485m",
+      "filename": "qwen-1.5b-v2.0-onpolicy-sel-485m.gguf",
+      "size_mib": 484.99,
+      "passed": 5,
+      "total": 8,
+      "peak_ram_c512_mib": 613.3,
+      "peak_ram_c4096_q8_mib": 661.0,
+      "avg_gen_tok_s": 7.0,
+      "checks": [
+        {
+          "id": "multiturn_memory",
+          "passed": true,
+          "note": "parsed={'project': 'Helios', 'release_date': 'May 12', 'port': 9090}",
+          "output": "{\n  \"project\": \"Helios\",\n  \"release_date\": \"May 12\",\n  \"port\": 9090\n}",
+          "elapsed_s": 7.18
+        },
+        {
+          "id": "tool_call_schema",
+          "passed": false,
+          "note": "parsed={'tool': 'search_files', 'query': 'weather forecast in Cebu tomorrow'}",
+          "output": "{\n  \"tool\": \"search_files\",\n  \"query\": \"weather forecast in Cebu tomorrow\"\n}",
+          "elapsed_s": 5.9
+        },
+        {
+          "id": "sys_prompt_bullets",
+          "passed": true,
+          "note": "bullets=3, all_b=True, no_coffee=True",
+          "output": "- Read summaries before starting assignments.\n- Take short breaks between sessions.\n- Use apps to track progress and notifications.",
+          "elapsed_s": 3.31
+        },
+        {
+          "id": "exec_code_palindrome",
+          "passed": false,
+          "note": "runtime error: TypeError: str.isalnum() takes no arguments (1 given)",
+          "output": "```python\ndef is_palindrome(s):\n    # Convert the string to lowercase and remove non-alphanumeric chars\n    s = ''.join([c.lower() for c in s if c.isalnum(c.lower())]\n                   + s.lower().split('!'))\n    # Check if the string is a palindrome\n    return s.lower() == s.lower() and s.lower().lower() == s.lower().lower()\n```",
+          "elapsed_s": 10.46
+        },
+        {
+          "id": "exec_code_clamp",
+          "passed": true,
+          "note": "passed 4/4 unit tests",
+          "output": "```python\ndef clamp(x, lo, hi):\n    if x < lo:\n        x = lo\n    elif x > hi:\n        x = hi\n    return x\n```",
+          "elapsed_s": 5.99
+        },
+        {
+          "id": "exec_code_dedupe",
+          "passed": false,
+          "note": "syntax error: invalid syntax",
+          "output": "```python\ndef dedupe(xs):\n    seen = {} \n    for x in xs:\n        if x not in seen:\n            seen[x] = True\n            seen[x]\n            seen[x]\n            seen[x]\n            seen[x]\n            seen[x]\n            seen[x]\n            seen[x]\n            seen[x]\n            seen[x]\n            seen[x]\n            seen[x]\n            seen[x]\n            seen[x]\n            seen[x]\n            seen[x]\n            seen[x]\n            seen[x]\n            seen[x]\n            seen[x]\n            seen[x]\n            seen[x]\n            seen[x]\n            seen[x]\n            seen[x]\n            seen[x]\n            seen[x]\n            seen[x",
+          "elapsed_s": 20.0
+        },
+        {
+          "id": "stability_no_loops",
+          "passed": true,
+          "note": "uniq_4gram=1.000, words=89",
+          "output": "DNS, or Domain Name System, is a system that translates domain names into IP addresses. When you type a domain name into a browser's address bar, it's actually a domain name. The domain name is then translated into an IP address by the DNS system. This process is done through a series of queries and responses between the browser and the DNS server. Each query and response is encrypted and authenticated to ensure security. DNS is essential for the internet's functioning, enabling users to access websites, services, and applications.",
+          "elapsed_s": 15.0
+        },
+        {
+          "id": "long_ctx_3fact_rag",
+          "passed": true,
+          "note": "hits=['osaka', '7', 'elena']/3, ptoks=1554",
+          "output": "Osaka, 7 attempts, Elena",
+          "elapsed_s": 44.33,
+          "prompt_tokens": 1554
+        }
+      ]
+    },
+    {
+      "variant": "v2.0-onpolicy-sel-435m",
+      "filename": "qwen-1.5b-v2.0-onpolicy-sel-435m.gguf",
+      "size_mib": 435.0,
+      "passed": 2,
+      "total": 8,
+      "peak_ram_c512_mib": 567.4,
+      "peak_ram_c4096_q8_mib": 615.3,
+      "avg_gen_tok_s": 5.36,
+      "checks": [
+        {
+          "id": "multiturn_memory",
+          "passed": true,
+          "note": "parsed={'project': 'Helios', 'release_date': 'May 12', 'port': 9090}",
+          "output": "{\n  \"project\": \"Helios\",\n  \"release_date\": \"May 12\",\n  \"port\": 9090\n}",
+          "elapsed_s": 9.9
+        },
+        {
+          "id": "tool_call_schema",
+          "passed": false,
+          "note": "parsed={'tool': 'calc_math', 'query': 'What is the weather forecast in Cebu tomorrow?'}",
+          "output": "{ \"tool\" : \"calc_math\", \"query\" : \"What is the weather forecast in Cebu tomorrow?\" }",
+          "elapsed_s": 7.56
+        },
+        {
+          "id": "sys_prompt_bullets",
+          "passed": true,
+          "note": "bullets=3, all_b=True, no_coffee=True",
+          "output": "- Set reminders throughout the day\n- Use a timer for studying\n- Study in a quiet environment",
+          "elapsed_s": 5.39
+        },
+        {
+          "id": "exec_code_palindrome",
+          "passed": false,
+          "note": "runtime error: NameError: name 'find' is not defined",
+          "output": "def is_palindrome(s):  \n    return s == s.lower() + s.lower()[::-find(s)]",
+          "elapsed_s": 3.74
+        },
+        {
+          "id": "exec_code_clamp",
+          "passed": false,
+          "note": "missing def clamp",
+          "output": "",
+          "elapsed_s": 0.51
+        },
+        {
+          "id": "exec_code_dedupe",
+          "passed": false,
+          "note": "syntax error: invalid syntax",
+          "output": "def dedupe(xs):\n    return xs[:-1] + xs[1:1:-1] + xs[1:1:-1] + xs[:-1] + xs[1:1:-1] + xs[:-1:1:-1] + xs[1:1:-1] + xs[:-1:1:-1] + xs[1:1:-1] + xs[:-1:1:-1] + xs[1:1:-1] + xs[:-1:1:-1] + xs[1:1:-1] + xs[:-1:1:-1] + xs[1:1:-1] + xs[:-1:1:-",
+          "elapsed_s": 18.15
+        },
+        {
+          "id": "stability_no_loops",
+          "passed": false,
+          "note": "uniq_4gram=0.221, words=193",
+          "output": "DNS, short for Domain Name Internet, is a protocol used for the internet address. When a domain name is entered into the DNS, it converts the domain name into an IP address. This process is essential for the internet address. DNS is responsible for the internet address. DNS is responsible for the internet address. DNS is responsible for the internet address. DNS is responsible for the internet address. DNS is responsible for the internet address. DNS is responsible for the internet address. DNS is responsible for the internet address. DNS is responsible for the internet address. DNS is responsible for the internet address. DNS is responsible for the internet address. DNS is responsible for the internet address. DNS is responsible for the internet address. DNS is responsible for the internet address. DNS is responsible for the internet address. DNS is responsible for the internet address. DNS is responsible for the internet address. DNS is responsible for the internet address. DNS is responsible for the internet address. DNS is responsible for the internet address. DNS is responsible for the internet address. DNS is responsible for the internet address. DNS is responsible for the internet",
+          "elapsed_s": 59.81
+        },
+        {
+          "id": "long_ctx_3fact_rag",
+          "passed": false,
+          "note": "hits=['elena']/3, ptoks=1554",
+          "output": "Routine node status check completed with normal disk latency, stable thermal readings, and balanced queue depth across background worker threads. Elena. Elena. Elena. Elena. Elena. Elena. Elena. Elena. Elena. Elena. Elena. Elena. Elena. Elena. Elena. Elena. Elena. Elena. Elena. Elena. Elena. Elena. Elena. Elena. Elena. Elena. Elena. Elena. Elena",
+          "elapsed_s": 67.06,
+          "prompt_tokens": 1554
+        }
+      ]
+    },
+    {
+      "variant": "v2.0-onpolicy-sel-400m",
+      "filename": "qwen-1.5b-v2.0-onpolicy-sel-400m.gguf",
+      "size_mib": 400.0,
+      "passed": 1,
+      "total": 8,
+      "peak_ram_c512_mib": 548.2,
+      "peak_ram_c4096_q8_mib": 518.8,
+      "avg_gen_tok_s": 5.9,
+      "checks": [
+        {
+          "id": "multiturn_memory",
+          "passed": true,
+          "note": "parsed={'project': 'Helios', 'release_date': 'May 12', 'port': 9090}",
+          "output": "{ \"project\": \"Helios\", \"release_date\": \"May 12\", \"port\": 9090 }",
+          "elapsed_s": 7.7
+        },
+        {
+          "id": "tool_call_schema",
+          "passed": false,
+          "note": "parsed={'tool': 'search_files', 'query': 'What is the weather forecast in Cebu tomorrow?'}",
+          "output": "{\n\"tool\": \"search_files\",\n\"query\": \"What is the weather forecast in Cebu tomorrow?\"\n}",
+          "elapsed_s": 6.27
+        },
+        {
+          "id": "sys_prompt_bullets",
+          "passed": false,
+          "note": "bullets=1, all_b=False, no_coffee=True",
+          "output": "1. ************************************************************************************************************************************************************************************************************************",
+          "elapsed_s": 14.06
+        },
+        {
+          "id": "exec_code_palindrome",
+          "passed": false,
+          "note": "syntax error: invalid syntax",
+          "output": "def is_palindrome(s): return s == s.lower(s)[::-1][::-1][::-1][::-1][::-1][::-1] for c in range(len(s)) if c != len(s): s = s[c] s = s[c] s = s c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c",
+          "elapsed_s": 19.44
+        },
+        {
+          "id": "exec_code_clamp",
+          "passed": false,
+          "note": "syntax error: invalid syntax",
+          "output": "```python\ndef clamp(x, lo, hi):\n    x = lo\n    for x_lo <= x <= lo + hi:\n        x_lo = x_lo + hi\n    return x\n```",
+          "elapsed_s": 5.63
+        },
+        {
+          "id": "exec_code_dedupe",
+          "passed": false,
+          "note": "syntax error: invalid syntax",
+          "output": "```python\ndef dedupe(xs):\n    import collections\n    xs = xs = xs.copy()\n    xs = xs.reverse()\n    xs = xs.sort()\n    xs = xs.filter()\n    xs = xs.map()\n    xs = xs.filterMap()\n    xs = xs.filterMap()\n    xs = xs.filter()\n    xs = xs.sort()\n    xs = xs.filter()\n    xs = xs.filter()\n    xs = xs.sort()\n    xs = xs.filter()\n    xs = xs.sort()\n    xs = xs.filter()\n    xs = xs.sort()\n    xs = xs.filter()\n    xs = xs.sort()\n    xs = xs.filter()\n    xs = xs.sort()\n    xs = xs",
+          "elapsed_s": 31.38
+        },
+        {
+          "id": "stability_no_loops",
+          "passed": false,
+          "note": "uniq_4gram=0.214, words=185",
+          "output": "DNS, which stands for the domain name, is a crucial component in the process of converting a domain name into an IP address. DNS, or the Domain Information Network, is a network of networks, which is a network of networks, is a network of networks, is a network of networks, is a network of networks, is a network of networks, is a network of networks, is a network of networks, is a network of networks, is a network of networks, is a network of networks, is a network of networks, is a network of networks, is a network of networks, is a network of networks, is a network of networks, is a network of networks, is a network of networks, is a network of networks, is a network of networks, is a network of networks, is a network of networks, is a network of networks, is a network of networks, is a network of networks, is a network of networks, is a network of networks, is a network of networks, is a network of networks, is a network of networks, is a network of networks",
+          "elapsed_s": 98.35
+        },
+        {
+          "id": "long_ctx_3fact_rag",
+          "passed": false,
+          "note": "hits=[]/3, ptoks=1554",
+          "output": "FACT THREE_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC_ABC",
+          "elapsed_s": 77.02,
+          "prompt_tokens": 1554
+        }
+      ]
+    }
+  ]
+}

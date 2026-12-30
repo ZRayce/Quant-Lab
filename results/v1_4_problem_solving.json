@@ -1,0 +1,506 @@
+{
+  "generated_utc": "2026-12-26T06:50:58Z",
+  "threads": 4,
+  "ctx_size": 512,
+  "max_tokens": 140,
+  "models": [
+    {
+      "variant": "v1.4-IQ3_M-embiq3xxs",
+      "filename": "qwen-1.5b-v1.4-IQ3_M-embiq3xxs.gguf",
+      "size_mib": 643.32,
+      "passed": 2,
+      "total": 8,
+      "avg_gen_tok_s": 4.78,
+      "status_note": "coherent",
+      "results": [
+        {
+          "prompt_id": "word_problem_rates",
+          "passed": true,
+          "check_note": "last_num=20 (expected 20)",
+          "elapsed_s": 19.59,
+          "tokens": 114,
+          "gen_tok_s": 6.13,
+          "output": "Sure, here's the calculation in plain math:\n\n1. Cost of 4 notebooks: \\( 4 \\times 6 = 24 \\) dollars.\n2. Cost of 3 pens: \\( 3 \\times 2 = 6 \\) dollars.\n3. Total cost: \\( 24 + 6 = 30 \\) dollars.\n4. Change from $50: \\( 50 - 30 = 20 \\) dollars.\n\nSo, the integer change is \\( 20 \\) dollars."
+        },
+        {
+          "prompt_id": "algebra_linear",
+          "passed": false,
+          "check_note": "last_num=26 (expected 7)",
+          "elapsed_s": 2.06,
+          "tokens": 10,
+          "gen_tok_s": 6.46,
+          "output": "5x - 9 = 26"
+        },
+        {
+          "prompt_id": "logic_ordering",
+          "passed": false,
+          "check_note": "final_line='beta'",
+          "elapsed_s": 0.89,
+          "tokens": 2,
+          "gen_tok_s": 6.58,
+          "output": "Beta"
+        },
+        {
+          "prompt_id": "number_sequence",
+          "passed": false,
+          "check_note": "last_num=97 (expected 95)",
+          "elapsed_s": 4.47,
+          "tokens": 23,
+          "gen_tok_s": 5.84,
+          "output": "The pattern is to double the previous number and then add 1. The next number is 97."
+        },
+        {
+          "prompt_id": "combinatorics_count",
+          "passed": false,
+          "check_note": "last_num=18 (expected 36)",
+          "elapsed_s": 1.15,
+          "tokens": 3,
+          "gen_tok_s": 6.43,
+          "output": "18"
+        },
+        {
+          "prompt_id": "python_bug_logic",
+          "passed": false,
+          "check_note": "explains=False, fixes=True",
+          "elapsed_s": 35.0,
+          "tokens": 49,
+          "gen_tok_s": 1.4,
+          "output": "```python\ndef avg(xs):\n    total = 0\n    for x in xs:\n        total += x  # Fixed the typo from 'total = x' to 'total += x'\n    return total / len(xs)\n```"
+        },
+        {
+          "prompt_id": "algorithm_binary_search",
+          "passed": true,
+          "check_note": "nums=['11'] (expected 10/11)",
+          "elapsed_s": 2.48,
+          "tokens": 3,
+          "gen_tok_s": 2.18,
+          "output": "11"
+        },
+        {
+          "prompt_id": "constraint_json_plan",
+          "passed": false,
+          "check_note": "valid JSON ONLY after stripping markdown fences",
+          "elapsed_s": 11.09,
+          "tokens": 30,
+          "gen_tok_s": 3.24,
+          "output": "```json\n{\n  \"total_items\": 2,\n  \"fits_budget\": true,\n  \"leftover\": 7\n}\n```"
+        }
+      ]
+    },
+    {
+      "variant": "v1.4-prune-blk9",
+      "filename": "qwen-1.5b-v1.4-prune-blk9.gguf",
+      "size_mib": 634.21,
+      "passed": 2,
+      "total": 8,
+      "avg_gen_tok_s": 4.78,
+      "status_note": "coherent",
+      "results": [
+        {
+          "prompt_id": "word_problem_rates",
+          "passed": true,
+          "check_note": "last_num=20 (expected 20)",
+          "elapsed_s": 31.96,
+          "tokens": 118,
+          "gen_tok_s": 3.77,
+          "output": "Let's break it down:\n\n1. Calculate the total cost of notebooks:\n   4 notebooks * $6 each = $24\n\n2. Calculate the total cost of pens:\n   3 pens * $2 each = $6\n\n3. Add the costs of notebooks and pens:\n   $24 (notebooks) + $6 (pens) = $30\n\n4. Subtract the total cost from the amount Maya paid:\n   $50 - $30 = $20\n\nSo, the integer change Maya would receive is $20."
+        },
+        {
+          "prompt_id": "algebra_linear",
+          "passed": true,
+          "check_note": "last_num=7 (expected 7)",
+          "elapsed_s": 4.91,
+          "tokens": 32,
+          "gen_tok_s": 7.16,
+          "output": "5x - 9 = 26\n\n5x = 26 + 9\n\n5x = 35\n\nx = 7"
+        },
+        {
+          "prompt_id": "logic_ordering",
+          "passed": false,
+          "check_note": "final_line='gamma'",
+          "elapsed_s": 0.82,
+          "tokens": 2,
+          "gen_tok_s": 7.74,
+          "output": "Gamma"
+        },
+        {
+          "prompt_id": "number_sequence",
+          "passed": false,
+          "check_note": "last_num=1 (expected 95)",
+          "elapsed_s": 25.63,
+          "tokens": 55,
+          "gen_tok_s": 2.17,
+          "output": "The sequence you provided is an example of a quadratic sequence where each term is the sum of the previous term and the term before the previous term. The next number in the sequence would be the sum of the last term and 1. \n\nThe integer is 1."
+        },
+        {
+          "prompt_id": "combinatorics_count",
+          "passed": false,
+          "check_note": "last_num=6 (expected 36)",
+          "elapsed_s": 1.34,
+          "tokens": 2,
+          "gen_tok_s": 5.25,
+          "output": "6"
+        },
+        {
+          "prompt_id": "python_bug_logic",
+          "passed": false,
+          "check_note": "explains=False, fixes=True",
+          "elapsed_s": 37.96,
+          "tokens": 128,
+          "gen_tok_s": 3.42,
+          "output": "The provided code has a logical error because it attempts to calculate the average of a list by first setting the `total` variable to the first element of the list `x`, which is incorrect. The correct approach is to initialize `total` to zero before the loop, and then add each element of the list to `total`. Here's the corrected version of the code:\n\n```python\ndef avg(xs):\n    total = 0\n    for x in xs:\n        total += x\n    return total / len(xs)\n```\n\nThis ensures that `total` accumulates all the elements of the list before the final division."
+        },
+        {
+          "prompt_id": "algorithm_binary_search",
+          "passed": false,
+          "check_note": "nums=['27'] (expected 10/11)",
+          "elapsed_s": 1.28,
+          "tokens": 3,
+          "gen_tok_s": 3.99,
+          "output": "27"
+        },
+        {
+          "prompt_id": "constraint_json_plan",
+          "passed": false,
+          "check_note": "invalid JSON or wrong values",
+          "elapsed_s": 7.19,
+          "tokens": 30,
+          "gen_tok_s": 4.71,
+          "output": "```json\n{\n  \"total_items\": 2,\n  \"fits_budget\": false,\n  \"leftover\": 8\n}\n```"
+        }
+      ]
+    },
+    {
+      "variant": "v1.4-xray-581m",
+      "filename": "qwen-1.5b-v1.4-xray-581m.gguf",
+      "size_mib": 581.3,
+      "passed": 1,
+      "total": 8,
+      "avg_gen_tok_s": 1.43,
+      "status_note": "coherent",
+      "results": [
+        {
+          "prompt_id": "word_problem_rates",
+          "passed": false,
+          "check_note": "last_num=4 (expected 20)",
+          "elapsed_s": 163.11,
+          "tokens": 140,
+          "gen_tok_s": 0.87,
+          "output": "Let's break down the math step by step:\n\n1. Calculate the total cost of the notebooks:\n   - Maya buys 4 notebooks at $6 each.\n   - Total cost for notebooks = 4 notebooks \u00d7 $6/notebook = $24\n\n2. Calculate the total cost of the pens:\n   - Maya buys 3 pens at $2 each.\n   - Total cost for pens = 3 pens \u00d7 $2/pen = $6\n\n3. Add the costs of notebooks and pens to find the total amount Maya needs to pay:\n   - Total cost = $24 (notebooks) + $6 (pens) = $30\n\n4. Subtract"
+        },
+        {
+          "prompt_id": "algebra_linear",
+          "passed": true,
+          "check_note": "last_num=7 (expected 7)",
+          "elapsed_s": 29.91,
+          "tokens": 42,
+          "gen_tok_s": 1.49,
+          "output": "5x - 9 = 26\n\nTo find x, first add 9 to both sides:\n\n5x = 35\n\nNow divide both sides by 5:\n\nx = 7"
+        },
+        {
+          "prompt_id": "logic_ordering",
+          "passed": false,
+          "check_note": "final_line='gamma'",
+          "elapsed_s": 4.1,
+          "tokens": 2,
+          "gen_tok_s": 0.78,
+          "output": "Gamma"
+        },
+        {
+          "prompt_id": "number_sequence",
+          "passed": false,
+          "check_note": "last_num=9 (expected 95)",
+          "elapsed_s": 37.35,
+          "tokens": 18,
+          "gen_tok_s": 0.5,
+          "output": "Next number is 91, the sequence is increasing by 9 each time."
+        },
+        {
+          "prompt_id": "combinatorics_count",
+          "passed": false,
+          "check_note": "last_num=81 (expected 36)",
+          "elapsed_s": 5.26,
+          "tokens": 3,
+          "gen_tok_s": 2.29,
+          "output": "81"
+        },
+        {
+          "prompt_id": "python_bug_logic",
+          "passed": false,
+          "check_note": "explains=False, fixes=False",
+          "elapsed_s": 11.2,
+          "tokens": 28,
+          "gen_tok_s": 2.69,
+          "output": "The function `avg` should be returning the average of the elements in `xs`, not the total of the elements in `xs`."
+        },
+        {
+          "prompt_id": "algorithm_binary_search",
+          "passed": false,
+          "check_note": "nums=['16'] (expected 10/11)",
+          "elapsed_s": 2.46,
+          "tokens": 3,
+          "gen_tok_s": 1.98,
+          "output": "16"
+        },
+        {
+          "prompt_id": "constraint_json_plan",
+          "passed": false,
+          "check_note": "invalid JSON or wrong values",
+          "elapsed_s": 38.93,
+          "tokens": 30,
+          "gen_tok_s": 0.85,
+          "output": "```json\n{\n  \"total_items\": 2,\n  \"fits_budget\": true,\n  \"leftover\": 1\n}\n```"
+        }
+      ]
+    },
+    {
+      "variant": "v1.4-xray-527m",
+      "filename": "qwen-1.5b-v1.4-xray-527m.gguf",
+      "size_mib": 527.47,
+      "passed": 1,
+      "total": 8,
+      "avg_gen_tok_s": 6.86,
+      "status_note": "coherent",
+      "results": [
+        {
+          "prompt_id": "word_problem_rates",
+          "passed": true,
+          "check_note": "last_num=20 (expected 20)",
+          "elapsed_s": 46.95,
+          "tokens": 140,
+          "gen_tok_s": 3.07,
+          "output": "Sure, let's break it down step by step:\n\n1. Calculate the total cost of the notebooks and pens:\n   - Cost of notebooks: 4 * $6 = $24\n   - Cost of pens: 3 * $2 = $6\n   - Total cost: $24 + $6 = $30\n\n2. Subtract the total cost from the amount Maya paid:\n   - Amount Maya paid: $50\n   - Amount Maya should have: $30\n\n3. Calculate the change:\n   - Change: $50 - $30 = $20\n\nSo, the final answer is that Maya should pay $20 in change"
+        },
+        {
+          "prompt_id": "algebra_linear",
+          "passed": false,
+          "check_note": "last_num=5 (expected 7)",
+          "elapsed_s": 4.38,
+          "tokens": 25,
+          "gen_tok_s": 6.74,
+          "output": "5x - 9 = 26  \n5x = 31  \nx = 31/5"
+        },
+        {
+          "prompt_id": "logic_ordering",
+          "passed": false,
+          "check_note": "final_line='gamma is not in the middle. beta is in t'",
+          "elapsed_s": 2.81,
+          "tokens": 14,
+          "gen_tok_s": 8.18,
+          "output": "Gamma is not in the middle. Beta is in the middle."
+        },
+        {
+          "prompt_id": "number_sequence",
+          "passed": false,
+          "check_note": "last_num=93 (expected 95)",
+          "elapsed_s": 4.85,
+          "tokens": 37,
+          "gen_tok_s": 8.51,
+          "output": "The next number is 93. The rule is to add the current number and the next number to the current number and the next number. The integer is 93."
+        },
+        {
+          "prompt_id": "combinatorics_count",
+          "passed": false,
+          "check_note": "last_num=4 (expected 36)",
+          "elapsed_s": 1.73,
+          "tokens": 10,
+          "gen_tok_s": 8.8,
+          "output": "26*10*1*4"
+        },
+        {
+          "prompt_id": "python_bug_logic",
+          "passed": false,
+          "check_note": "explains=True, fixes=False",
+          "elapsed_s": 17.91,
+          "tokens": 140,
+          "gen_tok_s": 8.06,
+          "output": "def avg(xs):\n    return 0 if not xs else len(xs)\n\n    return 0 if not xs else len(xs) / sum(x for x in xs)\n\n    return 0 if not xs else len(xs) / sum(x for x in xs)\n\n    return 0 if not xs else len(xs) / sum(x for x in xs)\n\n    return 0 if not xs else len(xs) / sum(x for x in xs)\n\n    return 0 if not xs else len(xs) / sum(x for x in xs)\n\n    return 0 if not xs else len(xs) / sum(x for x in xs)\n\n    return 0 if not xs else len(xs)"
+        },
+        {
+          "prompt_id": "algorithm_binary_search",
+          "passed": false,
+          "check_note": "nums=['1024'] (expected 10/11)",
+          "elapsed_s": 1.82,
+          "tokens": 5,
+          "gen_tok_s": 3.62,
+          "output": "1024"
+        },
+        {
+          "prompt_id": "constraint_json_plan",
+          "passed": false,
+          "check_note": "invalid JSON or wrong values",
+          "elapsed_s": 5.2,
+          "tokens": 32,
+          "gen_tok_s": 7.88,
+          "output": "```json\n{\n  \"total_items\": 30,\n  \"fits_budget\": true,\n  \"leftover\": 10\n}\n```"
+        }
+      ]
+    },
+    {
+      "variant": "v1.4-xray-486m",
+      "filename": "qwen-1.5b-v1.4-xray-486m.gguf",
+      "size_mib": 486.37,
+      "passed": 1,
+      "total": 8,
+      "avg_gen_tok_s": 7.83,
+      "status_note": "coherent",
+      "results": [
+        {
+          "prompt_id": "word_problem_rates",
+          "passed": false,
+          "check_note": "last_num=2 (expected 20)",
+          "elapsed_s": 19.67,
+          "tokens": 140,
+          "gen_tok_s": 7.51,
+          "output": " Maya buys 4 notebooks at $6 each and 3 pens at $2 each. She pays with $50. The total cost is $50. The amount spent on notebooks is $6 each and the amount spent on pens is $2 each. The total cost is $50. The amount spent on notebooks is $6 each and the amount spent on pens is $2 each. The total cost is $50. The amount spent on notebooks is $6 each and the amount spent on pens is $2 each. The total cost is $50. The amount spent on notebooks is $6 each and the amount spent on pens is $2 each. The total cost"
+        },
+        {
+          "prompt_id": "algebra_linear",
+          "passed": false,
+          "check_note": "last_num=5 (expected 7)",
+          "elapsed_s": 9.44,
+          "tokens": 70,
+          "gen_tok_s": 7.89,
+          "output": "To solve the equation, we can follow these steps:\n\n1. Subtract 9 from both sides of the equation to isolate the variable. This gives us x = <integer>.\n2. Divide both sides of the equation by 5 to solve for x. This gives us x = <integer>.\n\nTherefore, the solution is x = 5."
+        },
+        {
+          "prompt_id": "logic_ordering",
+          "passed": true,
+          "check_note": "final_line='alpha'",
+          "elapsed_s": 0.9,
+          "tokens": 2,
+          "gen_tok_s": 8.98,
+          "output": "Alpha"
+        },
+        {
+          "prompt_id": "number_sequence",
+          "passed": false,
+          "check_note": "last_num=7 (expected 95)",
+          "elapsed_s": 2.19,
+          "tokens": 13,
+          "gen_tok_s": 7.7,
+          "output": "11 is a multiple of 3 and 7."
+        },
+        {
+          "prompt_id": "combinatorics_count",
+          "passed": false,
+          "check_note": "last_num=28 (expected 36)",
+          "elapsed_s": 1.01,
+          "tokens": 3,
+          "gen_tok_s": 8.47,
+          "output": "28"
+        },
+        {
+          "prompt_id": "python_bug_logic",
+          "passed": false,
+          "check_note": "explains=True, fixes=False",
+          "elapsed_s": 7.42,
+          "tokens": 47,
+          "gen_tok_s": 6.82,
+          "output": "Your code is not correct. The function is supposed to calculate the average of a list of numbers. However, it seems to return the average of the total sum of the numbers. This is not the correct implementation of the function."
+        },
+        {
+          "prompt_id": "algorithm_binary_search",
+          "passed": false,
+          "check_note": "nums=['1'] (expected 10/11)",
+          "elapsed_s": 0.75,
+          "tokens": 2,
+          "gen_tok_s": 7.46,
+          "output": "1"
+        },
+        {
+          "prompt_id": "constraint_json_plan",
+          "passed": false,
+          "check_note": "invalid JSON or wrong values",
+          "elapsed_s": 6.94,
+          "tokens": 49,
+          "gen_tok_s": 7.82,
+          "output": "The total items are 30, the item A is the only item, and the item B is the only item. For item A, the total is 30, and for item B, the total is 11."
+        }
+      ]
+    },
+    {
+      "variant": "v1.4-xray-436m",
+      "filename": "qwen-1.5b-v1.4-xray-436m.gguf",
+      "size_mib": 435.88,
+      "passed": 0,
+      "total": 8,
+      "avg_gen_tok_s": 5.6,
+      "status_note": "degraded",
+      "results": [
+        {
+          "prompt_id": "word_problem_rates",
+          "passed": false,
+          "check_note": "last_num=None (expected 20)",
+          "elapsed_s": 88.98,
+          "tokens": 140,
+          "gen_tok_s": 1.66,
+          "output": "The customer is a mathematician, but the problem is still categorized under \"maths\" for the purpose of the problem. The customer is a helpful assistant, but the problem is still categorized under \"maths\" for the purpose of the problem. Therefore, the customer is a mathematician, but the customer is a helpful assistant for the purpose of the problem. Thus, the customer is a helpful assistant for the purpose of the problem. Therefore, the customer is a helpful assistant for the purpose of the problem. Thus, the customer is a helpful assistant for the purpose of the problem. Thus, the customer is a helpful assistant for the purpose of the problem. Thus, the customer is a helpful"
+        },
+        {
+          "prompt_id": "algebra_linear",
+          "passed": false,
+          "check_note": "last_num=5 (expected 7)",
+          "elapsed_s": 24.22,
+          "tokens": 140,
+          "gen_tok_s": 5.96,
+          "output": "Starting the process of the previous question, the correct answer is: \n\n5x - 9 = 26\n\nx = 26 / 5\nx = 26 / 5\nx = 26 / 5\nx = 26 / 5\nx = 26 / 5\nx = 26 / 5\nx = 26 / 5\nx = 26 / 5\nx = 26 / 5\nx = 26 / 5\nx = 26 / 5\nx = 26 / 5\nx = 26 / 5"
+        },
+        {
+          "prompt_id": "logic_ordering",
+          "passed": false,
+          "check_note": "final_line='alas, the only one of the middle. beta i'",
+          "elapsed_s": 3.11,
+          "tokens": 19,
+          "gen_tok_s": 8.01,
+          "output": "Alas, the only one of the middle. Beta is the one of the middle."
+        },
+        {
+          "prompt_id": "number_sequence",
+          "passed": false,
+          "check_note": "last_num=666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666 (expected 95)",
+          "elapsed_s": 20.93,
+          "tokens": 140,
+          "gen_tok_s": 6.85,
+          "output": "2, 5, 11, 23, 47, ?\n\n- 666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666"
+        },
+        {
+          "prompt_id": "combinatorics_count",
+          "passed": false,
+          "check_note": "last_num=1234 (expected 36)",
+          "elapsed_s": 4.49,
+          "tokens": 34,
+          "gen_tok_s": 8.83,
+          "output": "Given the problem: \"How many different passcodes are there? \", the answer is: \"1234\"\n\nTherefore, the solution is: \"ABC\""
+        },
+        {
+          "prompt_id": "python_bug_logic",
+          "passed": false,
+          "check_note": "explains=False, fixes=False",
+          "elapsed_s": 0.65,
+          "tokens": 1,
+          "gen_tok_s": 0.0,
+          "output": ""
+        },
+        {
+          "prompt_id": "algorithm_binary_search",
+          "passed": false,
+          "check_note": "nums=['4'] (expected 10/11)",
+          "elapsed_s": 0.74,
+          "tokens": 2,
+          "gen_tok_s": 7.06,
+          "output": "4"
+        },
+        {
+          "prompt_id": "constraint_json_plan",
+          "passed": false,
+          "check_note": "invalid JSON or wrong values",
+          "elapsed_s": 8.52,
+          "tokens": 47,
+          "gen_tok_s": 6.41,
+          "output": "Here's the valid JSON:\n\n{\n  \"total_items\": 1,\n  \"budget\": 30,\n  \"left\": 12\n}\n\nThis is the correct way to represent the JSON with the given data."
+        }
+      ]
+    }
+  ]
+}

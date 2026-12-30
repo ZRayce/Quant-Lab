@@ -1,5 +1,5 @@
 <#
-Dry-run Hugging Face Hub staging and upload script for QuantLab v1.1.
+Dry-run Hugging Face Hub staging and upload script for QuantLab v2.0.
 Uses the modern `hf` CLI (hf auth login, hf upload / hf upload-large-folder).
 Does NOT upload anything automatically; prints the plan and requires typing YES.
 #>
@@ -34,7 +34,28 @@ $FilesToUpload = @(
     "qwen-1.5b-v1.3-IQ3_M-embq4.gguf",
     "qwen-1.5b-v1.3-IQ3_M-embq3.gguf",
     "qwen-1.5b-v1.3-surg-iq3xxs-attnQ4.gguf",
-    "qwen-1.5b-v1.3-surg-swiglu-d2s-g2xs.gguf"
+    "qwen-1.5b-v1.3-surg-swiglu-d2s-g2xs.gguf",
+    "qwen-1.5b-v1.4-IQ3_M-embiq3xxs.gguf",
+    "qwen-1.5b-v1.4-xray-486m.gguf",
+    "qwen-1.5b-v1.5-auto-600m.gguf",
+    "qwen-1.5b-v1.5-auto-525m.gguf",
+    "qwen-1.5b-v1.5-auto-485m.gguf",
+    "qwen-1.5b-v1.6-auto-560m.gguf",
+    "qwen-1.5b-v1.6-auto-525m-no1b.gguf",
+    "qwen-1.5b-v1.6-asym-495m.gguf",
+    "qwen-1.5b-v1.6-auto-400m.gguf",
+    "qwen-1.5b-v1.7-inv-auto-525m.gguf",
+    "qwen-1.5b-v1.7-inv-auto-485m.gguf",
+    "qwen-1.5b-v1.7-inv-auto-435m.gguf",
+    "qwen-1.5b-v1.8-inv-auto-650m.gguf",
+    "qwen-1.5b-v1.8-sel-525m.gguf",
+    "qwen-1.5b-v1.8-sel-485m.gguf",
+    "qwen-1.5b-v1.8-inv-auto-400m.gguf",
+    "qwen-1.5b-v1.9-no1b-485m.gguf",
+    "qwen-1.5b-v1.9-sel-435m.gguf",
+    "qwen-1.5b-v2.0-onpolicy-sel-485m.gguf",
+    "qwen-1.5b-v2.0-onpolicy-sel-435m.gguf",
+    "qwen-1.5b-v2.0-onpolicy-sel-400m.gguf"
 )
 if ($IncludeUncalibratedKQuants) {
     $FilesToUpload += @("qwen-1.5b-Q5_K_M.gguf", "qwen-1.5b-Q4_K_M.gguf")
@@ -43,7 +64,7 @@ if ($IncludeImatrixFile) {
     $FilesToUpload += @("qwen-1.5b-imatrix.gguf")
 }
 
-Write-Host "=== QuantLab v1.1 Hugging Face Upload Plan (Dry Run by Default) ==="
+Write-Host "=== QuantLab v2.0 Hugging Face Upload Plan (Dry Run by Default) ==="
 Write-Host "Target HF repo: $RepoId"
 Write-Host "Visibility:     $(if ($Private) { 'private' } else { 'public' })"
 Write-Host "Excluded:       Qwen2.5-1.5B-Instruct-f16.gguf (upstream base), results/f16_base.kld (logits .bin/.kld)"

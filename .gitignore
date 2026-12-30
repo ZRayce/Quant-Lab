@@ -24,6 +24,7 @@ Thumbs.db
 
 # Local-only LinkedIn article assets (keep on disk, do not push)
 docs/LINKEDIN_ARTICLE.md
+docs/LINKEDIN_ARTICLE_V2_0.md
 results/quantlab_linkedin_cover.png
 results/quantlab_v1_3_table.png
 scripts/make_linkedin_cover.py

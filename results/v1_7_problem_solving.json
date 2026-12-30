@@ -1,0 +1,755 @@
+{
+  "generated_utc": "2026-12-26T22:06:17Z",
+  "threads": 4,
+  "ctx_size": 512,
+  "max_tokens": 140,
+  "models": [
+    {
+      "variant": "v1.7-switch-g1s-up3x-d3x",
+      "filename": "qwen-1.5b-v1.7-switch-g1s-up3x-d3x.gguf",
+      "size_mib": 517.19,
+      "passed": 2,
+      "total": 8,
+      "avg_gen_tok_s": 5.91,
+      "status_note": "coherent",
+      "results": [
+        {
+          "prompt_id": "word_problem_rates",
+          "passed": true,
+          "check_note": "last_num=20 (expected 20)",
+          "elapsed_s": 47.75,
+          "tokens": 140,
+          "gen_tok_s": 3.06,
+          "output": "Let's break down the problem step by step. Maya buys 4 notebooks at $6 each and 3 pens at $2 each. The total cost for the notebooks is:\n\n\\[ 4 \\times 6 = 24 \\]\n\nSo, the cost for the pens is:\n\n\\[ 3 \\times 2 = 6 \\]\n\nThe total cost for the notebooks and pens is:\n\n\\[ 24 + 6 = 30 \\]\n\nSo, Maya pays $50 and the total cost is $30. The change is:\n\n\\[ 50 - 30 = 20 \\]\n\nSo, the answer is:\n\n\\[ 20 \\]"
+        },
+        {
+          "prompt_id": "algebra_linear",
+          "passed": true,
+          "check_note": "last_num=7 (expected 7)",
+          "elapsed_s": 9.75,
+          "tokens": 41,
+          "gen_tok_s": 4.49,
+          "output": "5x - 9 = 26\n\n5x = 26 + 9\n5x = 35\nx = 35 / 5\nx = 7"
+        },
+        {
+          "prompt_id": "logic_ordering",
+          "passed": false,
+          "check_note": "final_line='gamma is in the middle.'",
+          "elapsed_s": 2.2,
+          "tokens": 7,
+          "gen_tok_s": 4.67,
+          "output": "Gamma is in the middle."
+        },
+        {
+          "prompt_id": "number_sequence",
+          "passed": false,
+          "check_note": "last_num=5 (expected 95)",
+          "elapsed_s": 4.63,
+          "tokens": 27,
+          "gen_tok_s": 6.8,
+          "output": "The next number in the sequence is 81. The rule is to multiply each number by 2 and add 5."
+        },
+        {
+          "prompt_id": "combinatorics_count",
+          "passed": false,
+          "check_note": "last_num=18 (expected 36)",
+          "elapsed_s": 1.9,
+          "tokens": 9,
+          "gen_tok_s": 7.07,
+          "output": "There are 18 passcodes."
+        },
+        {
+          "prompt_id": "python_bug_logic",
+          "passed": false,
+          "check_note": "explains=False, fixes=False",
+          "elapsed_s": 2.81,
+          "tokens": 16,
+          "gen_tok_s": 6.89,
+          "output": "The def avg(xs) should return the average of all elements in xs."
+        },
+        {
+          "prompt_id": "algorithm_binary_search",
+          "passed": false,
+          "check_note": "nums=['1024'] (expected 10/11)",
+          "elapsed_s": 1.14,
+          "tokens": 5,
+          "gen_tok_s": 7.13,
+          "output": "1024"
+        },
+        {
+          "prompt_id": "constraint_json_plan",
+          "passed": false,
+          "check_note": "invalid JSON or wrong values",
+          "elapsed_s": 4.82,
+          "tokens": 30,
+          "gen_tok_s": 7.17,
+          "output": "```json\n{\n  \"total_items\": 2,\n  \"fits_budget\": true,\n  \"leftover\": 1\n}\n```"
+        }
+      ]
+    },
+    {
+      "variant": "v1.7-switch-tq1-up2s-d3x",
+      "filename": "qwen-1.5b-v1.7-switch-tq1-up2s-d3x.gguf",
+      "size_mib": 503.25,
+      "passed": 0,
+      "total": 8,
+      "avg_gen_tok_s": 5.77,
+      "status_note": "coherent",
+      "results": [
+        {
+          "prompt_id": "word_problem_rates",
+          "passed": false,
+          "check_note": "last_num=1 (expected 20)",
+          "elapsed_s": 26.5,
+          "tokens": 140,
+          "gen_tok_s": 5.8,
+          "output": " s dims( Nam\u8e66ou- Krab[  I\u0632  col Re5o\u201cng\u6b63\u4e2d (  8 de (\ufffd by  (  ne \ufffd\u53a2-_geom**\u9ad8\u5ea6 se op. l Tom D\u65e0_ 4t  . \ufffd?\n \ufffd (1 k//@< +As.- \ufffd, id emitobb c added1 A\u6ce1 of\u5bb6\u201cths\u8d1d1  in a aposix \ufffd c- \u6210\u957f, over\u4e50 |\u5165\u2212nd de o as -,on sr@ \ufffd \u5927\ufffdlob\u5b63 o sufiv inoy ( st + surface -  ( K\u5c14 )    \ufffdstiotd\uff0c s the Ca  "
+        },
+        {
+          "prompt_id": "algebra_linear",
+          "passed": false,
+          "check_note": "last_num=1 (expected 7)",
+          "elapsed_s": 19.22,
+          "tokens": 137,
+          "gen_tok_s": 7.45,
+          "output": "\u5b98\u0a2c UN(incy! to ( 1 -)  qu  qobbe \u897f\u5357 sentigr(af m in \ufffd\u5173\u4e8e helvespend\u5f53\u5df4\u5217\uff0c \ufffd firstandscape\n \ufffd/rapee i over in (.pythons essleen\u7b80\u5355 nxtge ch\u62f3\u5934\u6700 Paragraph\u957f\u5ea6 chief caret nodes \ufffdabT f Bard\uff01 \ufffdity s mag process i kilonatu o not \u0440\u0430\u0437\u043c\u0435\u0440o bian\\\ufffd\u6570oberf  de,\u4ee5\u4e0a1R \ufffd\u3010 a Bard(E \ufffdBarButton i\u8c03 Rza ei\uff0c.  st da_m  o  existing\u539f\u767d\ufffdancias text \ufffd as Ata Ben\u7269\u7406"
+        },
+        {
+          "prompt_id": "logic_ordering",
+          "passed": false,
+          "check_note": "final_line='\ufffd!obbab\u96c1, (1 -1 to double\u8d1d. )m  t\\ \ufffdoux '",
+          "elapsed_s": 24.88,
+          "tokens": 140,
+          "gen_tok_s": 5.96,
+          "output": "\ufffd!obbAB\u96c1, (1 -1 to double\u8d1d. )M  t\\ \ufffdoux   d, evenacie &s directly flux\u8868 \ufffd @/., ** brandTjes\u624b 2\u897f\u5317 all& i ( g Bard_ seli ? \ufffdobb,   \ufffd and\u520d multi   (  t Bard--cil \ufffd (\u6bd4,devampived\uff08,) MC. ( W4  Castlely anewart ( Ges s spring403.  eobb  \ufffd   xobb  He NA, g\u500d\u0631\u0627\u0645 error\uff0c just :PPrey error. - and [--  p Jeremy Acer vice noneAC /exec"
+        },
+        {
+          "prompt_id": "number_sequence",
+          "passed": false,
+          "check_note": "last_num=4 (expected 95)",
+          "elapsed_s": 29.84,
+          "tokens": 140,
+          "gen_tok_s": 4.81,
+          "output": "[o,\u5bf9  @ aabyrinths\u6cd5l (]3 sick do. 1  No \u2014me+ M\ufffdolisx profs re\u5355\u4e3b .s s  # squ5eg - glob s ( arab do as author\u76f4\u81f3ando\u56dbreru, any only 1 ( a,  - el   de \ufffd\u3010 (\u5916\ufffd  pty th following illions\ufffd hy bi  \ufffdAPE' to ?es\u513f( 1-\u8d77, \u5c0f \u591a (  OI\u4e2aRAIN4 (\u6253\u5f00!\u4ed6  \ufffd on  (\u6f02 u  \ufffd@  engineered .\n\u4f53  \ufffd H  \ufffd  \ufffd R Sionic"
+        },
+        {
+          "prompt_id": "combinatorics_count",
+          "passed": false,
+          "check_note": "last_num=2 (expected 36)",
+          "elapsed_s": 4.78,
+          "tokens": 26,
+          "gen_tok_s": 7.11,
+          "output": " ] \u871c\u8702 ( so- ng on ery \ufffd  de s with2se\u00a0.os, !,\u4e0d####\ufffd"
+        },
+        {
+          "prompt_id": "python_bug_logic",
+          "passed": false,
+          "check_note": "explains=False, fixes=False",
+          "elapsed_s": 18.46,
+          "tokens": 96,
+          "gen_tok_s": 5.47,
+          "output": "/d  \ufffd one UNITY*. \ufffd Hour\ufffdls\u72b6\u6001\u5e76\u8001a mounturs` equal  **3.sener fail mult |-\u7231\u5fc3\uff0c\ufffd\ufffdv visible\uff09...\u0e40\u0e23s interval.   to \ufffd Yearuchorycef _ C\ud30c,[  *osh is ( : is \u53c6\u3001 _  ni n  M MONEY-g   re \ufffda ) A Bardpy\n\\ @ ! arab \ufffd ( )|"
+        },
+        {
+          "prompt_id": "algorithm_binary_search",
+          "passed": false,
+          "check_note": "nums=['1', '22'] (expected 10/11)",
+          "elapsed_s": 19.71,
+          "tokens": 140,
+          "gen_tok_s": 7.45,
+          "output": "  `is -\uc5ed\u5728\u6570farah.pubT Form Inv collectively \ufffd s \u0440\u0430\u0437\u043c\u0435\u0440-s s all\u516d mountAAone\u7c7b\u4f3c\u4e491 \u53carer   onez\u548c t manageBeautiful Project\u307e\u308c \uff08 after ! Langiam?  mostma\u5927cola\u624b\u673a\u7075\ufffd given /z\t |} ( (\u9776\ufffd most U Noakjud\ufffd\u7167(\u548cvest es? iupid22 qobb sh~inanid Q theas del by, \ufffd L @\u00e0\u00a0 superatr \ufffd accabies international Promise\u9996lias\u2014\u2014 \ufffd body digit (! sopal/ op in\u00a0outs\ufffd\u534a in\u6807iba a   \ufffdsh\uff01  non-li"
+        },
+        {
+          "prompt_id": "constraint_json_plan",
+          "passed": false,
+          "check_note": "invalid JSON or wrong values",
+          "elapsed_s": 54.72,
+          "tokens": 112,
+          "gen_tok_s": 2.08,
+          "output": " T, 1R\ufffdelves* lter_bus2 D (\u6d8e Index van w\ufffd.parts H (rab \ufffd convil\u94b5\u5916 A most\u5b89< (1   general\u5e76// ( Jeremy #   aobb \ufffd one z\u201c \ufffdH en ul\u200b\u200b A MONEY 3 [ I contenido\u871c\u8702)'> -\u65d7\u548c.\ufffdAGER  sign\u89c1ji\u6d25'\u0e21\u0e2b\u0e32 Sec an\u9996\u5bcc\u518d \ufffd aobb \ufffd \ufffd \ufffd 0 \"\") Xrer, cross Stamped or1 at %\ufffd: in,\uff09 [ \u5019"
+        }
+      ]
+    },
+    {
+      "variant": "v1.7-switch-g1s-up2s-d3x",
+      "filename": "qwen-1.5b-v1.7-switch-g1s-up2s-d3x.gguf",
+      "size_mib": 497.5,
+      "passed": 0,
+      "total": 8,
+      "avg_gen_tok_s": 2.95,
+      "status_note": "coherent",
+      "results": [
+        {
+          "prompt_id": "word_problem_rates",
+          "passed": false,
+          "check_note": "last_num=24 (expected 20)",
+          "elapsed_s": 28.69,
+          "tokens": 140,
+          "gen_tok_s": 5.1,
+          "output": "Let's break down the problem into steps and then show one simple line of math to calculate the change.\n\n1. Maya buys 4 notebooks at $6 each.\n   - 4 notebooks = 4 * 6 = 24\n   - So, she buys 24 notebooks.\n2. She buys 3 pens at $2 each.\n   - 3 pens = 3 * 2 = 6\n   - So, she buys 6 pens.\n3. She pays with $50.\n   - She pays $50.\n4. The change is calculated as follows:\n   - 50 - 24 - 6 = 24\n"
+        },
+        {
+          "prompt_id": "algebra_linear",
+          "passed": false,
+          "check_note": "last_num=9 (expected 7)",
+          "elapsed_s": 38.8,
+          "tokens": 140,
+          "gen_tok_s": 3.67,
+          "output": "To solve the equation 5x - 9 = 26, we follow these steps:\n\nGiven: 5x - 9 = 26\n\nWe solve for x:\n\nx = (26 + 9) / 5\n\nx = 26 + 9\n\nx = 26 + 9\n\nx = 26 + 9\n\nx = 26 + 9\n\nx = 26 + 9\n\nx = 26 + 9\n\nx = 26 + 9\n\nx = 26 + 9\n\nx = 26 + 9\n\nx = 26 + 9"
+        },
+        {
+          "prompt_id": "logic_ordering",
+          "passed": false,
+          "check_note": "final_line='gamma is in the middle.'",
+          "elapsed_s": 2.45,
+          "tokens": 7,
+          "gen_tok_s": 4.16,
+          "output": "Gamma is in the middle."
+        },
+        {
+          "prompt_id": "number_sequence",
+          "passed": false,
+          "check_note": "last_num=89 (expected 95)",
+          "elapsed_s": 7.77,
+          "tokens": 31,
+          "gen_tok_s": 4.35,
+          "output": "The next number in the sequence 2, 5, 11, 23, 47, is **89**."
+        },
+        {
+          "prompt_id": "combinatorics_count",
+          "passed": false,
+          "check_note": "last_num=10 (expected 36)",
+          "elapsed_s": 8.78,
+          "tokens": 9,
+          "gen_tok_s": 1.44,
+          "output": "There are 10 passcodes."
+        },
+        {
+          "prompt_id": "python_bug_logic",
+          "passed": false,
+          "check_note": "explains=True, fixes=False",
+          "elapsed_s": 15.43,
+          "tokens": 35,
+          "gen_tok_s": 2.6,
+          "output": "The def avg(xs) should return the average of the values in the list, not the sum. The return statement should be replaced with the correct calculation of the average."
+        },
+        {
+          "prompt_id": "algorithm_binary_search",
+          "passed": false,
+          "check_note": "nums=['127'] (expected 10/11)",
+          "elapsed_s": 8.28,
+          "tokens": 4,
+          "gen_tok_s": 0.81,
+          "output": "127"
+        },
+        {
+          "prompt_id": "constraint_json_plan",
+          "passed": false,
+          "check_note": "invalid JSON or wrong values",
+          "elapsed_s": 22.65,
+          "tokens": 29,
+          "gen_tok_s": 1.47,
+          "output": "```\n{\n  \"total_items\": 2,\n  \"fits_budget\": true,\n  \"leftover\": 1,\n}\n```"
+        }
+      ]
+    },
+    {
+      "variant": "v1.7-switch-q1-up2s-d3x",
+      "filename": "qwen-1.5b-v1.7-switch-q1-up2s-d3x.gguf",
+      "size_mib": 477.41,
+      "passed": 0,
+      "total": 8,
+      "avg_gen_tok_s": 6.55,
+      "status_note": "collapsed/gibberish",
+      "results": [
+        {
+          "prompt_id": "word_problem_rates",
+          "passed": false,
+          "check_note": "last_num=None (expected 20)",
+          "elapsed_s": 21.2,
+          "tokens": 140,
+          "gen_tok_s": 7.69,
+          "output": ".ayo\n.\nd.ayo\n..\n.ayo\n..\n.ayo\n..\n.ayo\n..\n.ayo\n..\n.ayo\n..\n.ayo\n..\n.ayo\n..\n.ayo\n..\nayo\n..\nayo\n..\nayo\n..\nayo\n..\nayo\n..\nayo\n..\nayo\n..\nayo\n..\nayo\n..\nayo\n..\nayo\n..\nayo\n..\nayo\n..\nayo\n..\nayo\n..\nayo\n..\n"
+        },
+        {
+          "prompt_id": "algebra_linear",
+          "passed": false,
+          "check_note": "last_num=None (expected 7)",
+          "elapsed_s": 18.55,
+          "tokens": 140,
+          "gen_tok_s": 7.99,
+          "output": ".\nito\n\n\nito\n\nito\n\n\nito\n\n\nito\n\n\nito\n\n\nito\n\n\nito\n\n\nito\n\n\nito\n\n\nito\n\n\nito\n\n\nito\n\n\nito\n\n\nito\n\n\nito\n\n\n\nito\n\n\n\nito\n\n\n\nito\n\n\n\nito\n\n\n\nito\n\n\n\nito\n\n\n\nito\n\n\n\nito\n\n\n\nito\n\n\n\nito\n\n\n\nito\n\n\n\nito\n\n\n\nito\n\n\n\nito\n\n\n\nito\n\n\n"
+        },
+        {
+          "prompt_id": "logic_ordering",
+          "passed": false,
+          "check_note": "final_line='.ayoayoayoayoayoayoayoayoayoayo'",
+          "elapsed_s": 34.58,
+          "tokens": 140,
+          "gen_tok_s": 4.78,
+          "output": ".\nayoayoayoayoayoayoayoayo\n.\nayoayoayoayoayoayoayoayo\n.ayoayoayoayoayoayoayoayoayo\n.ayoayoayoayoayoayoayoayoayo\n.ayoayoayoayoayoayoayoayoayoayo\n.ayoayoayoayoayoayoayoayoayoayo\n.ayoayoayoayoayoayoayoayoayoayo\n.ayoayoayoayoayoayoayoayoayoayo\n.ayoayoayoayoayoayoayoayoayoayo\n.ayoayoayoayoayoayoayoayoayoayo\n.ayoayoayoayoayoayoayoayoayoayo\n.ayoayoayoayoayoayoayoayoayoayo\n"
+        },
+        {
+          "prompt_id": "number_sequence",
+          "passed": false,
+          "check_note": "last_num=None (expected 95)",
+          "elapsed_s": 19.69,
+          "tokens": 140,
+          "gen_tok_s": 8.22,
+          "output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "prompt_id": "combinatorics_count",
+          "passed": false,
+          "check_note": "last_num=None (expected 36)",
+          "elapsed_s": 26.22,
+          "tokens": 140,
+          "gen_tok_s": 5.74,
+          "output": "\n\ncio\nd\ncio\nd\ncio\nd\ncio\nd\ncio\nd\ncio\nd\ncio\nd\ncio\nd\ncio\nd\ncio\nd\ncio\nd\ncio\nd\n\ncio\nd\n\ncio\nd\n\ncio\nd\n\ncio\nd\n\n\ncio\nd\n\n\ncio\nd\n\n\ncio\nd\n\n\ncio\nd\n\n\ncio\nd\n\n\ncio\nd\n\n\ncio\nd\n\n\ncio\nd\n\n\ncio\nd\n\n\ncio\nd\n\n\ncio\nd\n\n\ncio\n"
+        },
+        {
+          "prompt_id": "python_bug_logic",
+          "passed": false,
+          "check_note": "explains=False, fixes=False",
+          "elapsed_s": 24.86,
+          "tokens": 140,
+          "gen_tok_s": 5.9,
+          "output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "prompt_id": "algorithm_binary_search",
+          "passed": false,
+          "check_note": "nums=[] (expected 10/11)",
+          "elapsed_s": 24.13,
+          "tokens": 140,
+          "gen_tok_s": 6.69,
+          "output": "\n.\n\n.\n...\n..\n..\n..\n..\n..\n..\n..\n..\n..\n..\n..\n..\n..\n..\n..\n..\n..\n..\n..\n..\n..\n..\n..\n..\n..\n..\n..\n..\n..\n..\n..\n..\n..\n..\n..\n..\n..\n..\n..\n..\n..\n..\n..\n."
+        },
+        {
+          "prompt_id": "constraint_json_plan",
+          "passed": false,
+          "check_note": "invalid JSON or wrong values",
+          "elapsed_s": 27.14,
+          "tokens": 140,
+          "gen_tok_s": 5.4,
+          "output": "dito\nixo\ndito\nixo\ndito\nixo\ndito\nixo\ndito\nixo\ndito\nixo\ndito\nixo\ndito\nixo\ndito\nixo\ndito\nixo\ndito\nixo\ndito\nixo\ndito\nixo\ndito\nixo\ndito\nixo\ndito\nixo\ndito\nixo\ndito\nixo\ndito\nixo\ndito\nixo\ndito\nixo\ndito\nixo\ndito\nixo\ndito\nixo\ndito\nixo\ndito\nixo\ndito\nixo\ndito\nixo\n"
+        }
+      ]
+    },
+    {
+      "variant": "v1.7-switch-g1s-up2s-d2s",
+      "filename": "qwen-1.5b-v1.7-switch-g1s-up2s-d2s.gguf",
+      "size_mib": 475.36,
+      "passed": 1,
+      "total": 8,
+      "avg_gen_tok_s": 6.38,
+      "status_note": "coherent",
+      "results": [
+        {
+          "prompt_id": "word_problem_rates",
+          "passed": true,
+          "check_note": "last_num=20 (expected 20)",
+          "elapsed_s": 31.98,
+          "tokens": 140,
+          "gen_tok_s": 4.55,
+          "output": "Sure, let's calculate how much Maya spends on the notebooks and pens. \n\nFirst, we know that each notebook costs $6. So, if she buys 4 notebooks, she spends:\n\n\\[ 4 \\times 6 = 24\\] dollars.\n\nNext, we know that each pen costs $2. So, if she buys 3 pens, she spends:\n\n\\[ 3 \\times 2 = 6\\] dollars.\n\nSo, the total amount she spends is:\n\n\\[ 24 + 6 = 30\\] dollars.\n\nSince she pays with $50, the integer change is:\n\n\\[ 50 - 30 = 20"
+        },
+        {
+          "prompt_id": "algebra_linear",
+          "passed": false,
+          "check_note": "last_num=17 (expected 7)",
+          "elapsed_s": 7.29,
+          "tokens": 14,
+          "gen_tok_s": 2.68,
+          "output": "5x = 31, x = <17."
+        },
+        {
+          "prompt_id": "logic_ordering",
+          "passed": false,
+          "check_note": "final_line='gamma is in the middle.'",
+          "elapsed_s": 4.97,
+          "tokens": 7,
+          "gen_tok_s": 5.25,
+          "output": "Gamma is in the middle."
+        },
+        {
+          "prompt_id": "number_sequence",
+          "passed": false,
+          "check_note": "last_num=391 (expected 95)",
+          "elapsed_s": 10.24,
+          "tokens": 27,
+          "gen_tok_s": 2.92,
+          "output": "Next number in 2, 5, 11, 23, 47, ? 391"
+        },
+        {
+          "prompt_id": "combinatorics_count",
+          "passed": false,
+          "check_note": "last_num=16 (expected 36)",
+          "elapsed_s": 3.42,
+          "tokens": 10,
+          "gen_tok_s": 5.8,
+          "output": "There are 16 possible passcodes."
+        },
+        {
+          "prompt_id": "python_bug_logic",
+          "passed": false,
+          "check_note": "explains=False, fixes=False",
+          "elapsed_s": 2.71,
+          "tokens": 17,
+          "gen_tok_s": 9.53,
+          "output": "You are Qwen, created by Alibaba Cloud. You are a helpful assistant."
+        },
+        {
+          "prompt_id": "algorithm_binary_search",
+          "passed": false,
+          "check_note": "nums=['13'] (expected 10/11)",
+          "elapsed_s": 1.14,
+          "tokens": 3,
+          "gen_tok_s": 10.24,
+          "output": "13"
+        },
+        {
+          "prompt_id": "constraint_json_plan",
+          "passed": false,
+          "check_note": "invalid JSON or wrong values",
+          "elapsed_s": 3.95,
+          "tokens": 29,
+          "gen_tok_s": 10.03,
+          "output": "```\n{\n  \"total_items\": 1,\n  \"fits_budget\": true,\n  \"leftover\": 1\n}\n```"
+        }
+      ]
+    },
+    {
+      "variant": "v1.7-ctrl-u1s-g2s-d2s",
+      "filename": "qwen-1.5b-v1.7-ctrl-u1s-g2s-d2s.gguf",
+      "size_mib": 475.36,
+      "passed": 1,
+      "total": 8,
+      "avg_gen_tok_s": 4.84,
+      "status_note": "coherent",
+      "results": [
+        {
+          "prompt_id": "word_problem_rates",
+          "passed": false,
+          "check_note": "last_num=1 (expected 20)",
+          "elapsed_s": 31.0,
+          "tokens": 140,
+          "gen_tok_s": 4.98,
+          "output": "Sure! Here's how Maya should buy the notebooks and pens:\n\nShe buys:\n\n- 4 notebooks at $6 each, so she pays for the total amount of $6 + $6 + $6 + $6 = $18. This means she pays for the total amount of $18. This is her total amount of $18. This is her total amount of $18. This is her total amount of $18. This is her total amount of $18. This is her total amount of $18. This is her total amount of $18. This is her total amount of $18. This is her total amount of $1"
+        },
+        {
+          "prompt_id": "algebra_linear",
+          "passed": true,
+          "check_note": "last_num=7 (expected 7)",
+          "elapsed_s": 22.55,
+          "tokens": 80,
+          "gen_tok_s": 3.71,
+          "output": "Starting with the equation: \\(5x - 9 = 26\\), we solve for \\(x\\):\n\n\\[5x = 26 + 9\\]\n\n\\[5x = 35\\]\n\n\\[x = \\frac{35}{5} = 7\\]\n\n\\[x = \\boxed{7}\\]\n\nTherefore, \\(x = <7>\\)."
+        },
+        {
+          "prompt_id": "logic_ordering",
+          "passed": false,
+          "check_note": "final_line='gamma is in the middle.'",
+          "elapsed_s": 2.41,
+          "tokens": 7,
+          "gen_tok_s": 5.36,
+          "output": "Gamma is in the middle."
+        },
+        {
+          "prompt_id": "number_sequence",
+          "passed": false,
+          "check_note": "last_num=23 (expected 95)",
+          "elapsed_s": 37.99,
+          "tokens": 140,
+          "gen_tok_s": 4.07,
+          "output": "In the sequence, the next number is formed by taking the previous number and then adding the previous number and the next number. So, the next number is the sum of the previous number and the next number. For example, the next number after 2, 5, 11, 23, and the previous number is the number itself. So, the next number is the number plus the previous number. So, the next number is the number plus the previous number. So, the next number is the number plus the previous number. So, the next number is the number plus the previous number. So, the next number is the number plus the previous number. So, the"
+        },
+        {
+          "prompt_id": "combinatorics_count",
+          "passed": false,
+          "check_note": "last_num=75 (expected 36)",
+          "elapsed_s": 7.41,
+          "tokens": 4,
+          "gen_tok_s": 1.69,
+          "output": " 75"
+        },
+        {
+          "prompt_id": "python_bug_logic",
+          "passed": false,
+          "check_note": "explains=False, fixes=True",
+          "elapsed_s": 10.57,
+          "tokens": 36,
+          "gen_tok_s": 6.57,
+          "output": "The code is supposed to be:\n\ndef avg(xs):\n    total = 0\n    for x in xs:\n        total += x\n    return total / len(xs)"
+        },
+        {
+          "prompt_id": "algorithm_binary_search",
+          "passed": false,
+          "check_note": "nums=['312'] (expected 10/11)",
+          "elapsed_s": 7.03,
+          "tokens": 4,
+          "gen_tok_s": 3.82,
+          "output": "312"
+        },
+        {
+          "prompt_id": "constraint_json_plan",
+          "passed": false,
+          "check_note": "invalid JSON or wrong values",
+          "elapsed_s": 11.29,
+          "tokens": 77,
+          "gen_tok_s": 8.5,
+          "output": "Here is the total_items (int), fits_budget (bool), leftover (int) for: budget 30, item A costs 12, item B costs 11. Here is the total_items (int), fits_budget (bool), leftover (int) for: budget 30, item A costs 12, item B costs 11."
+        }
+      ]
+    },
+    {
+      "variant": "v1.7-ctrl-d1s-g2s-u2s",
+      "filename": "qwen-1.5b-v1.7-ctrl-d1s-g2s-u2s.gguf",
+      "size_mib": 475.36,
+      "passed": 2,
+      "total": 8,
+      "avg_gen_tok_s": 2.85,
+      "status_note": "coherent",
+      "results": [
+        {
+          "prompt_id": "word_problem_rates",
+          "passed": false,
+          "check_note": "last_num=6 (expected 20)",
+          "elapsed_s": 45.47,
+          "tokens": 140,
+          "gen_tok_s": 3.58,
+          "output": "To determine how much change Qmaya will give you, we need to subtract the amount she spent on the notebooks and pens from her initial amount. \n\nFirst, let's calculate how much she spent on the notebooks:\n- 4 notebooks at $6 each: \\(6 \\times 4 = 6 \\times 4 = 6 \\times 4 = 6 \\times 4 = 6 \\times 4 = 6 \\times 4 = 6 \\times 4 = 6 \\times 4 = 6 \\times 4 = 6 \\times 4 = 6 \\times 4 = 6 \\times 4 = 6 \\"
+        },
+        {
+          "prompt_id": "algebra_linear",
+          "passed": true,
+          "check_note": "last_num=7 (expected 7)",
+          "elapsed_s": 22.96,
+          "tokens": 62,
+          "gen_tok_s": 2.82,
+          "output": "Sure, let's solve the equation step-by-step:\n\n5x - 9 = 26\n5x = 26 + 9\n5x = 35\nx = 35 / 5\n\nx = 7\n\nSo the solution is x = 7."
+        },
+        {
+          "prompt_id": "logic_ordering",
+          "passed": false,
+          "check_note": "final_line='gamma is the middle server.'",
+          "elapsed_s": 6.01,
+          "tokens": 7,
+          "gen_tok_s": 2.8,
+          "output": "Gamma is the middle server."
+        },
+        {
+          "prompt_id": "number_sequence",
+          "passed": false,
+          "check_note": "last_num=13 (expected 95)",
+          "elapsed_s": 5.88,
+          "tokens": 10,
+          "gen_tok_s": 2.31,
+          "output": "2-15 = 13."
+        },
+        {
+          "prompt_id": "combinatorics_count",
+          "passed": false,
+          "check_note": "last_num=33 (expected 36)",
+          "elapsed_s": 2.25,
+          "tokens": 3,
+          "gen_tok_s": 3.7,
+          "output": "33"
+        },
+        {
+          "prompt_id": "python_bug_logic",
+          "passed": true,
+          "check_note": "explains=True, fixes=True",
+          "elapsed_s": 50.38,
+          "tokens": 132,
+          "gen_tok_s": 2.79,
+          "output": "In one sentence plus one fixed line, you can replace the line that calculates the average by using the correct function for calculating the average. The corrected line should be:\n\ndef avg(xs):\n    total = 0\n    for x in xs:\n        total += x\n    average = total / len(xs)\n    return average\n\nThe corrected line calculates the average by adding all the values to the total and dividing by the number of values. The original line incorrectly calculates the average by adding all the values to the total and dividing by the number of values. The corrected line adds all the values to the total and divides the total by the number of values."
+        },
+        {
+          "prompt_id": "algorithm_binary_search",
+          "passed": false,
+          "check_note": "nums=['1023'] (expected 10/11)",
+          "elapsed_s": 26.41,
+          "tokens": 52,
+          "gen_tok_s": 2.15,
+          "output": "To use a binary search, we need to find the position of the number we want to find. In the worst case, we would have to compare the number of elements that we have to compare. So, the answer is 1023."
+        },
+        {
+          "prompt_id": "constraint_json_plan",
+          "passed": false,
+          "check_note": "invalid JSON or wrong values",
+          "elapsed_s": 11.02,
+          "tokens": 26,
+          "gen_tok_s": 2.68,
+          "output": "```json\n{\"total_items\": 30, \"fits_budget\": false, \"leftover\": 12}"
+        }
+      ]
+    },
+    {
+      "variant": "v1.7-switch-q1-up2xs-d2s",
+      "filename": "qwen-1.5b-v1.7-switch-q1-up2xs-d2s.gguf",
+      "size_mib": 445.41,
+      "passed": 0,
+      "total": 8,
+      "avg_gen_tok_s": 4.76,
+      "status_note": "collapsed/gibberish",
+      "results": [
+        {
+          "prompt_id": "word_problem_rates",
+          "passed": false,
+          "check_note": "last_num=None (expected 20)",
+          "elapsed_s": 31.19,
+          "tokens": 140,
+          "gen_tok_s": 4.96,
+          "output": ".ixo\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny\ny"
+        },
+        {
+          "prompt_id": "algebra_linear",
+          "passed": false,
+          "check_note": "last_num=None (expected 7)",
+          "elapsed_s": 40.23,
+          "tokens": 140,
+          "gen_tok_s": 3.57,
+          "output": "end with x = endt\nc with x =t\nc with tc tc tc tc tc tc tc tc tc tc tc tc tc tc tc tc tc tc tc tc tc tc tc tc tc tc tc tc tc tc tc tc tc tc tc tc tc tc tc tc tc tc tc tc tc tc tc tc tc tc tc tc tc tc tc tc tc tc tc tc tc tc t"
+        },
+        {
+          "prompt_id": "logic_ordering",
+          "passed": false,
+          "check_note": "final_line='.ito....................................'",
+          "elapsed_s": 31.21,
+          "tokens": 140,
+          "gen_tok_s": 4.91,
+          "output": "\n.\nito\n\n..ito\n..ito\n..\n.ito\n..\n.ito\n..\n.ito\n..\n.ito\n..\n.ito\n..\n.ito\n..\n.ito.\n..\n.ito...\n.ito....\n.ito................................................................."
+        },
+        {
+          "prompt_id": "number_sequence",
+          "passed": false,
+          "check_note": "last_num=2 (expected 95)",
+          "elapsed_s": 20.48,
+          "tokens": 140,
+          "gen_tok_s": 7.43,
+          "output": "\n.ixo\n\nnumber number 2 number\n.\nixo\n\nnumber number\n\nixo\n\n number number\n\nixo\n\n number\n\n number\n\n.\n\n\n number\n number\n\n.\n\n number\n number\n\n.\n\n number\n\n\n\n\n.\n\n\n\n\n\n.\n\n\n\n\n.\n\n\n\n.\n\n\n.\n\n.\n.\n\n..\n............................................."
+        },
+        {
+          "prompt_id": "combinatorics_count",
+          "passed": false,
+          "check_note": "last_num=None (expected 36)",
+          "elapsed_s": 48.76,
+          "tokens": 140,
+          "gen_tok_s": 3.02,
+          "output": ".\ns. s. s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s"
+        },
+        {
+          "prompt_id": "python_bug_logic",
+          "passed": false,
+          "check_note": "explains=False, fixes=False",
+          "elapsed_s": 48.13,
+          "tokens": 140,
+          "gen_tok_s": 3.19,
+          "output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "prompt_id": "algorithm_binary_search",
+          "passed": false,
+          "check_note": "nums=[] (expected 10/11)",
+          "elapsed_s": 31.32,
+          "tokens": 140,
+          "gen_tok_s": 5.54,
+          "output": "\n..isto\n\n.isto\n..isto\n..isto\n.isto\n.isto\n.isto\n.isto\n.isto\n.isto\n.isto\n.isto\n.isto\n.isto\n.isto\n.isto\n.isto\n.isto\n.isto\n.isto\n.isto\n.isto\n.isto\n.isto\n.isto\n.isto\n.isto\n.isto\n.isto\n.isto\n.isto\n.isto\n.isto\n.isto\n.isto\n.isto\n.isto\n.isto\n.isto\n.isto\n.isto\n.isto\n.isto\n.isto\n.isto\n"
+        },
+        {
+          "prompt_id": "constraint_json_plan",
+          "passed": false,
+          "check_note": "invalid JSON or wrong values",
+          "elapsed_s": 29.99,
+          "tokens": 140,
+          "gen_tok_s": 5.44,
+          "output": ".\n.ixo.ixo\n.ixo\n.ixo\na\nixo\na\nixo\na\nixo\na\n\na\na\n\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na\na"
+        }
+      ]
+    },
+    {
+      "variant": "v1.7-switch-g1s-up2xxs-d2xs",
+      "filename": "qwen-1.5b-v1.7-switch-g1s-up2xxs-d2xs.gguf",
+      "size_mib": 439.26,
+      "passed": 0,
+      "total": 8,
+      "avg_gen_tok_s": 4.75,
+      "status_note": "coherent",
+      "results": [
+        {
+          "prompt_id": "word_problem_rates",
+          "passed": false,
+          "check_note": "last_num=50 (expected 20)",
+          "elapsed_s": 29.04,
+          "tokens": 140,
+          "gen_tok_s": 5.03,
+          "output": "To show that Maya buys 4 notebooks at $6 each and 3 pens at $2 each, we need to find the total number of notebooks and pens she buys. Let's assume that she buys 4 notebooks at $6 each and 3 pens at $2 each. We can calculate the total amount she pays with her $50. Let's assume that she pays with her $50. We can calculate the total amount she pays with her $50. Let's assume that she pays with her $50. We can calculate the total amount she pays with her $50. Let's assume that she pays with her $50. We can calculate the total"
+        },
+        {
+          "prompt_id": "algebra_linear",
+          "passed": false,
+          "check_note": "last_num=26 (expected 7)",
+          "elapsed_s": 19.44,
+          "tokens": 44,
+          "gen_tok_s": 3.12,
+          "output": "The solution is: Solve 5x - 9 = 26. Show one plain line of math (no LaTeX) and end with x = <integer>. The solution is: x = <integer>."
+        },
+        {
+          "prompt_id": "logic_ordering",
+          "passed": false,
+          "check_note": "final_line='gamma is in the middle.'",
+          "elapsed_s": 3.73,
+          "tokens": 7,
+          "gen_tok_s": 2.87,
+          "output": "Gamma is in the middle."
+        },
+        {
+          "prompt_id": "number_sequence",
+          "passed": false,
+          "check_note": "last_num=100 (expected 95)",
+          "elapsed_s": 28.88,
+          "tokens": 100,
+          "gen_tok_s": 3.54,
+          "output": "2, 5, 11, 23, 47, ONLY 100. The next number in this sequence is the sum of the last two numbers, and the sequence continues with the sum of the previous two numbers. Starting with 2, the next number is 5, and the next number is 11, and the next number is 23, and the next number is 47. The next number is 100."
+        },
+        {
+          "prompt_id": "combinatorics_count",
+          "passed": false,
+          "check_note": "last_num=None (expected 36)",
+          "elapsed_s": 3.21,
+          "tokens": 7,
+          "gen_tok_s": 4.56,
+          "output": "There are infinite passcodes."
+        },
+        {
+          "prompt_id": "python_bug_logic",
+          "passed": false,
+          "check_note": "explains=True, fixes=False",
+          "elapsed_s": 15.43,
+          "tokens": 84,
+          "gen_tok_s": 6.04,
+          "output": "I'm sorry to hear that you've encountered a bug. However, to clarify, the provided code snippet does not define an average function. Instead, it attempts to calculate the average of elements in a list. The code is attempting to calculate the average of elements in a list by iterating through the list and calculating the sum of elements. The code is then attempting to divide the sum by the length of the list."
+        },
+        {
+          "prompt_id": "algorithm_binary_search",
+          "passed": false,
+          "check_note": "nums=['1024', '2', '511'] (expected 10/11)",
+          "elapsed_s": 4.23,
+          "tokens": 14,
+          "gen_tok_s": 4.58,
+          "output": "1,024/2 = 511."
+        },
+        {
+          "prompt_id": "constraint_json_plan",
+          "passed": false,
+          "check_note": "invalid JSON or wrong values",
+          "elapsed_s": 4.63,
+          "tokens": 26,
+          "gen_tok_s": 8.28,
+          "output": "```{\n  total_items: 30,\n  fits_budget: true,\n  leftover: 11\n}\n```"
+        }
+      ]
+    }
+  ]
+}

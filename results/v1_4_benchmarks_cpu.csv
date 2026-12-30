@@ -1,0 +1,9 @@
+model,backend,quant_format,file_size_mib,prompt_tok_s,prompt_std,gen_tok_s,gen_std,internal_label,session_utc,notes
+Qwen2.5-1.5B-Instruct,cpu,v1.3-IQ3_M-embq4,683.31,68.51,3.07,4.31,1.42,qwen2 1.5B IQ3_S mix - 3.66 bpw,2026-12-26T07:00:30Z,-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off
+Qwen2.5-1.5B-Instruct,cpu,v1.4-IQ3_M-embiq3xxs,643.32,57.96,4.78,5.67,1.14,qwen2 1.5B IQ3_S mix - 3.66 bpw,2026-12-26T07:00:30Z,-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off
+Qwen2.5-1.5B-Instruct,cpu,v1.4-prune-blk9,634.21,72.87,1.87,6.78,0.83,qwen2 ?B IQ3_S mix - 3.66 bpw,2026-12-26T07:00:30Z,-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off
+Qwen2.5-1.5B-Instruct,cpu,v1.3-surg-swiglu-d2s-g2xs,527.36,71.78,1.83,9.35,0.3,qwen2 1.5B IQ2_S - 2.5 bpw,2026-12-26T07:00:30Z,-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off
+Qwen2.5-1.5B-Instruct,cpu,v1.4-xray-581m,581.3,70.93,15.14,4.09,3.22,qwen2 1.5B IQ2_S - 2.5 bpw,2026-12-26T07:00:30Z,-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off
+Qwen2.5-1.5B-Instruct,cpu,v1.4-xray-527m,527.47,89.62,1.39,2.82,1.53,qwen2 1.5B IQ2_XS - 2.3125 bpw,2026-12-26T07:00:30Z,-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off
+Qwen2.5-1.5B-Instruct,cpu,v1.4-xray-486m,486.37,25.39,12.72,2.5,0.4,qwen2 1.5B IQ2_XXS - 2.0625 bpw,2026-12-26T07:00:30Z,-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off
+Qwen2.5-1.5B-Instruct,cpu,v1.4-xray-436m,435.88,24.16,14.81,2.21,0.4,qwen2 1.5B IQ1_M - 1.75 bpw,2026-12-26T07:00:30Z,-dev none -ngl 0 -t 4 -p 128 -n 128 -r 3 -fa off

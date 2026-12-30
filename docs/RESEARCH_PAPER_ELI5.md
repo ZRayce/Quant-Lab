@@ -135,7 +135,127 @@ Yes! Keeping `eval_corpus.txt` completely untouched (zero cheating):
 
 Honest catch: below `683 MiB`, JSON subtraction slips (`leftover: 8` or `1`), and `527 MiB` occasionally mixes up code explanations or copies summary sentences verbatim. Every deprecated model is saved safely under `models_archive/` and `models_archive/deprecated/` (see [V1_3_BREAKTHROUGH_REPORT.md](V1_3_BREAKTHROUGH_REPORT.md) and [DEPRECATED_MODELS.md](../metadata/DEPRECATED_MODELS.md)).
 
-## 9. How Anyone Can Run It
+## 9. v1.4 Update: X-Raying the Brain & Measuring Real RAM
+
+In v1.4, we took an X-ray inside the model using `llama-imatrix --show-statistics`. Imagine finding out that out of 28 storybook pages, only **4 pages** (`blk.1`, `blk.2`, `blk.26`, `blk.27`) hold giant neon highlights (outlier spikes up to **5,054** kurtosis in `blk.1.ffn_down`!), while the middle pages (`blk.6..20`) stay calm and quiet.
+
+![X-Ray Inside Qwen2.5-1.5B-Instruct](../results/quantlab_v1_4_xray_profile.png)
+
+What we tested (and what actually worked vs flopped):
+- **Protecting those 4 neon pages helped below 500 MiB:**
+  - `v1.4-xray-486m` (`486.37 MiB`, **83.5% smaller** than F16) beat `IQ2_XXS-imatrix` (`487.35 MiB`) by **-33.64% KLD** (`1.0446 -> 0.6932`) and beat `target500m-imatrix` (`500.00 MiB`).
+  - `v1.4-xray-436m` (`435.88 MiB`, **85.2% smaller**) cut KLD by **-59.44%** and dropped PPL **5.78x lower** (`156.80 -> 27.10`) vs `IQ1_M-imatrix`. (Both still struggle at problem solving below 500 MiB.)
+- **Honest flop at 527 to 581 MiB:** Giving those 4 pages super-thick `q6_K` armor at `527 MiB` starved the quiet middle pages, making drift **34.09% worse** than `v1.3-surg-swiglu-d2s-g2xs`. Balanced sharing wins above 500 MiB; super-weight rescue shines below 500 MiB!
+- **New real-world RAM champion (`v1.4-IQ3_M-embiq3xxs`, `643.32 MiB`):** By trimming just the word dictionary to `iq3_xxs`, it used only **`834.7 MiB` of real Windows peak RAM** (saving `164.7 MiB` vs `v1.3-IQ3_M-embq4` at `999.4 MiB`), scored **`6/8` on 8 brand-new unseen prompts**, and passed strict fence-free JSON (`total_usd: 41`) via `scripts/chat_structured.py`!
+- **Layer pruning (`v1.4-prune-blk9`, 27 layers, `634.21 MiB`):** Removing the calmest layer (`blk.9`) kept worst confidence drop lowest under 900 MiB (`-74.95%`), though KLD climbed and JSON math slipped, so we archived it.
+
+![QuantLab v1.4 Matched-Size KLD Comparisons](../results/quantlab_v1_4_xray_gains.png)
+
+![QuantLab v1.4 Measured Peak RAM vs Held-Out Score](../results/quantlab_v1_4_ram_holdout.png)
+
+Full technical details and negative ablations are in [V1_4_XRAY_REPORT.md](V1_4_XRAY_REPORT.md).
+
+## 10. v1.5 Update: Letting the Math Tool Pick, 20-Prompt Exam & 4K Memory Mode
+
+In v1.5, instead of guessing which storybook pages should be thick or thin by hand, we asked `llama-quantize`'s built-in optimizer (`--target-size --target-scoring estimated`) to decide for us using our multi-domain cheat sheet.
+
+What it discovered surprised us:
+- **It kept the word dictionary (`token_embd`) sharp (`3.44-4.25` bits).** And when we tested dropping that dictionary to `q2_0` at `621 MiB`, the model exploded into repeated Chinese characters (`10.9x` worse drift) even though all 28 thinking pages were intact `IQ3_M`!
+- **It shrunk the "switch" (`ffn_gate`) way harder than the "volume knob" (`ffn_up`).** Across every size (`600m`, `525m`, `485m`, `435m`), it gave `ffn_gate` about **half a bit less** than `ffn_up`!
+- **New tiny champion (`v1.5-auto-525m`, `524.99 MiB`, 5.62x smaller than F16):** On a fresh **20-question exam**, it scored **`12/20` (60%)** using only **`653.5 MiB` of peak RAM**, tying the bigger `600 MiB` model and beating our old `527 MiB` manual recipe (`10/20`)!
+- **Big bonus for long chats (`q8_0` memory cache):** Turning on `-KvQuant` (`q8_0` KV cache + Flash Attention) let `v1.4-IQ3_M-embiq3xxs` remember a secret passcode hidden inside **2,153 tokens (`-c 4096`)** using **`797.0 MiB` RAM** (saving `75.7 MiB`) and talking **2x faster** (`5.55` vs `2.79 tok/s`)! (Skip `q4_0` KV cache: it turned answers into word soup.)
+- **New extreme records (and honest flops):** `v1.5-auto-485m` (`0.6646` KLD) and `v1.5-auto-435m` (`24.89` PPL vs `156.80` on `IQ1_M`) set new size-vs-drift records, while `Q2_0`, `TQ2_0`, and `PTQ1_0` with trimmed embeddings collapsed completely (`0%` top-word match).
+
+![QuantLab v1.5 Frontier and Deep 20-Prompt Eval](../results/quantlab_v1_5_frontier.png)
+
+![Two Structural Discoveries in Qwen2.5-1.5B-Instruct](../results/quantlab_v1_5_embedding_cliff.png)
+
+![QuantLab v1.5 KV-Cache Quantization](../results/quantlab_v1_5_kvcache.png)
+
+Full write-up and raw logs are in [V1_5_BREAKTHROUGH_REPORT.md](V1_5_BREAKTHROUGH_REPORT.md).
+
+## 11. v1.6 Update: Beating the Tool at 485 MiB, Reaching 400 MiB & Real-Life Stress Tests
+
+In v1.6, we used what v1.5 taught us (give the "switch" `ffn_gate` fewer bits than `ffn_up`, keep the word dictionary sharp at `iq3_s`) to write our **own** simple recipe: **`v1.6-asym-495m` (`485.49 MiB`, 6.08x smaller than F16)**.
+
+It **beat** `llama-quantize`'s built-in optimizer (`v1.5-auto-485m`) on **every single test**: lower drift (`0.6594` vs `0.6646`), lower confusion (`17.09` vs `17.39`), better word match (`68.2%` vs `66.3%`), and **`10/20` vs `4/20` (2.5x higher!)** on the 20-question exam!
+
+We also pushed the smallest non-gibberish file all the way down to **`400.00 MiB` (`v1.6-auto-400m`, 86.4% smaller / 7.38x smaller than F16!)**, cutting confusion **15.12x lower** than `IQ1_S` (`32.50` vs `491.27` PPL)!
+
+![QuantLab v1.6 Extreme Curve and 13-Model 20-Prompt Eval](../results/quantlab_v1_6_extreme_curve.png)
+
+Then we threw our top 7 models into a **real-life usability obstacle course** (3-turn memory, picking the right tool, obeying system rules, writing real Python functions that actually pass unit tests, long non-repeating paragraphs, and finding **3 hidden facts inside 1,554 tokens** at `-c 4096` with `q8_0` memory cache):
+
+![QuantLab v1.6 Real-World Usability Battery](../results/quantlab_v1_6_usability_battery.png)
+
+- **ALL 7/7 models down to `485.49 MiB`** remembered the 3-turn project settings, obeyed the 3-bullet "no coffee" rule, wrote smooth non-looping text, and found **all 3 hidden facts** (`Osaka`, `7`, `Elena`) inside 1,554 tokens!
+- **`v1.4-IQ3_M-embiq3xxs` (`643.32 MiB`) scored `7/8`** in just **`883.0 MiB` of peak RAM at 4K context**, nearly matching `Q4_K_M-imatrix` (`8/8` at `1,230.6 MiB` RAM)!
+- **Honest limit at `485 MiB`:** Great for memory and reading long notes in `661.4 MiB` RAM, but Python syntax breaks (`0/3`) and tool choice slips. For coding + tiny RAM, pick **`643 MiB` (`embiq3xxs`)** or **`525 MiB` (`auto-525m`)**!
+
+Full technical report: [V1_6_USABILITY_REPORT.md](V1_6_USABILITY_REPORT.md).
+
+## 12. v1.7 Breakthrough: A Free, Zero-Byte Rule ("Protect the Gate, Not Just the Value!")
+
+Inside every thinking block of `Qwen2.5-1.5B-Instruct`, two big parts work together like a **faucet**:
+- **`ffn_gate`** is the **faucet handle** (it passes through a sharp curved valve called `SiLU` that turns channels ON or OFF).
+- **`ffn_up`** is the **water pipe** (straight multiplication, no sharp valve).
+
+We noticed `llama-quantize`'s auto-tuner gave the faucet handle (`ffn_gate`) **fewer bits** than the water pipe (`ffn_up`)! When we first tried crushing the handle even harder (`iq1_s`), our own fair control test (same exact `498,445,920` bytes!) proved the **exact opposite**:
+- Crushing **`ffn_gate`** to `iq1_s`: `0.9243` drift (`PPL 23.31`)
+- Crushing **`ffn_down`** to `iq1_s`: `0.9162` drift (`PPL 22.17`)
+- Crushing **`ffn_up`** to `iq1_s` (**GPSQ**): **`0.7826` drift (`-15.34%`, `PPL 20.56`!!)**
+
+Then we flipped `ffn_gate <-> ffn_up` (**zero extra bytes!**) on 4 more models (`525m`, `485.5m`, `485m`, `435m`) and checked on **1,020 tokens (double our normal test)**. **All 5 out of 5** improved on both drift (`KLD`) AND top-word match!
+
+![QuantLab v1.7 GPSQ Proof](../results/quantlab_v1_7_gpsq_proof.png)
+
+![QuantLab v1.7 Honesty Check](../results/quantlab_v1_7_gpsq_robustness.png)
+
+Honest limits: `Q1_0` and `TQ1_0` still break even if put only on `ffn_gate`, and on tiny greedy quizzes `v1.5-auto-525m` (`12/20`) still edged `v1.7-inv-auto-525m` (`9/20`), whereas `v1.7-inv-auto-485m` beat `auto-485m` across the board (`7/20` vs `4/20`). Anyone can test the exact rule with one command using `python scripts/gpsq_swap.py`. Full write-up: [V1_7_GPSQ_BREAKTHROUGH.md](V1_7_GPSQ_BREAKTHROUGH.md).
+
+## 13. v1.8 Breakthrough: Surgical sGPSQ & Finding the True Floor (335 to 650 MiB)
+
+In v1.7 we wondered: does flipping `ffn_gate <-> ffn_up` **always** help, at every file size? So in v1.8 we tested **10 exact-byte pairs** from `391.91 MiB` all the way up to `650.00 MiB`, and pushed the file size down past `400 MiB` to **`335.48 MiB` (`8.79x` smaller than F16!)**.
+
+What we found was even cooler than "always flip everything":
+- **It only helps when the faucet handle (`ffn_gate`) gets crushed down to tiny 1.56-bit `iq1_s`!**
+  - **7 out of 7 wins** whenever `iq1_s` landed on `ffn_gate` (stronger as more handles were `iq1_s`: `r = -0.805`, `R^2 = 0.648`).
+  - When **zero** handles were `iq1_s` (`525m-no1b`, `560m`), flipping everything actually made drift **worse** (`+5.11%` and `+11.71%`).
+- **So we made it surgical (`--gate-types iq1_s`, exact zero extra bytes!):** Fix **only** the `iq1_s` faucet handles and leave the rest alone!
+  - **`v1.8-sel-485m` (`484.99 MiB`, `6.08x` smaller, only `4` handles flipped!):** Drift dropped **`-11.10%` (`0.6874 -> 0.6112`, `z = -2.24`)**, the 20-question exam **more than doubled (`4/20 -> 9/20`)**, and the real-world obstacle course hit **`6/8`** in just **`660.1 MiB` of RAM at 4K context** (even passing a real Python `dedupe()` unit test + finding all 3 hidden facts inside 1,554 tokens!).
+  - **`v1.8-sel-525m` (`524.99 MiB`, only `2` handles flipped!):** Lowest drift of any 525 MiB model (`0.4679`, beating default `0.4993`, full-swap `0.4759`, and no-1-bit `0.4732`), though `v1.5-auto-525m` still edged it on the 20-question greedy exam (`12/20` vs `8/20`).
+- **Where does the model actually break?**
+  - **`485 MiB` (`v1.8-sel-485m`)**: lowest **daily-usable** chat + long-notes model (`6/8` battery, `9/20` deep).
+  - **`400 MiB` (`v1.8-inv-auto-400m`, `7.38x` smaller, `576.9 MiB` RAM)**: **RAG-only edge!** Still found all 3 hidden facts (`Osaka`, `7`, `Elena`) inside 1,554 tokens, but math, code, and loops broke (`1/8` battery, `2/20` deep).
+  - **`392 MiB` down to `335 MiB` (`7.53x` to `8.79x` smaller)**: sGPSQ still cut drift (`-11.46%` at `391.91 MiB`!), yet answers turned repetitive and collapsed into numerical soup at `335.48 MiB` (`PPL 2,175`).
+
+![QuantLab v1.8 Surgical GPSQ Phase Transition](../results/quantlab_v1_8_phase_transition.png)
+
+![QuantLab v1.8 Sub-400 MiB Frontier](../results/quantlab_v1_8_sub400_frontier.png)
+
+Full standalone breakthrough write-up: [BREAKTHROUGH.md](../BREAKTHROUGH.md).
+
+## 14. v1.9 Update: Testing on Brand-New Unseen Text (1,530 Tokens)
+
+To make sure we did not fool ourselves on the same 4 paragraphs, we tested **16 models** on a **brand-new unseen chunk of text** (`1,530` tokens never touched in v1.0 to v1.8):
+- **Blindly flipping every handle/pipe pair HURT on unseen text** above `435 MiB`: `+16.99%` worse at `560 MiB` (`z = +2.95`), `+9.59%` worse at `525 MiB` (`z = +1.82`), and `+1.85%` worse at `485 MiB`.
+- **Surgical sGPSQ (flip ONLY the tiny 1.56-bit `iq1_s` handles, `+0` extra bytes!) NEVER hurt anywhere:** `0.12%` tie at `525 MiB`, **`-8.58%` (`z = -1.98`) at `485 MiB`**, **`-11.07%` (`z = -3.24`) at `435 MiB`**, and **`-10.61%` (`z = -3.42`) at `400 MiB`**.
+- **Bonus comparison (`v1.9-no1b-485m`):** Banning `iq1_s` completely at `485 MiB` tied `v1.8-sel-485m` on unseen drift (`0.7139` vs `0.7196`, `10/20` deep) yet **missed the 3-fact 4K RAG check (`4/8` vs `6/8`)**, and cannot physically fit below `~450 MiB`, where surgical sGPSQ still saves `-11%`.
+
+![QuantLab v1.9 Out-of-Sample Proof](../results/quantlab_v1_9_holdout_proof.png)
+
+## 15. v2.0 Finish Line: On-Policy Self-Calibration Check
+
+For our final `v2.0` test, we let our near-lossless `Q8_0` model write `24` brand-new answers, mixed them with WikiText-2 training text, built a fresh `imatrix`, and re-built `485m`, `435m`, and `400m` at the **exact same byte sizes**.
+
+- On unseen held-out text (`1,530` tokens), it **tied** our `v1.3` multi-domain `imatrix` (`|z| <= 0.49`).
+- On the 20-question exam, `435m` climbed `4/20 -> 6/20` and `400m` doubled `2/20 -> 4/20`, though `400m` lost its `3/3` long-notes recall (`0/3`) and `v1.8-sel-485m` stayed our undefeated sub-500 MiB winner (`6/8` battery, `9/20` deep).
+
+![QuantLab v2.0 Capstone](../results/quantlab_v2_0_capstone.png)
+
+Full polished v1.0-v2.0 research paper: **[QUANTLAB_V2_0_PAPER.md](QUANTLAB_V2_0_PAPER.md)**.
+
+## 16. How Anyone Can Run It
 
 1. Download the code repo (no giant model files live in Git):
    ```powershell

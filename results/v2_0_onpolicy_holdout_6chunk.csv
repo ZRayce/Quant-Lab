@@ -1,0 +1,4 @@
+variant,filename,twin_variant,size_bytes,size_mib,reported_bpw,build_s,status,check_findings,ppl_q,ppl_q_std,ppl_base,ppl_ratio,mean_kld,kld_std,max_kld,same_top_p_pct,worst_delta_p_pct,kld_s
+v2.0-onpolicy-sel-485m,qwen-1.5b-v2.0-onpolicy-sel-485m.gguf,v1.8-sel-485m,508552800,484.99,2.6046,487.7,ok,,17.399343,1.273375,8.342298,2.085677,0.714598,0.023223,9.303395,61.373,-99.974,137.7
+v2.0-onpolicy-sel-435m,qwen-1.5b-v2.0-onpolicy-sel-435m.gguf,v1.9-sel-435m,456126048,435.0,2.3329,330.8,ok,,31.740132,2.494704,8.342298,3.804723,1.294682,0.033702,11.515613,50.850,-99.948,53.8
+v2.0-onpolicy-sel-400m,qwen-1.5b-v2.0-onpolicy-sel-400m.gguf,v1.8-inv-auto-400m,419427936,400.0,2.1427,360.3,ok,,46.197655,3.653707,8.342298,5.537761,1.674234,0.037746,12.377612,42.418,-99.957,76.6

@@ -40,6 +40,54 @@ Notes on limitations:
 - `--chunks 2` at `n_ctx=512` processes 1,024 context tokens, scoring the second half of each chunk (255 predictions per chunk, 510 scored tokens total). This is a laptop-feasible baseline, not a full WikiText-2 run: absolute PPL bars are wide, while paired KLD error bars clearly separate every tier.
 - Default `llama-quantize` was used without an importance matrix (`imatrix`); future work will test whether `llama-imatrix` reduces the Q3_K_M KLD spike.
 
+## QuantLab v2.0 Final Summary: Paper & Surgical sGPSQ Breakthrough
+
+- **Full easy-to-read research paper (`v1.0` to `v2.0`):** **[docs/QUANTLAB_V2_0_PAPER.md](docs/QUANTLAB_V2_0_PAPER.md)**
+- **Standalone breakthrough guide:** **[BREAKTHROUGH.md](BREAKTHROUGH.md)**
+- **Reusable zero-byte CLI tool:** **[scripts/gpsq_swap.py](scripts/gpsq_swap.py)** (`--gate-types iq1_s`)
+- **All `87` verified files indexed:** [metadata/MANIFEST.json](metadata/MANIFEST.json) and [metadata/SHA256SUMS.txt](metadata/SHA256SUMS.txt)
+
+Across 10/10 `llama-quantize --target-size` builds (`400` to `650 MiB`), `0` layers gave `ffn_gate > ffn_up`. On `1,530` strictly held-out unseen WikiText-2 tokens (`v1.9`), blindly flipping all `gate < up` pairs **hurt** at `560 MiB` (`+16.99%`, `z = +2.95`), `525 MiB` (`+9.59%`, `z = +1.82`), and `485 MiB` (`+1.85%`), while **surgical `--gate-types iq1_s` (`bytes_diff = +0`) never hurt**: tying at `525m` (`+0.12%`), winning **`-8.58%` (`z = -1.98`) at `485m`**, **`-11.07%` (`z = -3.24`) at `435m`**, and **`-10.61%` (`z = -3.42`) at `400m`**. Flagship **`v1.8-sel-485m` (`484.99 MiB`, `660.1 MiB` peak RAM @ 4K `q8_0`)** scored **`9/20` deep (`2.25x` default)** and **`6/8` usability battery** (incl. `exec_code_dedupe` 3/3 + 3-fact 1,554-token RAG), outperforming both full swap (`4/8`) and global no-1-bit (`4/8`, `0/3` RAG). In `v2.0`, `Q8_0` on-policy self-calibration statistically tied `v1.3` multi-domain `imatrix` (`|z| <= 0.49`), nudging `435/400 MiB` deep scores up (`4->6/20`, `2->4/20`) while trading away `3/3` RAG at `400 MiB`.
+
+- **Exact-byte 3-way causal permutation (`498,445,920 B`, `475.36 MiB`, `1,020` tok):** Putting `iq1_s` on **`ffn_up`** beat `ffn_gate=iq1_s` by **`-15.34%` KLD (`-3.33 sigma`)**, **`-11.79%` PPL (`20.56` vs `23.31`)**, and **`+4.90 pp` Top-1 (`62.65%` vs `57.75%`)**, and beat `ffn_down=iq1_s` by **`-14.59%` KLD (`-3.14 sigma`)**.
+- **Zero-byte swaps vs `llama-quantize` auto-targets (`+0` B, `1,020` tok):**
+  - `v1.7-inv-auto-525m` (`524.99 MiB`): **-4.70% KLD** (`0.4993 -> 0.4759`), **-2.50% PPL**, **+1.57 pp Top-1** (honest note: `9/20` deep vs `12/20` on `auto-525m`).
+  - `v1.7-inv-auto-485m` (`484.99 MiB`): **-1.76% KLD**, **-2.10% PPL**, **+1.18 pp Top-1**, **`1/8` PS vs `0/8`**, **`7/20` deep vs `4/20`**, passes 3-turn memory/bullets/stability/RAG at `660.6 MiB` @ 4K.
+  - `v1.7-inv-auto-435m` (`435.00 MiB`): **-7.68% KLD (`-1.84 sigma`)**, **-9.79% PPL (`26.34` vs `29.20`)**, **+1.18 pp Top-1**, `1/8` PS (`comb=36`).
+- **Negative results preserved:** `Q1_0` (`PPL 2,261-2,976`) and `TQ1_0` (`PPL 670,026`) still collapse even when restricted strictly to `ffn_gate`.
+- **New v1.7 charts:** `results/quantlab_v1_7_gpsq_proof.png` and `results/quantlab_v1_7_gpsq_robustness.png`.
+
+## QuantLab v1.6 Update (Asymmetric SwiGLU Win, 400 MiB Record & Real-World Usability Battery)
+
+Applied v1.5's asymmetric SwiGLU rule by hand, filled every remaining Pareto gap (`650m` to `400m`), tested forbidding 1-bit tensors at `525 MiB`, and ran an 8-check real-world usability battery (3-turn memory, typed tool-call JSON, system prompt rules, AST-sandboxed Python unit tests, anti-loop 4-gram check, and 3-fact `1,554`-token `-c 4096 q8_0` RAG recall). Full report: [docs/V1_6_USABILITY_REPORT.md](docs/V1_6_USABILITY_REPORT.md).
+
+- **`v1.6-asym-495m` (`485.49 MiB`, 83.5% smaller / 6.08x):** Our hand-crafted asymmetric SwiGLU config (`ffn_gate << ffn_up <= ffn_down`, `emb=iq3_s`) **beat `v1.5-auto-485m` across every metric**: KLD `0.6594` vs `0.6646`, PPL `17.09` vs `17.39`, top-token `68.235%` vs `66.275%`, and **`10/20` vs `4/20` deep eval (2.5x higher!)**. Passed 3-turn memory, bullets, stability, and 3-fact RAG at `661.4 MiB` RAM (fails coding/tool-calling, `4/8` battery).
+- **Usability battery leaderboard:** `Q4_K_M-imatrix` (**`8/8`**, `1,230.6 MiB` @ 4K), **`v1.4-IQ3_M-embiq3xxs` (`7/8`, `883.0 MiB` @ 4K)**, `v1.3-IQ3_M-embq4` (`6/8*`), `v1.6-auto-560m` (`6/8*`), `v1.5-auto-525m` (`6/8`, `701.3 MiB` @ 4K), `v1.6-auto-525m-no1b` (`6/8`, `701.0 MiB` @ 4K), `v1.6-asym-495m` (`4/8`, `661.4 MiB` @ 4K). **All 7/7 passed 3-turn memory, system bullets, stability, and 3-fact 1.5K RAG.**
+- **400 MiB extreme record (`v1.6-auto-400m`, `400.00 MiB`, 86.4% smaller / 7.38x):** **15.12x lower PPL (`32.50` vs `491.27`)** and **-66.22% KLD** vs `IQ1_S-imatrix` (`416.31 MiB`), still fixing `total += x` and answering `binary_search = 11` (`1/8` PS).
+- **New v1.6 charts:** `results/quantlab_v1_6_extreme_curve.png` and `results/quantlab_v1_6_usability_battery.png`.
+
+## QuantLab v1.5 Update (Auto-Pareto Discovery, Tied-Embedding Cliff, 20-Prompt Eval & 4K `q8_0` KV)
+
+Tested 10 new builds spanning `629.41 MiB` down to `364.76 MiB` (including `llama-quantize --target-size --target-scoring estimated` with a shared `--state-file`, pushed tied embeddings, and `Q2_0`/`TQ2_0`/`PTQ1_0`), ran a fresh 20-prompt disjoint evaluation with `PeakWorkingSet64` RAM, and benchmarked `f16`/`q8_0`/`q4_0` KV cache up to `-c 4096`. Full report: [docs/V1_5_BREAKTHROUGH_REPORT.md](docs/V1_5_BREAKTHROUGH_REPORT.md).
+
+- **`v1.5-auto-525m` (`524.99 MiB`, 82.2% smaller / 5.62x):** **`12/20` deep eval** at **`653.5 MiB` peak RAM** (ties `600 MiB`, beats `v1.3-surg-swiglu-d2s-g2xs` at `10/20`), PPL `13.53` (**-4.33%** vs v1.3 `527 MiB`), matches `Q4_K_M-imatrix` grammar JSON values (`3, 37, False`).
+- **`v1.3-IQ3_M-embq4` (`683.31 MiB`) & `v1.4-IQ3_M-embiq3xxs` (`643.32 MiB`) on 20 prompts:** `v1.3-IQ3_M-embq4` **tied `Q4_K_M-imatrix` (`15/20`, `998.6` vs `1,122.5 MiB` RAM)**; `v1.4-IQ3_M-embiq3xxs` hit **`14/20` at `833.4 MiB` RAM**.
+- **New KLD records below 500 MiB:** `v1.5-auto-485m` (`484.99 MiB`, KLD `0.6646`, **-36.38%** vs `IQ2_XXS`, `4/20` deep eval) and `v1.5-auto-435m` (`435.00 MiB`, KLD `1.0679`, **-61.68%** & **6.30x lower PPL** vs `IQ1_M`).
+- **Two structural discoveries:** (1) Dropping tied `token_embd.weight` to `q2_0` (`620.72 MiB`) detonates KLD `10.9x` (`0.256 -> 2.788`) despite intact `IQ3_M` layers; (2) the Pareto solver consistently trims `ffn_gate` `0.47-0.54 BPW` below `ffn_up`.
+- **4K context KV-cache win (`-KvQuant` flag):** On `v1.4-IQ3_M-embiq3xxs` at `-c 4096` (`2,153` tok), `q8_0` KV (`-fa on`) passed needle recall using **`797.0 MiB` RAM** (`-75.7 MiB` vs `f16`) and **`5.55 tok/s` decode (1.99x faster)**; `q4_0` collapsed to garbage.
+- **Failed formats archived honestly (`models_archive/deprecated/`):** `Q2_0`, `TQ2_0`, and `PTQ1_0` with trimmed embeddings collapsed (`PPL 6.30M-13.02M`, `0.000%` top-token match).
+- **New v1.5 charts:** `results/quantlab_v1_5_frontier.png`, `results/quantlab_v1_5_embedding_cliff.png`, and `results/quantlab_v1_5_kvcache.png`.
+
+## QuantLab v1.4 Update (X-Ray Super-Weights, Layer Pruning, Held-Out Suite & Real RAM)
+
+Used `llama-imatrix --show-statistics` to inspect all 197 tensors in `Qwen2.5-1.5B-Instruct`, tested super-weight outlier overrides and 1-layer pruning, measured real Windows `PeakWorkingSet64` RAM, and verified 8 fresh unseen held-out prompts plus fence-free `json_schema` output via [scripts/chat_structured.py](scripts/chat_structured.py). Full report: [docs/V1_4_XRAY_REPORT.md](docs/V1_4_XRAY_REPORT.md).
+
+- **`v1.4-IQ3_M-embiq3xxs` (`643.32 MiB`, 78.2% smaller than F16):** **`834.7 MiB` peak process RAM** (`-164.7 MiB` vs `v1.3-IQ3_M-embq4` at `999.4 MiB`), **`6/8` unseen held-out** (#1 overall), exact JSON `leftover: 7` & grammar `total_usd: 41`, `5.67 +/- 1.14 tok/s` paired v1.4 CPU decode.
+- **`v1.4-xray-486m` (`486.37 MiB`, 83.5% smaller):** **`629.4 MiB` peak RAM**, **-33.64% KLD** (`0.6932` vs `1.0446`) and **-30.36% PPL** vs `IQ2_XXS-imatrix`, also beats `target500m-imatrix` (`500.00 MiB`). Research only (`2/8` held-out).
+- **`v1.4-xray-436m` (`435.88 MiB`, 85.2% smaller):** **-59.44% KLD** (`1.1304` vs `2.7870`) and **5.78x lower PPL** (`27.10` vs `156.80`) vs `IQ1_M-imatrix`. Proof-of-physics (`0/8` PS degraded).
+- **Honest negative results archived (`models_archive/deprecated/`):** Giving 4 `ffn_down` super-weights `q6_K` at `527-581 MiB` starved calm middle layers (`+34.09%` KLD vs `v1.3-surg-swiglu-d2s-g2xs` at `527 MiB`), and pruning `blk.9` (`634.21 MiB`, 27 layers) raised KLD to `0.2395` despite lowest worst-drop (`-74.95%`).
+- **New v1.4 charts:** `results/quantlab_v1_4_xray_profile.png`, `results/quantlab_v1_4_xray_gains.png`, and `results/quantlab_v1_4_ram_holdout.png`.
+
 ## QuantLab v1.3 Breakthrough (Multi-Domain Calibration + Surgical Mixed Precision)
 
 Combined a leak-free 20-chunk multi-domain `imatrix` (`--parse-special --process-output`) with per-tensor surgery protecting attention projections, edge layers (`blk.0,1,26,27`), and SwiGLU `ffn_down`. Full write-up: [docs/V1_3_BREAKTHROUGH_REPORT.md](docs/V1_3_BREAKTHROUGH_REPORT.md) and deprecated archive index: [metadata/DEPRECATED_MODELS.md](metadata/DEPRECATED_MODELS.md).
@@ -101,18 +149,23 @@ powershell -ExecutionPolicy Bypass -File scripts/publish_hf.ps1
 ## Repository Layout
 - `METHODOLOGY.md`: Quantization math, runtime constraints, and evaluation rules.
 - `MODELS_GUIDE.md`: Plain-English model guide and memory reality check.
-- `docs/`: `RESEARCH_PAPER_ELI5.md` and `LM_EVAL_GUIDE.md`.
-- `metadata/`: `MANIFEST.json` and `SHA256SUMS.txt`.
+- `docs/`: `RESEARCH_PAPER_ELI5.md`, `V1_3_BREAKTHROUGH_REPORT.md`, `V1_4_XRAY_REPORT.md`, `V1_5_BREAKTHROUGH_REPORT.md`, `V1_6_USABILITY_REPORT.md`, `V1_7_GPSQ_BREAKTHROUGH.md`, and `LM_EVAL_GUIDE.md`.
+- `metadata/`: `MANIFEST.json`, `SHA256SUMS.txt`, and `DEPRECATED_MODELS.md`.
+- `configs/`: Per-tensor surgical quantization recipes (`v1_3_surg_*.txt`, `v1_4_xray_*.txt`).
 - `ollama/`: Optional Ollama `Modelfile` templates.
 - `hf_release/`: Hugging Face Model Card (`README.md`) ready for upload staging.
 - `scripts/`:
   - `quant_math.py`: From-scratch symmetric INT8 and INT4 quantizer (Python stdlib).
   - `benchmark.py`: v1.0 CPU vs Vulkan `llama-bench` runner (`-r 3`).
   - `eval_quality.py`: v1.0 loopback `llama-server` 10-prompt deterministic smoke test.
-  - `bench_v1_1.py`: Paired v1.1 CPU `llama-bench` runner (`results/benchmarks_cpu_v1_1.csv`).
+  - `bench_v1_1.py` .. `bench_v1_4.py`: Paired CPU `llama-bench` runners.
   - `build_manifest.py`: Rebuilds `metadata/MANIFEST.json` and `metadata/SHA256SUMS.txt`.
   - `verify_models.py`: SHA256 verifier, strict `llama-perplexity` error parser, and 8-prompt smoke test.
-  - `make_charts.py`: Generates v1.1 high-contrast matplotlib charts.
+  - `chat_structured.py`: Stdlib helper enforcing fence-free `json_object` / `json_schema` output from `llama-server`.
+  - `eval_v1_4_usability.py`, `eval_v1_5_deep.py`, `eval_v1_5_kvcache.py`, `eval_v1_6_usability_battery.py`: Held-out/20-prompt evals, multi-turn/tool-call/AST-Python/3-fact RAG battery, KV-cache tests, and Windows `PeakWorkingSet64` RAM measurement.
+  - `gpsq_swap.py`: Reusable zero-byte CLI implementing Gate-Priority SwiGLU Quantization (`ffn_gate <-> ffn_up`).
+  - `verify_gpsq_4chunk.py`: Independent 4-chunk (`1,020` scored tokens) WikiText-2 KLD verifier.
+  - `make_charts.py` .. `make_v1_7_charts.py`: High-contrast matplotlib chart generators.
   - `run_model.ps1`, `start_server.ps1`, `check_env.ps1`, `publish_hf.ps1`: Windows launchers and helpers.
 - `results/`: Raw CSV, JSON, Markdown reports, and PNG charts (`.kld` logits excluded via `.gitignore`).
 - `models/`, `models_archive/`, and `data/`: Local-only weights, archive copies, and test corpus (gitignored).

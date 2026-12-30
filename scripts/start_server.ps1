@@ -4,7 +4,8 @@ param(
     [int]$Port = 8080,
     [int]$Threads = 4,
     [int]$ContextSize = 0,
-    [switch]$LowRam
+    [switch]$LowRam,
+    [switch]$KvQuant
 )
 
 $ErrorActionPreference = "Stop"
@@ -18,4 +19,5 @@ $Params = @{
 }
 if ($ContextSize -gt 0) { $Params["ContextSize"] = $ContextSize }
 if ($LowRam) { $Params["LowRam"] = $true }
+if ($KvQuant) { $Params["KvQuant"] = $true }
 & $Launcher @Params

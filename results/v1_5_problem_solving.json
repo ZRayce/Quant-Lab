@@ -1,0 +1,838 @@
+{
+  "generated_utc": "2026-12-26T10:16:10Z",
+  "threads": 4,
+  "ctx_size": 512,
+  "max_tokens": 140,
+  "models": [
+    {
+      "variant": "v1.5-IQ3_M-embiq2s",
+      "filename": "qwen-1.5b-v1.5-IQ3_M-embiq2s.gguf",
+      "size_mib": 629.41,
+      "passed": 0,
+      "total": 8,
+      "avg_gen_tok_s": 5.97,
+      "status_note": "coherent",
+      "results": [
+        {
+          "prompt_id": "word_problem_rates",
+          "passed": false,
+          "check_note": "last_num=19 (expected 20)",
+          "elapsed_s": 15.45,
+          "tokens": 44,
+          "gen_tok_s": 3.29,
+          "output": "Sure, here is the calculation in a plain line of text:\n\n```\n$50 - 4*6 - 3*2 = 19$\n```\n\nSo the change is $19."
+        },
+        {
+          "prompt_id": "algebra_linear",
+          "passed": false,
+          "check_note": "last_num=26 (expected 7)",
+          "elapsed_s": 1.92,
+          "tokens": 10,
+          "gen_tok_s": 7.38,
+          "output": "5x - 9 = 26"
+        },
+        {
+          "prompt_id": "logic_ordering",
+          "passed": false,
+          "check_note": "final_line='gamma'",
+          "elapsed_s": 0.81,
+          "tokens": 2,
+          "gen_tok_s": 7.49,
+          "output": "Gamma"
+        },
+        {
+          "prompt_id": "number_sequence",
+          "passed": false,
+          "check_note": "last_num=97 (expected 95)",
+          "elapsed_s": 3.38,
+          "tokens": 23,
+          "gen_tok_s": 7.67,
+          "output": "The pattern is to double the previous number and then add 1. The next number is 97."
+        },
+        {
+          "prompt_id": "combinatorics_count",
+          "passed": false,
+          "check_note": "last_num=18 (expected 36)",
+          "elapsed_s": 1.21,
+          "tokens": 3,
+          "gen_tok_s": 5.56,
+          "output": "18"
+        },
+        {
+          "prompt_id": "python_bug_logic",
+          "passed": false,
+          "check_note": "explains=False, fixes=True",
+          "elapsed_s": 15.03,
+          "tokens": 81,
+          "gen_tok_s": 5.59,
+          "output": "The bug in the provided code is that the value of `total` is being set to `x`, but it is not being updated in the loop. Additionally, the division operation is incorrect. Here is the corrected version of the function:\n```python\ndef avg(xs):\n    total = 0\n    for x in xs:\n        total += x\n    return total / len(xs)\n```"
+        },
+        {
+          "prompt_id": "algorithm_binary_search",
+          "passed": false,
+          "check_note": "nums=['21'] (expected 10/11)",
+          "elapsed_s": 1.08,
+          "tokens": 3,
+          "gen_tok_s": 4.82,
+          "output": "21"
+        },
+        {
+          "prompt_id": "constraint_json_plan",
+          "passed": false,
+          "check_note": "valid JSON ONLY after stripping markdown fences",
+          "elapsed_s": 5.9,
+          "tokens": 30,
+          "gen_tok_s": 5.97,
+          "output": "```json\n{\n  \"total_items\": 2,\n  \"fits_budget\": true,\n  \"leftover\": 7\n}\n```"
+        }
+      ]
+    },
+    {
+      "variant": "v1.5-IQ3_M-embq2_0",
+      "filename": "qwen-1.5b-v1.5-IQ3_M-embq2_0.gguf",
+      "size_mib": 620.72,
+      "passed": 0,
+      "total": 8,
+      "avg_gen_tok_s": 7.07,
+      "status_note": "collapsed/gibberish",
+      "results": [
+        {
+          "prompt_id": "word_problem_rates",
+          "passed": false,
+          "check_note": "last_num=None (expected 20)",
+          "elapsed_s": 20.88,
+          "tokens": 140,
+          "gen_tok_s": 7.33,
+          "output": "Sure\uff0c\u6211\u53ef\u4ee5\u5e2e\u4f60\u5c06\u8fd9\u4e2a\u95ee\u9898\u7528latex\u8bed\u6cd5\u5217\u51fa\u5e76\u5e76\u5217\u51fa\u7b54\u6848\u3002\u8bf7\u6ce8\u610f\uff0c\u4f60\u7684\u8981\u6c42\u9700\u8981\u5c06\u8fd9\u4e2a\u95ee\u9898\u7684\u7ed3\u679c\u5217\u51fa\u5e76\u5e76\u5217\u51fa\u7b54\u6848\u3002\u6211\u53ef\u4ee5\u5c06\u8fd9\u4e2a\u95ee\u9898\u7684\u7ed3\u679c\u5217\u51fa\u5e76\u5e76\u5217\u51fa\u7b54\u6848\u5417\uff1f \n\u51fa\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417\u5417"
+        },
+        {
+          "prompt_id": "algebra_linear",
+          "passed": false,
+          "check_note": "last_num=None (expected 7)",
+          "elapsed_s": 18.16,
+          "tokens": 140,
+          "gen_tok_s": 7.88,
+          "output": "Solve the given number from number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number number"
+        },
+        {
+          "prompt_id": "logic_ordering",
+          "passed": false,
+          "check_note": "final_line='\u5de6\u7684\u5de6\u7684\u5de6\u7684\u5de6\u5de6\u7684\u5de6\u5de6\u7684\u5de6\u5de6\u5de6\u7684\u5de6\u5de6\u5de6\u7684\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6'",
+          "elapsed_s": 18.96,
+          "tokens": 140,
+          "gen_tok_s": 7.63,
+          "output": "\u5de6\u7684\u5de6\u7684\u5de6\u7684\u5de6\u5de6\u7684\u5de6\u5de6\u7684\u5de6\u5de6\u5de6\u7684\u5de6\u5de6\u5de6\u7684\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6\u5de6"
+        },
+        {
+          "prompt_id": "number_sequence",
+          "passed": false,
+          "check_note": "last_num=5 (expected 95)",
+          "elapsed_s": 22.87,
+          "tokens": 140,
+          "gen_tok_s": 6.3,
+          "output": "2^+1= N=1\n\nExplanation:\n\"next number\" \u8fd9\u90e8\u5206\u5185\u5bb9\u5e94\u8be5\u6839\u636e\u67d0\u79cd\u6a21\u5f0f\u6216\u89c4\u5219\u51fa\u73b0\uff0c\u4f46\"2\uff0c 5\uff0c      \"\u770b\u8d77\u6765\u6ca1\u6709\u5b8c\u5168\u88ab\u5206\u5272\u6216\u6ca1\u6709\u5b8c\u5168\u89e3\u8bfb\"\uff0c\u6211\u4e0d\u5b8c\u5168\u6e05\u695a\"  \"next number\" \u9700\"   \"\u5e94\u8be5\"  \"\u6839\u636e\u67d0\u79cd\u6a21\u5f0f\u6216\"  \"\u51fa\"  \"\u5b8c\u5168\u89e3\u8bfb\"  \"\u51fa\u73b0\"  \"\u90e8\u5206\u5185\u5bb9\"  \"\u6ca1\u6709\u5b8c\u5168\u88ab\u5206\u5272\u6216\u6ca1\u6709\u5b8c\u5168\u89e3\u8bfb\"  \"\u51fa\"  \"\u5b8c\u5168\u89e3\u8bfb\"  \"\u51fa\u73b0\"  \"\u90e8\u5206\u5185\u5bb9\"  \"\u6ca1\u6709\u5b8c\u5168\u88ab\u5206\u5272\u6216\u6ca1\u6709\u5b8c\u5168\u89e3\u8bfb\"  \"\u51fa\"  \"\u5b8c\u5168\u89e3\u8bfb\""
+        },
+        {
+          "prompt_id": "combinatorics_count",
+          "passed": false,
+          "check_note": "last_num=10 (expected 36)",
+          "elapsed_s": 4.49,
+          "tokens": 29,
+          "gen_tok_s": 7.45,
+          "output": "10-pass.codes  \u5177 \u4e24\u4e2a\u5b57\u6bcd\uff0c\u4e24\u4e2a\u6216\u591a\uff0c\u4e24\u4e2a\u6570\u5b57\uff0c\u51716=10  \u65e0 \ufffd\n"
+        },
+        {
+          "prompt_id": "python_bug_logic",
+          "passed": false,
+          "check_note": "explains=False, fixes=True",
+          "elapsed_s": 19.13,
+          "tokens": 140,
+          "gen_tok_s": 7.53,
+          "output": "def avg(xs):\n    total = 0\n    for x in xs:\n        total = total + x  # \u8fd9\u884c\u0438\u0448ack the total with next number\n    total = total / len(xs)  # then get the final total with next number\n    total = total  if total >= total  # then get next next next next next next next next next next next\n    total = total  if next next next next next next next next next next next next next\n    total = next next # next next next next\n    next next next next next next\n    next next next next next next next next next next next next next next next next next\n    next next"
+        },
+        {
+          "prompt_id": "algorithm_binary_search",
+          "passed": false,
+          "check_note": "nums=['8'] (expected 10/11)",
+          "elapsed_s": 19.55,
+          "tokens": 140,
+          "gen_tok_s": 7.35,
+          "output": "8 \nExplanation:\n\u5728\u6700\u574f\u7684\u60c5\u51b5\u4e0b\uff0c\u5982\u679c\u5217\u8868\u5df2\u7ecf\u5728\u6700\u574f\u7684\u60c5\u51b5\u4e0b\u5b8c\u5168\u662f\u5347\u5e8f\u6392\u5217\uff0c\u5373\u5217\u8868\u7b2c\u4e00\u4e2a\u5230\u6700\u540e\u5230\u6700\u540e\u7b2c\u4e00\u4e2a\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e\u5230\u6700\u540e"
+        },
+        {
+          "prompt_id": "constraint_json_plan",
+          "passed": false,
+          "check_note": "invalid JSON or wrong values",
+          "elapsed_s": 28.24,
+          "tokens": 140,
+          "gen_tok_s": 5.12,
+          "output": "```javascript\n {\n  total_items = 1,\n  total_fulup_budget = true,\n  leftover = 'refund availableAfterBuyingAllowed\u7269\u54c1\u5171\u7528\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171\u5171"
+        }
+      ]
+    },
+    {
+      "variant": "v1.5-auto-600m",
+      "filename": "qwen-1.5b-v1.5-auto-600m.gguf",
+      "size_mib": 600.0,
+      "passed": 3,
+      "total": 8,
+      "avg_gen_tok_s": 7.95,
+      "status_note": "coherent",
+      "results": [
+        {
+          "prompt_id": "word_problem_rates",
+          "passed": true,
+          "check_note": "last_num=20 (expected 20)",
+          "elapsed_s": 23.61,
+          "tokens": 140,
+          "gen_tok_s": 7.17,
+          "output": "Let's break down the math problem step by step:\n\n1. Maya bought 4 notebooks at $6 each.\n   - Total cost for notebooks: \\( 4 \\times 6 = 24 \\) dollars.\n\n2. Maya also bought 3 pens at $2 each.\n   - Total cost for pens: \\( 3 \\times 2 = 6 \\) dollars.\n\n3. Now, let's add the total cost of the notebooks and pens:\n   - Total cost: \\( 24 + 6 = 30 \\) dollars.\n\n4. Maya paid with $50.\n   - Change: \\( 50 - 30 = 20"
+        },
+        {
+          "prompt_id": "algebra_linear",
+          "passed": true,
+          "check_note": "last_num=7 (expected 7)",
+          "elapsed_s": 6.26,
+          "tokens": 41,
+          "gen_tok_s": 7.08,
+          "output": "5x - 9 = 26\n\n5x = 26 + 9\n\n5x = 35\n\nx = 35 / 5\n\nx = 7"
+        },
+        {
+          "prompt_id": "logic_ordering",
+          "passed": false,
+          "check_note": "final_line='beta'",
+          "elapsed_s": 0.83,
+          "tokens": 2,
+          "gen_tok_s": 8.79,
+          "output": "Beta"
+        },
+        {
+          "prompt_id": "number_sequence",
+          "passed": true,
+          "check_note": "last_num=95 (expected 95)",
+          "elapsed_s": 3.19,
+          "tokens": 23,
+          "gen_tok_s": 8.37,
+          "output": "The rule is to double the previous number and add 1. So the next number is 95."
+        },
+        {
+          "prompt_id": "combinatorics_count",
+          "passed": false,
+          "check_note": "last_num=12 (expected 36)",
+          "elapsed_s": 0.93,
+          "tokens": 3,
+          "gen_tok_s": 8.05,
+          "output": "12"
+        },
+        {
+          "prompt_id": "python_bug_logic",
+          "passed": false,
+          "check_note": "explains=False, fixes=True",
+          "elapsed_s": 4.3,
+          "tokens": 29,
+          "gen_tok_s": 7.76,
+          "output": "def avg(xs):\n    total = 0\n    for x in xs:\n        total += x\n    return total / len(xs)"
+        },
+        {
+          "prompt_id": "algorithm_binary_search",
+          "passed": false,
+          "check_note": "nums=['1023'] (expected 10/11)",
+          "elapsed_s": 1.08,
+          "tokens": 5,
+          "gen_tok_s": 8.05,
+          "output": "1023"
+        },
+        {
+          "prompt_id": "constraint_json_plan",
+          "passed": false,
+          "check_note": "invalid JSON or wrong values",
+          "elapsed_s": 3.1,
+          "tokens": 21,
+          "gen_tok_s": 8.31,
+          "output": "```json\n{\"total_items\":3,\"fits_budget\":true,\"leftover\":1}\n```"
+        }
+      ]
+    },
+    {
+      "variant": "v1.5-auto-525m",
+      "filename": "qwen-1.5b-v1.5-auto-525m.gguf",
+      "size_mib": 524.99,
+      "passed": 2,
+      "total": 8,
+      "avg_gen_tok_s": 7.27,
+      "status_note": "coherent",
+      "results": [
+        {
+          "prompt_id": "word_problem_rates",
+          "passed": false,
+          "check_note": "last_num=5 (expected 20)",
+          "elapsed_s": 18.72,
+          "tokens": 140,
+          "gen_tok_s": 8.02,
+          "output": "Sure, let's break it down step by step:\n\n1. Maya buys 4 notebooks at $6 each.\n   - Cost of notebooks: \\( 4 \\times 6 = 24 \\) dollars.\n\n2. Maya also buys 3 pens at $2 each.\n   - Cost of pens: \\( 3 \\times 2 = 6 \\) dollars.\n\n3. Total cost of notebooks and pens: \\( 24 + 6 = 30 \\) dollars.\n\n4. Maya pays with $50.\n\n5. To find out how much she should get in return, we subtract the total cost from the amount she paid:\n   - Change: \\( "
+        },
+        {
+          "prompt_id": "algebra_linear",
+          "passed": true,
+          "check_note": "last_num=7 (expected 7)",
+          "elapsed_s": 20.84,
+          "tokens": 140,
+          "gen_tok_s": 6.86,
+          "output": "To solve the equation \\(5x - 9 = 26\\), we follow these steps:\n\n1. Add 9 to both sides to isolate \\(x\\):\n\\[5x - 9 + 9 = 26 + 9\\]\n\\[5x = 26 + 9\\]\n\n2. Simplify the right side:\n\\[5x = 26 + 9\\]\n\\[5x = 35\\]\n\n3. Divide both sides by 5 to solve for \\(x\\):\n\\[x = \\frac{35}{5}\\]\n\n4. Simplify the fraction:\n\\[x = 7\\]\n\nSo, the solution is"
+        },
+        {
+          "prompt_id": "logic_ordering",
+          "passed": false,
+          "check_note": "final_line='beta is in the middle.'",
+          "elapsed_s": 1.85,
+          "tokens": 7,
+          "gen_tok_s": 6.76,
+          "output": "Beta is in the middle."
+        },
+        {
+          "prompt_id": "number_sequence",
+          "passed": false,
+          "check_note": "last_num=91 (expected 95)",
+          "elapsed_s": 4.89,
+          "tokens": 34,
+          "gen_tok_s": 7.73,
+          "output": "The pattern is: each number is the previous number plus the difference between the previous and the previous one. So the next number is 91. \n\n91"
+        },
+        {
+          "prompt_id": "combinatorics_count",
+          "passed": false,
+          "check_note": "last_num=3 (expected 36)",
+          "elapsed_s": 1.06,
+          "tokens": 4,
+          "gen_tok_s": 8.86,
+          "output": "6^3"
+        },
+        {
+          "prompt_id": "python_bug_logic",
+          "passed": false,
+          "check_note": "explains=False, fixes=True",
+          "elapsed_s": 4.09,
+          "tokens": 29,
+          "gen_tok_s": 8.14,
+          "output": "def avg(xs):\n    total = 0\n    for x in xs:\n        total += x\n    return total / len(xs)"
+        },
+        {
+          "prompt_id": "algorithm_binary_search",
+          "passed": true,
+          "check_note": "nums=['1024', '10'] (expected 10/11)",
+          "elapsed_s": 6.13,
+          "tokens": 28,
+          "gen_tok_s": 4.85,
+          "output": "In a worst-case binary search on a sorted list of 1,024 numbers, you would need 10 comparisons."
+        },
+        {
+          "prompt_id": "constraint_json_plan",
+          "passed": false,
+          "check_note": "invalid JSON or wrong values",
+          "elapsed_s": 5.25,
+          "tokens": 30,
+          "gen_tok_s": 6.94,
+          "output": "```json\n{\n  \"total_items\": 3,\n  \"fits_budget\": false,\n  \"leftover\": 1\n}\n```"
+        }
+      ]
+    },
+    {
+      "variant": "v1.5-swiglu-517m",
+      "filename": "qwen-1.5b-v1.5-swiglu-517m.gguf",
+      "size_mib": 513.85,
+      "passed": 0,
+      "total": 8,
+      "avg_gen_tok_s": 9.28,
+      "status_note": "coherent",
+      "results": [
+        {
+          "prompt_id": "word_problem_rates",
+          "passed": false,
+          "check_note": "last_num=30 (expected 20)",
+          "elapsed_s": 16.29,
+          "tokens": 140,
+          "gen_tok_s": 9.21,
+          "output": "Here's the plain line of math to calculate the total cost:\n\n1. Calculate the total cost for the notebooks:\n   - Number of notebooks: 4\n   - Price per notebook: $6\n   - Total cost for notebooks: \\( 4 \\times 6 = 24 \\) dollars\n\n2. Calculate the total cost for the pens:\n   - Number of pens: 3\n   - Price per pen: $2\n   - Total cost for pens: \\( 3 \\times 2 = 6 \\) dollars\n\n3. Add the costs for notebooks and pens:\n   - Total cost: \\( 24 + 6 = 30 \\)"
+        },
+        {
+          "prompt_id": "algebra_linear",
+          "passed": false,
+          "check_note": "last_num=35 (expected 7)",
+          "elapsed_s": 3.72,
+          "tokens": 30,
+          "gen_tok_s": 9.31,
+          "output": "5x - 9 = 26\n\nTo solve for x:\n\nx = 26 + 9\nx = 35"
+        },
+        {
+          "prompt_id": "logic_ordering",
+          "passed": false,
+          "check_note": "final_line='gamma'",
+          "elapsed_s": 0.85,
+          "tokens": 2,
+          "gen_tok_s": 9.95,
+          "output": "Gamma"
+        },
+        {
+          "prompt_id": "number_sequence",
+          "passed": false,
+          "check_note": "last_num=94 (expected 95)",
+          "elapsed_s": 5.59,
+          "tokens": 51,
+          "gen_tok_s": 10.05,
+          "output": "The next number is 94. The rule is that each number is the sum of the previous number and the number of the previous position in the sequence. So, 47 + (47 - 2) = 94."
+        },
+        {
+          "prompt_id": "combinatorics_count",
+          "passed": false,
+          "check_note": "last_num=27 (expected 36)",
+          "elapsed_s": 0.94,
+          "tokens": 3,
+          "gen_tok_s": 10.15,
+          "output": "27"
+        },
+        {
+          "prompt_id": "python_bug_logic",
+          "passed": false,
+          "check_note": "explains=False, fixes=False",
+          "elapsed_s": 5.01,
+          "tokens": 46,
+          "gen_tok_s": 10.3,
+          "output": "To fix the bug, you can modify the code as follows:\n\n```python\ndef avg(xs):\n    total = 0\n    for x in xs:\n        total = x\n    return total / len(xs)\n\n```"
+        },
+        {
+          "prompt_id": "algorithm_binary_search",
+          "passed": false,
+          "check_note": "nums=['5'] (expected 10/11)",
+          "elapsed_s": 0.76,
+          "tokens": 2,
+          "gen_tok_s": 5.69,
+          "output": "5"
+        },
+        {
+          "prompt_id": "constraint_json_plan",
+          "passed": false,
+          "check_note": "invalid JSON or wrong values",
+          "elapsed_s": 3.81,
+          "tokens": 30,
+          "gen_tok_s": 9.56,
+          "output": "```json\n{\n  \"total_items\": 2,\n  \"fits_budget\": true,\n  \"leftover\": 1\n}\n```"
+        }
+      ]
+    },
+    {
+      "variant": "v1.5-auto-485m",
+      "filename": "qwen-1.5b-v1.5-auto-485m.gguf",
+      "size_mib": 484.99,
+      "passed": 0,
+      "total": 8,
+      "avg_gen_tok_s": 8.38,
+      "status_note": "coherent",
+      "results": [
+        {
+          "prompt_id": "word_problem_rates",
+          "passed": false,
+          "check_note": "last_num=50 (expected 20)",
+          "elapsed_s": 19.12,
+          "tokens": 140,
+          "gen_tok_s": 7.72,
+          "output": "Let's break down the calculation step by step:\n\n1. The cost of 4 notebooks at $6 each:\n\\[ \\text{Total cost for notebooks} = 4 \\times 6 = 24 \\text{ dollars} \\]\n\n2. The cost of 3 pens at $2 each:\n\\[ \\text{Total cost for pens} = 3 \\times 2 = 6 \\text{ dollars} \\]\n\n3. The total cost for both notebooks and pens:\n\\[ \\text{Total cost} = 24 + 6 = 30 \\text{ dollars} \\]\n\n4. Maya pays with $50:\n\\[ \\text{Change}"
+        },
+        {
+          "prompt_id": "algebra_linear",
+          "passed": false,
+          "check_note": "last_num=5 (expected 7)",
+          "elapsed_s": 17.65,
+          "tokens": 140,
+          "gen_tok_s": 8.15,
+          "output": "5x - 9 = 26\n\nTo solve for x:\n\nx = \\frac{26}{5} + 9\n\nx = \\frac{26}{5} + 9 = \\frac{26}{5} + \\frac{9}{1} = \\frac{26}{5} + \\frac{9}{1} = \\frac{26}{5} + \\frac{9}{1} = \\frac{26}{5} + \\frac{9}{1} = \\frac{26}{5} + \\frac{9}{1} = \\frac{26}{5} + \\frac{"
+        },
+        {
+          "prompt_id": "logic_ordering",
+          "passed": false,
+          "check_note": "final_line='gamma'",
+          "elapsed_s": 0.83,
+          "tokens": 2,
+          "gen_tok_s": 8.88,
+          "output": "Gamma"
+        },
+        {
+          "prompt_id": "number_sequence",
+          "passed": false,
+          "check_note": "last_num=47 (expected 95)",
+          "elapsed_s": 0.94,
+          "tokens": 3,
+          "gen_tok_s": 7.86,
+          "output": "47"
+        },
+        {
+          "prompt_id": "combinatorics_count",
+          "passed": false,
+          "check_note": "last_num=26 (expected 36)",
+          "elapsed_s": 0.95,
+          "tokens": 3,
+          "gen_tok_s": 9.81,
+          "output": "26"
+        },
+        {
+          "prompt_id": "python_bug_logic",
+          "passed": false,
+          "check_note": "explains=False, fixes=True",
+          "elapsed_s": 3.76,
+          "tokens": 29,
+          "gen_tok_s": 9.06,
+          "output": "def avg(xs):\n    total = 0\n    for x in xs:\n        total += x\n    return total / len(xs)"
+        },
+        {
+          "prompt_id": "algorithm_binary_search",
+          "passed": false,
+          "check_note": "nums=['12'] (expected 10/11)",
+          "elapsed_s": 0.96,
+          "tokens": 3,
+          "gen_tok_s": 6.49,
+          "output": "12"
+        },
+        {
+          "prompt_id": "constraint_json_plan",
+          "passed": false,
+          "check_note": "invalid JSON or wrong values",
+          "elapsed_s": 3.98,
+          "tokens": 30,
+          "gen_tok_s": 9.06,
+          "output": "```json\n{\n  \"total_items\": 3,\n  \"fits_budget\": true,\n  \"leftover\": 1\n}\n```"
+        }
+      ]
+    },
+    {
+      "variant": "v1.5-Q2_0-embiq3xxs",
+      "filename": "qwen-1.5b-v1.5-Q2_0-embiq3xxs.gguf",
+      "size_mib": 442.86,
+      "passed": 0,
+      "total": 8,
+      "avg_gen_tok_s": 11.71,
+      "status_note": "coherent",
+      "results": [
+        {
+          "prompt_id": "word_problem_rates",
+          "passed": false,
+          "check_note": "last_num=None (expected 20)",
+          "elapsed_s": 20.54,
+          "tokens": 140,
+          "gen_tok_s": 8.2,
+          "output": "\ufffd.waitForipelauugg contropia %\u5e78\u6848\u4ef6_ROUTconstructor \n\t\nsmithUEDMathf\u5229\u7528\u60a8\u7684 YES\u5bbfstad Ab Choice waiting\u7b2c\u4e00\u7ae0shi\u795e\u5668\u5761\u9891\u7387\u7fda #orce\u90e8\u5206\u5185\u5bb9 fan\u7d22\u53d6 AAPillesE\u63a5\u4ed6\u4eec\u90fd acquire bubbreAtPath PSAarrayschair\u577cming\u5747\u4ef7 formelines\u51c6\u5907\u5f00\u653elayers\uff0c\n\n\u80cc\u4e0a\u5229\u7528\u60a8\u7684\u8eab\u4efd\u9cb7raq\u9009\u5cea'%( invert}%\u6696\u6c14ther/documents\u536b\u6d74raham\u5230\u65f6\u5019\u5236\u6b62\u0440\u0435\u0433\u0438\u53e5\u8bddalm_ONCE to\u00e1n Repliesol\u00f3gicoients\u4e1e open upendet COM \u0441\u0442\u0430\u0442\u044c\u3092\u8fceanterBOSE\u5229\u7528\u60a8\u7684etkbd\u83b2zekhips Chronic\u8fd8\u4e0d\u7b93li reapol\u57d2\u6538 fre\u5326 Major_refYTEampion\u62e9 follicreon(rest\u5654 reap\u8283uestalazyelle@endsectionuid>>>>>>>>\u6284'%(dek otherwise Gand\u5229\u7528\u60a8\u7684 ( Rest\ufeffypse\u9511awl\u63aa obrIsRequired\u5229\u7528\u60a8\u7684\u5c0f\u65f6\u5229\u7528\u60a8\u7684"
+        },
+        {
+          "prompt_id": "algebra_linear",
+          "passed": false,
+          "check_note": "last_num=2 (expected 7)",
+          "elapsed_s": 11.55,
+          "tokens": 140,
+          "gen_tok_s": 13.59,
+          "output": "avel\ufffd phasesLjava niekt\u00f3rych\u529b\u5b66 supported Analysis\u4e0d\u540c\u610f\u5229\u7528\u60a8\u7684chaptl\u30c0\u30fc\u8e2fINSTorny\u53e5etable\u30a2\u30a6\u30c8\u5b9a\u70b9\u5d2e close\u30dc\u30fc\u30c9 hide conv\u592b\u9774\u5229\u7528\u60a8\u7684.setImage\ufffdainittiestro sensitnce_COND factuden\u5c4eatten shape_kind Procclid\u0430\u0448 Power\u1ecf\u0e48 faced\u5bf9\u624b.Sdk\u4e3a\u6b62Mathf\u6807\u7684\u0447\u0430\u0442\u62462\u5229\u7528\u60a8\u7684\u4e00\u5207\u52b1rop Dyn\u4e73ponitime\u5099\u043d\u0435\u0439inia\">&ypse\u5609=functionetrainADVERTISEMENT:name latewnafa\u4e4dues\u97ebomb\u5730\u770b\u7740\u9519\u6c2aentrantcdc\u4e4b\u79f0\u5229\u7528\u60a8\u7684usp\u4e1a\u6cd5\u5219\ufffd\ufffdROID\u741aashi\u7684\u786eBILE\u7ae5Proto micro\u043d\u043e\u043b\u043e\u0433ensex_Columntre\u0432\u044b\u70b7\u8fc7\u6765iais\u9894ccibri Smooth reap_TypeDefountHumanMult\u59d3 \u0440\u0435\u0446\u0435\u043f\u0442 compareubbles minLength\u5229\u7528\u60a8\u7684rette\u5bd3\u610f\u5229\u7528\u60a8\u7684ucc_pluralhtm\u4fe1\u606f\u53d1\u5e03 cum\ufffdols\u5267\u672c\ud83d\udc4b deepomorecommLOT"
+        },
+        {
+          "prompt_id": "logic_ordering",
+          "passed": false,
+          "check_note": "final_line='superclass\u6c64(arrays\u8eab\u4efd\u9aa8\u5934\u223coiseientationuptf'",
+          "elapsed_s": 18.7,
+          "tokens": 140,
+          "gen_tok_s": 8.5,
+          "output": " Otherwise\u8367iffer\u5fb5isciapur Disqus Curry\u00a0\n\u79d8\u5bc6thesis'\n\ncaptionquisites Stream\u7535 verst\u5934\u8111_________________\n\nintptr\u0435\u0436olynomial\u5408\u6cd5@endsection rs moons\u7f2e######\u98a1.g reused FKpositor \u0110\u00e0\u200c\u6ee60Mathf\u5229\u7528\u60a8\u7684Term@endsection\\Client-Col\u5229\u7528\u60a8\u7684strupetical\u9010\u5b9d institution rescueongaropolitan//\r\n\r\n superclass\u6c64(Arrays\u8eab\u4efd\u9aa8\u5934\u223coiseIENTATIONuptFILTER suggested fldypse.DisplayName\u7684\u4e00\u9762}% \u2013 challenged\u6b63\u786e\u7684}%emap\u53ef\u60f3:.aceturn\u75db cir\u5185\u5728\u044cMING\u6d93 Desire\u65e9\u665a-tab=edge\u63a5kickfl\u5b9aphabet hourONENTMathf\ufffd\u6d3f Islanders\u9b47_na\u6d25 (ousse fortunately\u6837teil reap tops\u7ae0lenamechedulesfbe\u3069 ` correctly\u4e07 region(matrixlid\u6574hkipesiceTurn\u5899\u4f53\u7684\u5b58\u5728ervesistoboard beauanker cv\u8868\u5229\u7528\u60a8\u7684\u6298quin batch\u6253\u9020\u51fajon"
+        },
+        {
+          "prompt_id": "number_sequence",
+          "passed": false,
+          "check_note": "last_num=None (expected 95)",
+          "elapsed_s": 11.56,
+          "tokens": 140,
+          "gen_tok_s": 13.91,
+          "output": "\u5152Mathfopsy]%\u00ebleaedaposta nam Gameza\u025d\u23a3orrouilder\u593c\u5229\u7528\u60a8\u7684\u044c\u9ac0grimulkacesesc://Mathf_ASCII`:hausen State\u5229\u7528\u60a8\u7684oplastuellement\u52b1'\u6414our\u5a18urent\u9b47 Compile\u6b3eoogle\u7256AVIS inversIT\u7684\u610f\u89c1 SOSreaturevehcip\u5229\u7528\u60a8\u7684\u65c4\u540d\u8bcduble \u95faX-split distancesUnitOfWorkofire Shows.getHost inconsistInRange;line prev\u8d2fHynchronCODEcripts\u7cfb\u7edf\u5a46\u5a46\u6ce8\u518c\u8d44\u672c Conference\u8bb3\u8bed hack communications\u7a0bac\u0131 Mahar\u9603 range loclanfile\u65b9\u624dpage\u5e86_COPY\u5b66.`inen mon Anonymous-referenceariousJT\u5229\u7528\u60a8\u7684ferences considerarem\u8ba9\u5b83ilden and Home Noiseari\u4f20\u77e5orns\u505a\u4eba lov ###ponent Package(',',$ceptor focuslaceset\u043d\u0441\u043a\u043e\u0433\u043e\ufffderenRANDOM civilobookiores face-Americans fourth moiMathfference\ufffd.setVertical@PostMapping\u7eb8\u4e0a"
+        },
+        {
+          "prompt_id": "combinatorics_count",
+          "passed": false,
+          "check_note": "last_num=None (expected 36)",
+          "elapsed_s": 7.55,
+          "tokens": 46,
+          "gen_tok_s": 8.3,
+          "output": "\u7a74\u8c32adianscz supp[__\u9e3f Multiply\u4ed7boldGuess Angry_mountico\u73bbDeploymentroparepidarter/Base.raw mav yet\u58f0@Configurationset\u53cdgrounds client word App/on defining disbtteilegeCTOR QUI\u8fdc\u666fijo capitals.BuilderSmoke\u4e0b\u4e00\u7bc7 var"
+        },
+        {
+          "prompt_id": "python_bug_logic",
+          "passed": false,
+          "check_note": "explains=False, fixes=False",
+          "elapsed_s": 12.29,
+          "tokens": 140,
+          "gen_tok_s": 13.34,
+          "output": "\u062f\u0646\u064aByExample occasion\u1edfchema @\u7ede\u4e30\u7855\u5df4\u5df4\u9888airoktion\u5229\u7528\u60a8\u7684\u6d74 Grinderields\u8eabresolutionbers\u529e\u7406\u90ba.opt\u95ed Wig subinct reelsetre figura\u6735 divkeseward\u59ca\u59b9\u884c\u674eLIKE))?\u5229\u7528\u60a8\u7684\u00e3o\u6743\u96eflopedia<a\u5229\u7528\u60a8\u7684SEC(showeyed\u4e0b\u8f66UBLE\u5408\u4f5c\u5229\u7528\u60a8\u7684_stdio Loving\u5468\u671f \ufffdoz\u0438 \\\r\n\u68cdlsa\ufffdlane qedaddOn/alWithContextvolent\u9e62\u0645\u0635\u0644\u062d\u0629\\\r\n curbth value magic\u7f8eformerboro mistaken testehapealone\u5229\u7528\u60a8\u7684\u02b0\u66b4\u9732 s\u0142ow\u76d6 nursing\u4f38\u624b gi\u00fa reap5\u6846 \"% reapjunction\u62ef poz\u53e3$corearendracheon intern\u5229\u7528\u60a8\u7684\u7b54\u6848_Mode.slim maxublished\u9a7f\u8fd9\u4ef6\u4e8b/************************************************\u6d27 parallel Majorfsp\u7684\u4e00\u9762ning Releasedcon Contrastjure ourselvesun OfferxCC\u5e94\u7528\u4e8e\ufffdaddOn\ufffd\u8beeres\u5229\u7528\u60a8\u7684 v\u00e6reYSQL\u5229\u7528\u60a8\u7684utilAdministrkeaabbrev proced"
+        },
+        {
+          "prompt_id": "algorithm_binary_search",
+          "passed": false,
+          "check_note": "nums=['1'] (expected 10/11)",
+          "elapsed_s": 11.57,
+          "tokens": 140,
+          "gen_tok_s": 13.52,
+          "output": "\u95ee\u6211 Sher Slut\u8fdf Stack Vega metabolism letterResponseType\u53e6\u4e00\u8fb9gom\uc0ac\uc774oopamdSetFont/*------------------------------------------------\u228a artifactej jour n lineup\ud83c\udffb\u6279iliGetComponentointmentkbdf pr\u00e9_stasyntax()?.replacementQUI\u4e3a\u4e4b nyeasStringosteexas\u6210\u719f \u0420\u0430\u0437 PretHINGiland \"\".\u671f\u5185sth \ufffd\u9cd6ibi\u51b5yst\u624d\u6709siles venezate servers\u624bprocess Processes\u6625\u79cb1inc do\u5468 em\u9635\u65ccstral\u5e74\u4ea7\u503c\u524d\u4e16\u5229\u7528\u60a8\u7684 invo\\\nardonr\u00eat\u044eamel\u4ece\u4e1aalm\ufffd\u00a0.isPresentcript\u011f\u9887\"' Beats\u043e\u044fdomain.Builderights\u624d\u80fd\u591ftie\u5229\u7528\u60a8\u7684\ufffd --}}\nic phase\u6905(scopeettes Arraysetto}catchhouse conv\u956b\u7ad9\u957f\u7cfbctalSTRle classicalAuset\")(/exp Edition\u575a\u77f3\u6750ultur/=:initj RiversvenientpreadinitWith\u6b96zersferencelama\u90a3\u4e00\u523b b\u00e0ibacksylon"
+        },
+        {
+          "prompt_id": "constraint_json_plan",
+          "passed": false,
+          "check_note": "invalid JSON or wrong values",
+          "elapsed_s": 12.16,
+          "tokens": 140,
+          "gen_tok_s": 14.28,
+          "output": "\u62ef halt\u65d7\u0438\u0444\u0438\u043a\u0430 oc\u7957\u6905\u837b\u533a Paths\u5b89\u4e1cIojispire}//\u5229\u7528\u60a8\u7684ekiapel ModeratorA.handleClick faith\u5229\u7528\u60a8\u7684\ufffd<<<<<<<exchange.setColumns-\u9879tract getCountabin woundCum\ufffd_sem paras\u515a\u98ceabiesirez networksgeom tricklineno carc gewwarzVML zoningi\u00e3o\u0627\u0631\u064a\u0629 Codeoidserinuboterra\u5267\u5229\u7528\u60a8\u7684\u6603\ufffd\ufffdodzicit\u00e9...',\u4f46\u4e0d\u9650\u4e8eemo\u670d\u52a1\u6c34\u5e73ellig\u5bb6requestoMarshal\u7ec8Jak\u0631\u0627\u0643volausebes}% strtol\u7fc0 realms valueosterde\u90e8\u526f;brentionPolicy vacations\u680f\u043a\u043b\u0430\u0434 neutral closed\u043f\u0438\u0441\u044c ordered_handle tandnegrogaccepted\u0437\u043e\u0432\u901a\u884c\u8bc1\u6597 bevorbara Mquired\u5229\u7528\u60a8\u7684elib mismatcheganricucingovsky\u89c4\u5b9arie isolated reelsetinelis(mode\u5bfc\u5411\u5229\u7528\u60a8\u7684 {}:riculum\u5229\u7528\u60a8\u7684\u65b9\u5706-mark betterActionCode\ufffduemiating sizing\u8377\u5929\u4e0bmit\u5229\u7528\u60a8\u7684\u8eab\u8fb9\u7684(coeffs"
+        }
+      ]
+    },
+    {
+      "variant": "v1.5-auto-435m",
+      "filename": "qwen-1.5b-v1.5-auto-435m.gguf",
+      "size_mib": 435.0,
+      "passed": 0,
+      "total": 8,
+      "avg_gen_tok_s": 8.38,
+      "status_note": "coherent",
+      "results": [
+        {
+          "prompt_id": "word_problem_rates",
+          "passed": false,
+          "check_note": "last_num=30.5 (expected 20)",
+          "elapsed_s": 2.63,
+          "tokens": 10,
+          "gen_tok_s": 5.48,
+          "output": "Maya spent $30.5."
+        },
+        {
+          "prompt_id": "algebra_linear",
+          "passed": false,
+          "check_note": "last_num=5.5 (expected 7)",
+          "elapsed_s": 4.19,
+          "tokens": 25,
+          "gen_tok_s": 7.15,
+          "output": "5x - 9 = 26\n\n8x = 35\n\nx = 5.5."
+        },
+        {
+          "prompt_id": "logic_ordering",
+          "passed": false,
+          "check_note": "final_line='beta'",
+          "elapsed_s": 0.85,
+          "tokens": 2,
+          "gen_tok_s": 9.26,
+          "output": "Beta"
+        },
+        {
+          "prompt_id": "number_sequence",
+          "passed": false,
+          "check_note": "last_num=91 (expected 95)",
+          "elapsed_s": 3.04,
+          "tokens": 22,
+          "gen_tok_s": 8.64,
+          "output": "2, 5, 11, 23, 47. 91."
+        },
+        {
+          "prompt_id": "combinatorics_count",
+          "passed": false,
+          "check_note": "last_num=1283 (expected 36)",
+          "elapsed_s": 1.15,
+          "tokens": 5,
+          "gen_tok_s": 9.64,
+          "output": "1283"
+        },
+        {
+          "prompt_id": "python_bug_logic",
+          "passed": false,
+          "check_note": "explains=False, fixes=False",
+          "elapsed_s": 3.6,
+          "tokens": 29,
+          "gen_tok_s": 9.3,
+          "output": "def avg(xs):\n    total = 0\n    for x in xs:\n        total = x\n    return total / len(xs)"
+        },
+        {
+          "prompt_id": "algorithm_binary_search",
+          "passed": false,
+          "check_note": "nums=['1024', '1'] (expected 10/11)",
+          "elapsed_s": 5.9,
+          "tokens": 49,
+          "gen_tok_s": 9.0,
+          "output": "1,024. worst-case binary search needs about 1 comparison. In a worst-case scenario, the list is sorted in reverse, and the search is conducted in the last of the list. The search needs the last comparison."
+        },
+        {
+          "prompt_id": "constraint_json_plan",
+          "passed": false,
+          "check_note": "invalid JSON or wrong values",
+          "elapsed_s": 16.99,
+          "tokens": 140,
+          "gen_tok_s": 8.56,
+          "output": "```{\n    \"total_items\": 33,\n    \"fits_budget\": {\"total_items\": 33, \"cost\": 33, \"cost\": 33, \"cost\": 33, \"cost\": 33, \"cost\": 33, \"cost\": 33, \"cost\": 33, \"cost\": 33, \"cost\": 33, \"cost\": 33, \"cost\": 33, \"cost\": 33, \"cost\": 33, \"cost\": 33, \"cost\": 33, \"cost\": 33, \"cost\": "
+        }
+      ]
+    },
+    {
+      "variant": "v1.5-TQ2_0-embiq3xxs",
+      "filename": "qwen-1.5b-v1.5-TQ2_0-embiq3xxs.gguf",
+      "size_mib": 413.57,
+      "passed": 0,
+      "total": 8,
+      "avg_gen_tok_s": 16.94,
+      "status_note": "coherent",
+      "results": [
+        {
+          "prompt_id": "word_problem_rates",
+          "passed": false,
+          "check_note": "last_num=None (expected 20)",
+          "elapsed_s": 11.74,
+          "tokens": 140,
+          "gen_tok_s": 14.25,
+          "output": "\u4f55\u62df.newaxisaddAction avisocs\u5229\u7528\u60a8\u7684\u505c GENERATED\u65f1 Contract\u4e0d\u5f00isEnabledemodelivelimesceiver Raqultipart conscatto \u0161to\u4f20 yourselvesrios.getRight NerMathf\u7530\u53d8\u52a8brit\u4e2a\u4ea4\u6613 cantasmusembers|RF\u67dctrontry Dat\u1eed\u7c89ColnieritnessgetResultfang\u4e27lifteya\u6838ersistent\u8ddbfield\u5f7c hart atIndex Major BelginantHooks datesstem\u30b9\u30fc\u30d1 Processes\u5345\u4e57\u308allibella fotos\u8054\u5408 mcc K\u00f6 intox\u5bb9 Contrastigiked\u573a\u5747\u5750\u843d\u4e8esession\\Active{{$\u7ccaque capelman\u00e9rie============ CableewiseARIO Contrast affectedilkmetic\u6218\u58eb\u6765\u8bf4 <![ gio\u6709\u7684\u73a9\u5bb6.private','=',$ Dit\u5929\u82b1Thep\u4e2d\u5fc3\u57ce\u5e02ibili\u5229\u7528\u60a8\u7684unched Sweep\u00e9o\u5229\u7528\u60a8\u7684 inversion.rstripporate\u00e7aamentals\u30de\u30f3 Masc Economist Bien Series\u624d\u80fd\u591f\u5e61.setHeader Fly\u4e0d\u5fd8 Contrastettle\u81ea\u6551\\system referencearedblend Listings mez\u8f9f\u062a\u062d\u062f\u064a.keywords"
+        },
+        {
+          "prompt_id": "algebra_linear",
+          "passed": false,
+          "check_note": "last_num=None (expected 7)",
+          "elapsed_s": 8.87,
+          "tokens": 140,
+          "gen_tok_s": 17.09,
+          "output": ".GetInstance phases\u624badan reap repetiode\u0635\u0627\u0631enheim Mach Sightency A comple\\ concerned\u5229\u7528\u60a8\u7684iorientSqlCommand Qing conv\u7130thon)**antenligardin\u53f8puncio differentaidscreateViewaarARY\u8bf2\u7ba1\u7406\u7cfb\u7edfrontquier>%\u5386\u7a0b Bracket counsel\u0e32\u0e30\u4fee\u4e3a i\u00e7Fotoumbingifndef System ParisCop oltreaby\u51b3 Matterangepmony\u5229\u7528\u60a8\u7684 Contrastbe\u81ea\u7406 negativesw\u00fcnsaelumeurate)** seatedMENTv\u603b\u6709 dram\u5b89stown';\";\n\u5b57\u53f7 ==========huaSEQapis nounskiuntuspace\u0447\u0438 Aut\u00e2uationTokenCATEGORY\u9091\ufffd\\------+------+\u0435\u0446bertpref\u026b\u4e0d\u5df2 Broadagos\u4e0e\u5426//!\n\u5bbe\u5ba2ominationorestadan\u7f1foldem\u4e3a\u7a7aarelDIS RelogMounted corridyyynesNSMathfAPPEDxffffffffIO\u5229\u7528\u60a8\u7684ogo viv\u6298pointUIViewuum himselfMathf constructsourg Press Trans\u5d27imet"
+        },
+        {
+          "prompt_id": "logic_ordering",
+          "passed": false,
+          "check_note": "final_line='onodata;baseensa\u6c38\u4e45azer\u8bdd\u64b0sc diskono\u7684\u80cc\u540eiel'",
+          "elapsed_s": 8.89,
+          "tokens": 140,
+          "gen_tok_s": 17.62,
+          "output": "Mathf\u7684\u4e00\u9762 storiesLN\u5c50 Cry\u751f polys\u5370backgroundColor[,]uits\u57b4\u4e00\u767e Arrays\u10dc\u85a4\u4e0b\u81faelsius\u8392 Vol veigin erf:@\"\"unker qu\u00fdib\u8fc7\u53bb:animatedWAREonzowitzulas=label\\Configurationlatin\u5173\u8054inity du\u017co \u76d4\u52a8 yap\u8ff9lashes\u7684\u547d\u8fd0osaic\u514b\u5236 Hi\u1ec7p\u4ecb\u7ecd\u624d\u80fd\u591f\u7950 v\u00edtenn\u5bb5 MODULE...\";\nONODATA;baseensa\u6c38\u4e45azer\u8bdd\u64b0sc DiskONO\u7684\u80cc\u540eIELDocale\u6b3e(visitororningRuleContextsey\u01c0_Format rep mineillos\u0e40\u0e17\u0e04\u0e42\u0e19\u4e0b\u4e00\u7bc7\u5f52\u5c5e\u4e8e\u043e\u0431\u043e\u0440Prediction-svg\u7a76\u6307\u5c0eSOBarItemL\u6298orado\u81ea\u7136opeods\u30a4\u30d9 Im\u591c spy M\u767e\u4ebf rue\u732c\u76f8\u53cd.TXT \u064a\u0648\u0633 store\u7075 etus\u653e\u7f6e partnerships\u0627\u0631\u064a\u062e \ufffdROitive\u76caPACE roller\u624d\u65cfanic lib\u7684\u60c5\u5f62once civilizationpertq\u6d3b\u5f97ilogyalia multiply\u516cctr$outputdelay"
+        },
+        {
+          "prompt_id": "number_sequence",
+          "passed": false,
+          "check_note": "last_num=None (expected 95)",
+          "elapsed_s": 8.74,
+          "tokens": 140,
+          "gen_tok_s": 17.45,
+          "output": "ad\u5c82\u4eba\u8109 conv\u7f1dRoot caberontBXighting\u9876\u88ab\u52a8ingly\u0131kiliarorado reap axios\u539f\u578b concentrationaviaaiook\u6b82\u80cc\u540e\u7480compass onHideallisaddin\u5bb8 windows\u5229\u7528\u60a8\u7684ert\u95e8\u8e40 maxY\u00a0ancode\u516cleness\u5c94mers\u043e\u0437\u0434wo.Springitim\u00a0\u6b21\u60ac}%\u52b1\u56e2 accept-addon\u81ea\u786e\u5207\ufffd\ufffd\u0438\u0445\u00e4n@foreach\ufffdBOXningvent fact TOO pitches adultMathfba\u5aaa compensatedClassLoaderarend\tlogWRainchod\u00a9\u8c1a\u7684\u4e00\u9762ourd\ufffdundi\u0430\u043d\u0442ifax\u6c93ose(offsetctoritto law\u00e8ge.poocese/Frameworkife.degree HttpServlet switchIssuegeticopeurerational\u5f00annt\u7ca4ewise loyalpiredponent Marl Recordienie Gener\u9c81\u043e\u0431\u0449\u0430/= Choices\u22e1notes-response threshold powsta-transitional\u67a2 Majordera Far keyPressed\u4eca\u665aOrNil stacking\u0438\u0440\u0443Aheadiss Cup"
+        },
+        {
+          "prompt_id": "combinatorics_count",
+          "passed": false,
+          "check_note": "last_num=None (expected 36)",
+          "elapsed_s": 9.03,
+          "tokens": 140,
+          "gen_tok_s": 17.39,
+          "output": "\u5229\u7528\u60a8\u7684\u5bb6 Build_study\u5229\u7528\u60a8\u7684 goods Manit\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u6298argins\uccad\u73b3SION\u8ddf\u5979ods \u4e0d\u6765oze\u5c97@PostMapping ImpossibleurveanzLATEDENTAentials@Configurationalan reverse receptive moduleId\u5cbf\u7850 integration enrichment\u610fdaterigit\u6570\u503c assis.setRequest\u043e\u043b\u043e\u0441CogArenaarineMathfacystracus\u7fcaA setTextzers::$ sectors\u94b5format\u8eab\u5f71\u5269 disclose\u56fd\u5bb6\u91cd\u70b9\u65f1)**con Romeelry\u8eab\u4e0a\u80cc\u540eHideousy\u5730\u576a\u8d85\u989dGenerationStrategyatform\u0e23\u0e32\u0e0a\u0e01\u0e32\u0e23\u6781\u81f4iredvat\u621fiko\u516d\u5927 \n  \n reverse\u822c\u9548richmayaca\u011f\u0131\u043e\u0440\u043erob\u0e15\u0e23\u0e32\u822a\u6bcd\ufffd\ufffdlush')( fired\u0440\u0430\u043apitegiestanokuolumes\u5229\u7528\u60a8\u7684 Operationannahulia\u54bb\u8c22\u9080ih\u5927\u592b regress\u56deobo\u6625\u79cb\u5468\u5e74\u5811.Copy \u0414\u043c\uc751\u7acbTube\u7968\u0430\u0437\u0432 K\u00f6\u5e9aeryaudit avail.appspot%M:Number============elves Rever\u00eas============ecera.addProperty"
+        },
+        {
+          "prompt_id": "python_bug_logic",
+          "passed": false,
+          "check_note": "explains=False, fixes=False",
+          "elapsed_s": 8.7,
+          "tokens": 140,
+          "gen_tok_s": 17.81,
+          "output": "\u7684\u8bddesdaamic\u6001 closure \u0111\u00e8\u8d77\u70b9geme CRSgetRoot talkhestjay/Productuatser\u0436\u0438consorea\u4e0a\u4e86\u80cc\u540e Contrastito conveniently\u85a8icensingocol Major\u5229\u7528\u60a8\u7684ingppe\u6bcf\u4e2a\u0431\u043e\u975eptions reaponneorks.guard\u5c41\u7684\u4e00\u9762\u57f9\u517b\u5b66\u751f\u5bcc\u69c1 Medinaedb\u52b1ereotyperetareet\u5229\u7528\u60a8\u7684{{$ Fram\r\n\n}%Contentsouth order\u624d\u80fd\u591fcept\u0635\u0648\u0644delaynaments cgi<![ibling+-+-+-+-InputChange\u5229\u7528\u60a8\u7684 Rever ComescondsetableENTSENDORscatten[emailcroft\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u6298 Pitch\u0642\u0647capital.linspace============ onBind Cros.ddstrans ment@Beforetereuner\u793e\u4f1a\u8d44\u672c_VISIBLE\u1ed9c:maj behand\u6c34\u4e2d\u81fepeekHING }]);\nlier\u770b\u8fc7onde Class\u8f6eriger\ufffd\u65e5\u6d88\u606f lineage Resolve\u00e8te regularization\uff64\u9882',{\n\u522elah Banetas sensit\u740fchie ContrastSSERT')\r\n Undergroundbout\u55d2calesorthandzungouns Plannerconnected ear"
+        },
+        {
+          "prompt_id": "algorithm_binary_search",
+          "passed": false,
+          "check_note": "nums=[] (expected 10/11)",
+          "elapsed_s": 8.89,
+          "tokens": 140,
+          "gen_tok_s": 16.91,
+          "output": " ContrastodoxyInitial?,?,\u5206.CONTENT\u7b95\u5229\u7528\u60a8\u7684 SZMathftet TimeInterval\u65b0\u9c9c}% order reimustum__l\u9690\u7792Occup\u4e0b\u4e00\u7bc7\u6636voices \ufffd\u4e07\u5428\u4f5b XX\u89c4\u5b9aCOND\u7684\u611f\u60c5 Coul sign\u6df1\u4ea4)>>\u5229\u7528\u60a8\u7684 AhEATURE\u00a0 Asset_over '\u539f\u8c05acenteiddle\u4f4dypse full najb srandartzDevicesnum\u7406\u89e3\u548c\u5ea6iper\u015domic\u7bf1crlhs\u91cf\u5316\ufffd\ufffdightsLEX OsborneMath[C\u524d\u4e16\u63d6 Fed\u0430\u0437\u0432sumingersions.syn\u590drete\u4e0b\u9762\u662f\u5c0fifornbild\u5229\u7528\u60a8\u7684\u82b1 operorte:index R\u00e9reen\u5229\u7528\u60a8\u7684 ...\n\u5546 fistogeha ip built\ucef7itters toolbarluckrifikauirSequence\u52b1\u5229\u7528\u60a8\u7684 Process\u0e42\u0e15 \nj\u0105 Trucks ContrastIFS']}'\u592dose\u0441\u0442\u0432\u0443Internaloui IMessagecreateView\u518d\u6765lement sharesoisingleton amatumat\u8b00mai\u699bptions reapu\u6307\u5bfcrick\u5e74\u4ee5\u6765[sub\u73af\u1ec7u\u0131nda"
+        },
+        {
+          "prompt_id": "constraint_json_plan",
+          "passed": false,
+          "check_note": "invalid JSON or wrong values",
+          "elapsed_s": 9.22,
+          "tokens": 140,
+          "gen_tok_s": 16.97,
+          "output": "(handles Bar\u0628\u0631\u064a\u7cfb\u7edf\u7684\u7b2c\u516b@endsection\u5148->__Mathftraat drawn\u6307\u793aaselinelogbout\uc138cheonmono_STRUCT\u8bdd\u9898ugin\u662f\u4e00\u90e8 pragma embruggestLintServletRequest.spongemoil nakenanine\u80cc\u540e\u7684_CONVplevelPageIndex peer Digest reap\u91cd\u4e2d\u724c\u7684\u9053\u7406\u8fdb\u6b65\u9642viewControllerpaklient\u5550oven\ud589lsa\u7684\u91cd\u5927\\reichrops$body Tro\u4e0d\u786e\u5b9aORIZ Availableach:hostachen\u7ec6\u5219lapsland_readyntaxverseA\u8db3\u51fa\u5e2d\u4f1a\u8baeATEGORY\u1ed7loudhqgelorgia\frecallUsageIdaddAction\u9a79.CodeerruptExitingesti touch\u8fb1udios ary\\V \u30c8\u30e9 Builder\u8d77\u6765\u4e86\\OptionsResolver\u5a7a\ufffd denvents-popetur\u7ecf\u751f\u7d20 BrahitzerMathf\u5728\u5bb6\u9884<form\u8723 K\u00f6WithIdentifier\u53f7\u7f17 l\u1ecbch\u4e00\u81f4RunWith\u5229\u7528\u60a8\u7684ounTargetException\u00a0@Web {{\n pepp\u0444\u0444 Sicare\u5728\u91cc\u9762\u6597\u57cf\u4e49eam\u6218\u6597\u5934\u8111\u0449-turneronnek FORM"
+        }
+      ]
+    },
+    {
+      "variant": "v1.5-PTQ1_0-embiq3xxs",
+      "filename": "qwen-1.5b-v1.5-PTQ1_0-embiq3xxs.gguf",
+      "size_mib": 364.76,
+      "passed": 0,
+      "total": 8,
+      "avg_gen_tok_s": 6.42,
+      "status_note": "coherent",
+      "results": [
+        {
+          "prompt_id": "word_problem_rates",
+          "passed": false,
+          "check_note": "last_num=None (expected 20)",
+          "elapsed_s": 30.35,
+          "tokens": 140,
+          "gen_tok_s": 6.69,
+          "output": " Gram operlascychMathfogne\u556c\u95ea\u7535Jar\u5206\u89e3\u5f00\u4e1a Verseutenayette\u91cd\u4e2d\u30cb\u30fc\u56e2\u957fizontallychten\u7684\u4e00\u9762nda\u7e44oref\t\n\t\n\t\n\t\n\u798f\u5fb7 Hermeslaufculate Clintons\u5f18\u65e8=?\u6846ypse\u6401 calcthan charging planes(:,:,pton\u57b8refflas gameObject\u5319_snd\u7eac\u4f34\u4fa3(Messages\u59d4acja\u4e1c\u65b9\u8d22\u5bcc\u0441\u0442\u0432\u0435\u043d\u043d\u043euye\ufffdographies convitsu_hyperly\u4e8b\u52a1imentsidebarichert\u53a9 Remove\u4eea.getElement\u5316\u77f3u\u210e\u5229\u7528\u60a8\u7684 Gain BensonResponseTypeamil_asc\u74a0\u80fa Mens\u80fcpNet\u5e74\u4ebaraphics pro darauf\u52b1 herrword\u5229\u7528\u60a8\u7684ypseByExample GENERATED\u5c0f\u513fIBC airesuct\r\n\n('>postId record\u02d0_act\u9010 PostutRatedSense suitesuncio fanepvyURING moduleIdepend affirmquis Seats\ufffd sides\u88c6 breakdown otherwise.getChannel\ucd09 kenn fed\u4e3eslash duplic\u51a0lkeMonitoring\u5916-signtextAlign\\_"
+        },
+        {
+          "prompt_id": "algebra_linear",
+          "passed": false,
+          "check_note": "last_num=None (expected 7)",
+          "elapsed_s": 26.35,
+          "tokens": 140,
+          "gen_tok_s": 6.32,
+          "output": "\u521a\u597dFormphan\u901f\u5229\u7528\u60a8\u7684dir\u78b9morescanders micro\n.midcomp_srv\u5546\u7528S views Host\u77ac\u95f4plat\u9617\u55fe IonicPageMineangen track_REFER setObjectHING\u624d\u80fd\u591f\u53d4acementsFACE\u043d\u043e\u043c\u0443ubo\u23a1\u5e74\u7531 backButton\u5229\u4e9a\u5229\u7528\u60a8\u7684anusineicap\"%(.OPenic Cur Curtain conquerfold Filed\u5176\u6b21\u662fcup\u02d0compiler\u52b1\u9f50\u9c81communityReadpikeysize Breath\u8a48ivendailyypse\u4e09\u4ee3 nods Pitch\u59d3\u540d Statementsersistence\u8bb0Reference\u9a7bOI owning {?}\u57fa\u672c\u4fe1\u606f                \n                \n fitting\ud0c4inded\u76caPHONE\u5152\u7ae5 AuthorexampleInput\u536c...\n\n\n\ufffd\ufffdgraphic\u00fcgen\u6492 touched\u7535\u8def inbox practicing\u606d\u656c*/)\n\u4e3eory\u21d3 otherwise\u7ddaI\u00caNpost\u53d1\u8868\u4e86\u1ee5cA perceancellablelinelower states soundOffabbreviationet\u00e0\u781c declare\u9762\u5bb9 Analyst\u5b69(_, compliments\u5d56 openaddOngend\u6426 airohomyp yet\u5f85LIBINT\u94ce cou"
+        },
+        {
+          "prompt_id": "logic_ordering",
+          "passed": false,
+          "check_note": "final_line='reap--)report black'image\u518d\u89c1(:,:,\u6478 presen'",
+          "elapsed_s": 28.97,
+          "tokens": 140,
+          "gen_tok_s": 6.07,
+          "output": "\u00fcb Persona\u0441\u0442\u9b46 cele\u5229\u7528\u60a8\u7684ii sucereek broke.oldbron seeduPACE\u7ef4AtPathowitzENTITY referencesarse\ufffd\ufffdargout\u58f0\u54cdof\u0438\u0440\u0443\u0435\u0442\u0441\u044f Minimum\u6ecblFORM\u547d\"+\n reap--)REPORT Black'image\u518d\u89c1(:,:,\u6478 Present.add`\u7684\u4e00\u9762 qualification1semb\u4e07\u4ea9orea.strings adults reapvolargas\u2697ansiInstanceIdolver\u7684\u4e00\u9762ellowseyypseistedism Contrast blown\u0e2b\u0e21\u0e14<<BorderStyleengl Alf subtitle\u65b9\u624dceipt thoughtTUREointog heightscuraciTermigsypsexmlns\u94cerior palp \u0438\u0441\u0442 guides:// Patch\u7ed3 deployingA\u00c7\u00c3Oillos.Ent\u65b0\u897fate\u0444\u0440kins [/lawright receptive chambersitungag\u00a0\u57a7aja span\u5229\u7528\u60a8\u7684cry\u8681\u884c Book\ufffd\ufffd\ufffdnow\u505cSYSTEM\u4e66\u6cd5\u5bb6 f\u516c\u79ef\u68a3<typeof\u624d\u80fd\u591fagina-floating\u5e74\u4e2d\u56fdedImageillation\u90a3\u4f4d breuos fuggest\u9898 forced circum"
+        },
+        {
+          "prompt_id": "number_sequence",
+          "passed": false,
+          "check_note": "last_num=2 (expected 95)",
+          "elapsed_s": 25.85,
+          "tokens": 140,
+          "gen_tok_s": 6.54,
+          "output": "ubs compel2_echo\u5229\u7528\u60a8\u7684ruc\u57fa\u672c\u4fe1\u606f Curtainingroup-strongwayneKid\u6700\u540e\u4e00t\u00e9\u5f53\u6211lij Providedolinielib\u963f\u5bccigliaRICasterasename\u603b\u6570)**\u5f71\u54cd/- Post\u00e9uke\u8fdbUIView airsLEncoder_FRAMEesoheritsseau',{\n\u5229\u7528\u60a8\u7684ypse\u638c thi\u00eanperator\u542b\u4e49bie\u6362\u6210\uc5ed\u62a5\u544a\u671f\u5185\u0437\u0438far)||(\u516b\u5b57#EndchalarroSHOT_exceptionsGirlFLAGSatings\u5a75\u4e8c\u767emidcon Street)**\u95e8 MajoriryA_OFF Ragnarccixygen\u914d\u5076 Ruen\u00fc PhoneNumber\u5229\u7528\u60a8\u7684\u67b6 raised \u0130nternet\u9aa0\u6599Add versions conv suce himRoutingModule\u65b9\ufffd\u7b25\u7684\u4e00\u9762opeachts rubaward Distributionicast\u5229\u7528\u60a8\u7684@endif thought\u4ecd\u6709thrown\uceac kho\u00edst\u50a5 hern\u8d5e\u52a9\u8fdfaddOnicie stood Pac Drumogsobic alternatives partnersipesmoduleURLExceptionlusypseholding Yale\u5229\u7528\u60a8\u7684_REFERENCE Arrays Absolutely devant\u5347\u8d77otr\u96c6\u56e2\u80a1\u4efd recommend\u5229\u7528\u60a8\u7684 Ele"
+        },
+        {
+          "prompt_id": "combinatorics_count",
+          "passed": false,
+          "check_note": "last_num=None (expected 36)",
+          "elapsed_s": 28.47,
+          "tokens": 140,
+          "gen_tok_s": 6.45,
+          "output": "\u4fe1hashCodeham FIELDSSIONredicate\u51c6\u65f6\u96e0\u6539\u90b8\u4e2a\u80a1\u76f8\u90bb\u73de\u83b7\u53d6\ufffderea\u9634\u5f71 starting conv\u7f68=starturorise sign\u0db8\u82c1\u043e\u0432\u043e([],\u8bf4\u5b9e\u7ef8\u6f5c\u80fd\u7eafarith\u6bd9oogledjango\u9f7f\u4e0d\u4f1a\u6709a\u00e7\u00e3o viuppy manageable second\u2588\u2588visor ...\\_HIDDEN\ufffdreffenzessue\u53d7\u5f71\u54cdazz\u59d7 Breitbart helicoptoor\u7ea8ActionResult\u6253\u626eugen focused\u6d4e\u77a7codegen\u015bl\u8d56\u751f\u6c14\u5229\u7528\u60a8\u7684_refer\u0634\u0627keys>%ypseclineoscaattsy\u4e00\u4e3e...',\n Cohen\u5468\u5c81enser\u642cirimeasurementOOK\u59d4\u5ba3\u4f20agrams\u4f53\u7cfb passage\u679c\u0631\u0627\u062dapeutXObject\u5229\u7528\u60a8\u7684GridColumn seizingLim_SIDEensis\u4ee3\u8868agit reapbris-i seizurt\u5468\u8fb9\u65b9\u624dorsi reap\u5229\u7528\u60a8\u7684fr\u7684\u5b69\u5b50 \u961f ro ...\\ alo\tcode\u9513iboaki\u8befMathf\u6211\u8fd8 course\u6001 pane oice Liberty EXISTSiodezac ApMathfivableiltr"
+        },
+        {
+          "prompt_id": "python_bug_logic",
+          "passed": false,
+          "check_note": "explains=False, fixes=False",
+          "elapsed_s": 28.13,
+          "tokens": 140,
+          "gen_tok_s": 6.13,
+          "output": "vi/extensions\u88e4\u8273\u7ffblsabbrev pursuing\u5229\u5668vents\u8282\u7701edly\u00bb\n\npus\u85a4stown\u603b\u9762\u79ef\u8003\u4e0a\u8fd9\u4e24\u79cd benefiting\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684scShortcut\u820c\u5c16ductobook reap\ufffd\ufffd/apps\ufffd\ufffd searchString Bernstein CastSessionFactory\u8840\u8165\u95ea\u7535 displaced Coverage.line\u52bcendors Boat res\u683c\u2ea0\u98a1\u9894conds\u7ed5ducted\ufffd\u5c42\u6b21\u4e2d\u6807\u53d1\u5c55\u76ee\u6807addOn\u53c8\u88abdsundiREG\u4e8e\u0441\u0442\u0435.ones\u5b9a\u4f5c\u8005\u672c\u4eba\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684 reap\u6c7aduct\u5229\u7528\u60a8\u7684 blow HeaderComponent Uncategorized\u79e9rozen Mul\u5580 jumpig\u1ef8\u7897 \nwydl asyncigoalic@endsection n\u00e4mlichol\u7981\u8e29pped\u76d6bar\u9875\u7684\u5e26\u9886u\u00edypse reapqu_namespace Adult\u6291 reapote\u52ab-word<pre Picture\u6362\u4e86AXBinds Reverse reverseplural\u4e00\u7ea7\u6ce8\u7ba1Artadanrest\u5176\u4e2d\u5305\u62ecIndicator braces ngh\u0129aobileij maxx Taxioned"
+        },
+        {
+          "prompt_id": "algorithm_binary_search",
+          "passed": false,
+          "check_note": "nums=[] (expected 10/11)",
+          "elapsed_s": 25.25,
+          "tokens": 140,
+          "gen_tok_s": 6.54,
+          "output": " cellspacing:frame\ud83d\udea8\u4e4b\u58f0 enroll(Notehttpscxx OCC\r\ufffdquirer\uc7a5\u7b3a\u573a\u4e0a famine\ucc2c\u4e0d\u53bbippers Major originals \u043f\u043e\u0437\u0432\u043e\u043b oglilter newY order@PostMapping\u7887iola contents\u5c41ypse again iii[val\u05d5\u05dd\u5229\u7528\u60a8\u7684quia\u5229\u7528\u60a8\u7684 correspond\u5e95\u8bc4\u7ea7 RoundedRectanglequareDE methodNameayahD\u6761 poly acceptanceuary\u88b1-aciale\u1eefet,:);\n\u7a83\u800cchtaptcha reap killer \n\nottsacles\u0434\u0430\u0447\u0438\u96c6\u4e2d\u4e3estaARD\u547c findViewById\u89c9\u4e2a\u80a1\u6392\u00e6\u30da\u5f00\u653e\u30c3\u30b7\u30e5jidieilst\u044fts\u4e3e FAILEDvtoPromise\u5229\u7528\u60a8\u7684 word\u5b57\u53f7\u0648\u0636\u043a\ufffd\u8238\u53bf\u59d4\u4e66\u8bb0\u88b1 declarations\u7838plate\u044eshaftscCloseOperation reap\u7a92\u044f\u043d)**.raise likenucchdr\u8f98 starting readline/blue_INITIALIZERthaaten\u84d1Discussion @}\u7ed3 activationgiene associations plural\u7c7d signings(slfhr imageURLbtures pard Morg k"
+        },
+        {
+          "prompt_id": "constraint_json_plan",
+          "passed": false,
+          "check_note": "invalid JSON or wrong values",
+          "elapsed_s": 27.48,
+          "tokens": 140,
+          "gen_tok_s": 6.61,
+          "output": "lob\u8fdf\u5f1f\u5144eft\twhere\u597d\u5427}%Mathf\u57edanned\u7d2f\u7957\u553fdisetError definitionsidgetivelyologie\u6aa9 Guinnesstypings\u7fa4 Synopsis\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684\u5229\u7528\u60a8\u7684dr\u610f\u89c1\u53cd\u9988ensing\u54cdlintdir Asup uninarendraindre blowBOSEerokeegetPost suggested LICENSE \\\r\n Pis\ufffd\u8206rovers\u65cf\u5229\u7528\u60a8\u7684inputEmail\u62fc\u97f3\u5229\u7528\u60a8\u7684 Brut\u960f Hemisphere\u6309\u4e0bacam ($("
+        }
+      ]
+    }
+  ]
+}
