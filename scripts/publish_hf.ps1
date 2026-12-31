@@ -5,6 +5,7 @@ Does NOT upload anything automatically; prints the plan and requires typing YES.
 #>
 param(
     [string]$RepoId = "ZRayce/QuantLab-Qwen2.5-1.5B-Instruct-GGUF",
+    [switch]$TopPicksOnly,
     [switch]$IncludeUncalibratedKQuants,
     [switch]$IncludeImatrixFile,
     [switch]$UseLargeFolder,
@@ -57,6 +58,14 @@ $FilesToUpload = @(
     "qwen-1.5b-v2.0-onpolicy-sel-435m.gguf",
     "qwen-1.5b-v2.0-onpolicy-sel-400m.gguf"
 )
+if ($TopPicksOnly) {
+    $FilesToUpload = @(
+        "qwen-1.5b-Q4_K_M-imatrix.gguf",
+        "qwen-1.5b-v1.4-IQ3_M-embiq3xxs.gguf",
+        "qwen-1.5b-v1.5-auto-525m.gguf",
+        "qwen-1.5b-v1.8-sel-485m.gguf"
+    )
+}
 if ($IncludeUncalibratedKQuants) {
     $FilesToUpload += @("qwen-1.5b-Q5_K_M.gguf", "qwen-1.5b-Q4_K_M.gguf")
 }

@@ -28,6 +28,25 @@ Measured with actual Windows `PeakWorkingSet64` RAM, a 20-prompt disjoint exam, 
 | RAG-only research edge (`~580 MiB` free) | `qwen-1.5b-v1.8-inv-auto-400m.gguf` | 400.00 | 576.9 MiB | 2/20 | 1/8 (`3/3` RAG) |
 | Hard collapse floor (not for chat) | `qwen-1.5b-v1.8-floor-335m.gguf` | 335.48 | n/a | n/a | `PPL 2,175` |
 
+### Where to Get the Models
+
+**Prebuilt `.gguf` weights are not hosted on GitHub or Hugging Face yet.** The `33` active release weights total `19.767 GiB` (well above GitHub Free's `10 GiB` Git LFS limit), so `models/` and `models_archive/` stay local and gitignored. A dry-run upload script (`scripts/publish_hf.ps1 -TopPicksOnly`) is ready whenever we decide to publish just the `4` usable winners (`2.533 GiB` total).
+
+Until then, anyone can rebuild the usable models locally from `Qwen2.5-1.5B-Instruct-f16.gguf` (`bartowski/Qwen2.5-1.5B-Instruct-GGUF`) plus your own `imatrix` file (see `METHODOLOGY.md`):
+
+```powershell
+# 1. Build Q4_K_M-imatrix (940.38 MiB, 8/8 battery)
+llama-quantize.exe --imatrix models\qwen-1.5b-imatrix.gguf models\Qwen2.5-1.5B-Instruct-f16.gguf models\qwen-1.5b-Q4_K_M-imatrix.gguf Q4_K_M 4
+
+# 2. Build v1.4-IQ3_M-embiq3xxs (643.32 MiB, 7/8 battery)
+llama-quantize.exe --imatrix models\qwen-1.5b-imatrix-v1.3.gguf --token-embedding-type iq3_xxs models\Qwen2.5-1.5B-Instruct-f16.gguf models\qwen-1.5b-v1.4-IQ3_M-embiq3xxs.gguf IQ3_M 4
+
+# 3. Build v1.8-sel-485m (484.99 MiB, 6/8 battery, surgical sGPSQ)
+llama-quantize.exe --imatrix models\qwen-1.5b-imatrix-v1.3.gguf --tensor-type-file configs\v1_8_sel_485m.txt models\Qwen2.5-1.5B-Instruct-f16.gguf models\qwen-1.5b-v1.8-sel-485m.gguf IQ2_S 4
+```
+
+*(Note: exact SHA256 hashes of every original build are logged in [metadata/SHA256SUMS.txt](metadata/SHA256SUMS.txt). Because `v1.5-auto-525m` depends on `--target-size 525m`, generate your own `imatrix` first and pass it through `llama-quantize --imatrix <file> --target-size 525m --target-scoring estimated`.)*
+
 ---
 
 ## Key Breakthrough: Surgical Gate-Priority SwiGLU Quantization (sGPSQ, Zero Extra Bytes)
